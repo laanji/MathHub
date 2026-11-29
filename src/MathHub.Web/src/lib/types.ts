@@ -2,7 +2,7 @@ export interface Account {
   id: string;
   email: string;
   displayName: string;
-  role: "Student" | "Parent" | "Administrator";
+  role: "Student" | "Parent" | "Teacher" | "Support" | "Administrator";
   birthDate: string;
   mathScore: number | null;
   rank: string | null;
@@ -25,6 +25,7 @@ export interface Test {
     text: string;
     topic: string;
     options: string[];
+    startedAt: string;
   } | null;
   result: {
     mathScore: number;
@@ -51,6 +52,7 @@ export interface Enrollment {
   slot: string;
   status: string;
   groupState: string;
+  deltaLimit: number;
   activeCount: number;
   occupiedSeats: number;
   scoreAtEntry: number;
@@ -70,6 +72,7 @@ export interface Question {
   topic: string;
   optionsJson: string;
   correctAnswer: string;
+  explanation: string;
   difficulty: number;
   version: number;
   active: boolean;

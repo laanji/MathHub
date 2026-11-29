@@ -4,7 +4,7 @@ $projectRoot=Split-Path $PSScriptRoot -Parent
 $localRoot=Join-Path $projectRoot '.local'
 function Wait-Api {
     for($attempt=0;$attempt -lt 60;$attempt++) {
-        try { $health=Invoke-RestMethod 'http://127.0.0.1:5080/health' -TimeoutSec 2; if($health.database -eq 'PostgreSQL'){return} } catch {}
+        try { $health=Invoke-RestMethod 'https://localhost:5081/health' -TimeoutSec 2; if($health.database -eq 'PostgreSQL'){return} } catch {}
         Start-Sleep -Milliseconds 300
     }
     throw 'MathHub API did not become ready. Check .local/api.error.log and .local/api.log.'
@@ -15,10 +15,16 @@ if(Test-Path $recordPath) {
     $existing=Get-Process -Id $record.ProcessId -ErrorAction SilentlyContinue
     if($existing -and $existing.StartTime.ToUniversalTime().Ticks -eq $record.StartTicks) {
         Wait-Api
-        if(!$NoBrowser){Start-Process 'http://127.0.0.1:5080'}
-        Write-Host 'MathHub is already running: http://127.0.0.1:5080'
+        if(!$NoBrowser){Start-Process 'https://localhost:5081'}
+        Write-Host 'MathHub is already running: https://localhost:5081'
         return
     }
+}
+& dotnet dev-certs https --check --trust *> $null
+if($LASTEXITCODE -ne 0) {
+    Write-Host 'Setting up the local ASP.NET HTTPS certificate. Confirm the Windows trust dialog if shown.'
+    & dotnet dev-certs https --trust
+    if($LASTEXITCODE -ne 0){throw 'HTTPS certificate setup failed. Run: dotnet dev-certs https --trust'}
 }
 & (Join-Path $PSScriptRoot 'Initialize-Local.ps1')
 Push-Location $projectRoot
@@ -40,10 +46,10 @@ $contentRoot=Join-Path $projectRoot 'src/MathHub.Api'
 $previousEnvironment=$env:ASPNETCORE_ENVIRONMENT
 try {
     $env:ASPNETCORE_ENVIRONMENT='Development'
-    $server=Start-Process -FilePath (Get-Command dotnet).Source -ArgumentList @("`"$apiDll`"",'--urls','http://127.0.0.1:5080','--contentRoot',"`"$contentRoot`"") -WorkingDirectory $projectRoot -WindowStyle Hidden -PassThru -RedirectStandardOutput (Join-Path $localRoot 'api.log') -RedirectStandardError (Join-Path $localRoot 'api.error.log')
+    $server=Start-Process -FilePath (Get-Command dotnet).Source -ArgumentList @("`"$apiDll`"",'--urls','https://localhost:5081','--contentRoot',"`"$contentRoot`"") -WorkingDirectory $projectRoot -WindowStyle Hidden -PassThru -RedirectStandardOutput (Join-Path $localRoot 'api.log') -RedirectStandardError (Join-Path $localRoot 'api.error.log')
     @{ProcessId=$server.Id;StartTicks=$server.StartTime.ToUniversalTime().Ticks} | ConvertTo-Json | Set-Content -LiteralPath $recordPath -Encoding utf8
 } finally {$env:ASPNETCORE_ENVIRONMENT=$previousEnvironment}
 Wait-Api
-if(!$NoBrowser){Start-Process 'http://127.0.0.1:5080'}
-Write-Host 'MathHub is ready: http://127.0.0.1:5080'
+if(!$NoBrowser){Start-Process 'https://localhost:5081'}
+Write-Host 'MathHub is ready: https://localhost:5081'
 Write-Host 'To stop: run Stop-MathHub.cmd. Accounts and results stay in .local/data.'

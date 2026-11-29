@@ -1,3 +1,21 @@
+import { GuestPractice } from "./features/assessment/GuestPractice";
+import {
+  WorkspaceNav,
+  StudentSelect,
+  LearningPage,
+  ProgressPage,
+  WalletPage,
+  NotificationsPage,
+  SupportPage,
+  SettingsPage,
+  AccessPage,
+} from "./features/workspace/Workspace";
+import {
+  TeachingPage,
+  ManagementPage,
+  AuditPage,
+} from "./features/workspace/StaffWorkspace";
+import "./workspace.css";
 import { useEffect, useState } from "react";
 import { Landing } from "./Landing";
 import { api, initializeSession, logout } from "./lib/api";
@@ -38,7 +56,27 @@ export function App() {
   }
   if (!route.startsWith("#/")) return <Landing />;
   const page = route.split("?")[0];
-  const register = route === "#/register";
+  const register = page === "#/register";
+  const titles: Record<string, string> = {
+    "#/learning": "Моє навчання",
+    "#/progress": "Мій прогрес",
+    "#/wallet": "Баланс і операції",
+    "#/notifications": "Сповіщення",
+    "#/support": "Підтримка",
+    "#/settings": "Налаштування акаунта",
+    "#/teaching": "Кабінет викладача",
+    "#/management": "Керування платформою",
+    "#/audit": "Журнал аудиту",
+  };
+  const effectivePage =
+    page === "#/account" && account?.role === "Teacher"
+      ? "#/teaching"
+      : page === "#/account" && account?.role === "Administrator"
+        ? "#/management"
+        : page === "#/account" && account?.role === "Support"
+          ? "#/support"
+          : page;
+  const title = titles[effectivePage];
   const authRoute = register || route === "#/login";
   return (
     <>
@@ -95,7 +133,65 @@ export function App() {
           </a>
         )}
       </header>
-      {page === "#/courses" ? (
+      {account && <WorkspaceNav account={account} />}
+      {page === "#/practice" ? (
+        <GuestPractice />
+      ) : page === "#/access" ? (
+        <AccessPage />
+      ) : title && account ? (
+        <main className="portal workspace">
+          <span className="eyebrow">MATHHUB · ОСОБИСТИЙ ПРОСТІР</span>
+          <h1>{title}</h1>
+          {effectivePage === "#/learning" &&
+          ["Student", "Parent"].includes(account.role) ? (
+            <StudentSelect account={account}>
+              {(id) => (
+                <LearningPage
+                  key={id}
+                  student={id}
+                  readOnly={account.role === "Parent"}
+                />
+              )}
+            </StudentSelect>
+          ) : effectivePage === "#/progress" &&
+            ["Student", "Parent"].includes(account.role) ? (
+            <StudentSelect account={account}>
+              {(id) => (
+                <ProgressPage
+                  key={id}
+                  student={id}
+                  readOnly={account.role === "Parent"}
+                />
+              )}
+            </StudentSelect>
+          ) : effectivePage === "#/wallet" &&
+            ["Student", "Parent"].includes(account.role) ? (
+            <StudentSelect account={account}>
+              {(id) => <WalletPage key={id} student={id} account={account} />}
+            </StudentSelect>
+          ) : effectivePage === "#/notifications" ? (
+            <NotificationsPage />
+          ) : effectivePage === "#/support" ? (
+            <SupportPage account={account} />
+          ) : effectivePage === "#/settings" ? (
+            <SettingsPage account={account} onAccount={setAccount} />
+          ) : effectivePage === "#/teaching" && account.role === "Teacher" ? (
+            <TeachingPage />
+          ) : effectivePage === "#/management" &&
+            account.role === "Administrator" ? (
+            <ManagementPage />
+          ) : effectivePage === "#/audit" &&
+            account.role === "Administrator" ? (
+            <AuditPage />
+          ) : (
+            <p>Цей розділ недоступний для вашої ролі.</p>
+          )}
+        </main>
+      ) : page === "#/bank" &&
+        account &&
+        ["Teacher", "Administrator"].includes(account.role) ? (
+        <AdminBank />
+      ) : page === "#/courses" ? (
         <CoursesPage />
       ) : page === "#/teachers" ? (
         <TeachersPage />
@@ -132,7 +228,7 @@ export function App() {
           MathHub<span>.ua</span>
         </a>
         <p>Ваш наступний крок у математиці.</p>
-        <span>Навчальний MVP · 2026</span>
+        <span>Навчальна платформа · 2026</span>
       </footer>
     </>
   );

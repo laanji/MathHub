@@ -34,6 +34,7 @@ export function AdminBank() {
           context: d.get("context"),
           text: d.get("text"),
           topic: d.get("topic"),
+          explanation: d.get("explanation"),
           options: [0, 1, 2, 3].map((i) => d.get("option" + i)),
           correctAnswer: d.get("correctAnswer"),
           difficulty: Number(d.get("difficulty")),
@@ -123,6 +124,14 @@ export function AdminBank() {
                 name="difficulty"
                 required
                 defaultValue={editing?.difficulty ?? 7}
+              />
+            </label>
+            <label>
+              Пояснення розв’язку
+              <textarea
+                name="explanation"
+                maxLength={4000}
+                defaultValue={editing?.explanation}
               />
             </label>
             <label className="checkbox">

@@ -1,3 +1,4 @@
+using MathHub.Infrastructure.Integration;
 using System.Text.Json;
 using Microsoft.EntityFrameworkCore;
 using MathHub.Infrastructure.Persistence;
@@ -5,7 +6,7 @@ using MathHub.Modules.Assessment.Application;
 using MathHub.Modules.Assessment.Domain;
 using MathHub.SharedKernel.Application;
 namespace MathHub.Infrastructure.Assessment;
-public sealed class AssessmentService(MathHubDbContext db, IScoringEngine engine, IClock clock) : IAssessmentService
+public sealed class AssessmentService(MathHubDbContext db, IScoringEngine engine, IClock clock, IntegrationService rules) : IAssessmentService
 {
     private static RequestRejectedException Fail(ErrorKind kind, string code, string message) => new(kind, code, message);
     public async Task<TestView> StartAsync(Guid studentId, string context, CancellationToken ct)
@@ -56,12 +57,13 @@ public sealed class AssessmentService(MathHubDbContext db, IScoringEngine engine
         if (domain.Status == TestStatus.InProgress)
         {
             var next = await NextAsync(test, ct);
-            if (next is null) { domain.MarkBankExhausted(); test.Status = domain.Status.ToString(); test.CurrentQuestionId = null; } else test.CurrentQuestionId = next.Id;
+            if (next is null) { domain.MarkBankExhausted(); test.Status = domain.Status.ToString(); test.CurrentQuestionId = null; } else { test.CurrentQuestionId = next.Id; test.QuestionStartedAt = clock.UtcNow; }
         }
         if (domain.Status == TestStatus.Completed)
         {
             test.CompletedAt = clock.UtcNow; test.Score = domain.Result!.Value.Value; test.CurrentQuestionId = null;
             var user = await db.Accounts.SingleAsync(u => u.Id == studentId, ct); user.MathScore = test.Score; user.LastTestAt = clock.UtcNow; user.WaitingSince = clock.UtcNow;
+            await rules.Notify(studentId,$"test:{test.Id}","Діагностику завершено",$"Ваш MathScore: {test.Score}. Деталі за темами доступні в розділі Прогрес.",ct);
         }
         await db.SaveChangesAsync(ct); var view = await ViewAsync(test, ct); row.ResponseJson = JsonSerializer.Serialize(view); await db.SaveChangesAsync(ct); await tx.CommitAsync(ct); return view;
     }
@@ -74,7 +76,7 @@ public sealed class AssessmentService(MathHubDbContext db, IScoringEngine engine
     {
         QuestionView? question = null; ResultView? result = null;
         if (test.Status == "InProgress" && test.CurrentQuestionId is Guid questionId)
-        { var q = await db.Questions.AsNoTracking().SingleAsync(q => q.Id == questionId, ct); question = new(q.Id, q.Text, q.Topic, JsonSerializer.Deserialize<string[]>(q.OptionsJson)!); }
+        { var q = await db.Questions.AsNoTracking().SingleAsync(q => q.Id == questionId, ct); question = new(q.Id, q.Text, q.Topic, JsonSerializer.Deserialize<string[]>(q.OptionsJson)!.OrderBy(o => MathHub.Infrastructure.Security.IdentityService.Hash($"{test.Id}:{q.Id}:{o}")).ToArray(), test.QuestionStartedAt); }
         if (test.Status == "Completed" && test.Score is int score)
         { var rank = RankResolver.Resolve(new(score)); var correct = await db.Answers.CountAsync(a => a.TestId == test.Id && a.Correct, ct); result = new(score, rank.Name, rank.SubRank, correct, test.Version, test.CompletedAt!.Value); }
         return new(test.Id, test.Context, test.Status, test.Version, 15, 20, question, result);

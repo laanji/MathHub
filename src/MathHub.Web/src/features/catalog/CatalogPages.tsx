@@ -40,13 +40,16 @@ function useList<T>(path: string) {
 }
 export function CoursesPage() {
   const { items, error, loading, load } = useList<Course>("/courses");
+  const [search, setSearch] = useState("");
+  const [context, setContext] = useState("");
+  const [maxPrice, setMaxPrice] = useState("");
   return (
     <main className="portal">
       <span className="eyebrow">КАТАЛОГ MATHHUB</span>
       <h1>Курси математики</h1>
       <p>
-        Три навчальні приклади для перевірки MVP. Розклад і ціни демонстраційні;
-        заняття з викладачем ще не проводяться через платформу.
+        Оберіть напрям, зручний час і почніть навчання у мінігрупі. Оплата у
+        навчальній версії тестова, без списання реальних коштів.
       </p>
       {error && (
         <p className="error" role="alert">
@@ -54,29 +57,65 @@ export function CoursesPage() {
         </p>
       )}
       {loading && <p role="status">Завантажуємо курси…</p>}
+      <div className="catalog-filters">
+        <input
+          aria-label="Пошук курсу"
+          placeholder="Знайти курс…"
+          value={search}
+          onChange={(e) => setSearch(e.target.value)}
+        />
+        <select
+          aria-label="Навчальний напрям"
+          value={context}
+          onChange={(e) => setContext(e.target.value)}
+        >
+          <option value="">Усі напрями</option>
+          {Array.from(new Set(items.map((c) => c.context))).map((c) => (
+            <option key={c} value={c}>
+              {c}
+            </option>
+          ))}
+        </select>
+        <input
+          aria-label="Максимальна ціна заняття"
+          type="number"
+          placeholder="Ціна до, грн"
+          value={maxPrice}
+          onChange={(e) => setMaxPrice(e.target.value)}
+        />
+      </div>
       <div className="catalog-grid">
-        {items.map((c, i) => (
-          <article className={"panel catalog-card catalog-" + i} key={c.id}>
-            <span className="status">Демонстраційний курс</span>
-            <h2>{c.title}</h2>
-            <p>{c.description}</p>
-            <strong className="course-price">
-              {c.pricePerLesson} грн <small>/ заняття</small>
-            </strong>
-            <p>{c.slots.join(" · ")}</p>
-            <div className="page-actions">
-              <a className="button primary" href="#/groups">
-                Підібрати групу
-              </a>
-              <a
-                className="button secondary"
-                href={"#/payments?course=" + c.id}
-              >
-                Перевірити оплату
-              </a>
-            </div>
-          </article>
-        ))}
+        {items
+          .filter(
+            (c) =>
+              (!context || c.context === context) &&
+              (!maxPrice || c.pricePerLesson <= Number(maxPrice)) &&
+              (c.title + " " + c.description)
+                .toLowerCase()
+                .includes(search.toLowerCase()),
+          )
+          .map((c, i) => (
+            <article className={"panel catalog-card catalog-" + i} key={c.id}>
+              <span className="status">Демонстраційний курс</span>
+              <h2>{c.title}</h2>
+              <p>{c.description}</p>
+              <strong className="course-price">
+                {c.pricePerLesson} грн <small>/ заняття</small>
+              </strong>
+              <p>{c.slots.join(" · ")}</p>
+              <div className="page-actions">
+                <a className="button primary" href={"#/groups?course=" + c.id}>
+                  Підібрати групу
+                </a>
+                <a
+                  className="button secondary"
+                  href={"#/payments?course=" + c.id}
+                >
+                  Перевірити оплату
+                </a>
+              </div>
+            </article>
+          ))}
       </div>
     </main>
   );
@@ -116,6 +155,9 @@ export function TeachersPage() {
   );
 }
 export function SignInPrompt({ title }: { title: string }) {
+  useEffect(() => {
+    sessionStorage.setItem("mathhub-next", location.hash);
+  }, []);
   return (
     <main className="portal">
       <h1>{title}</h1>
@@ -308,7 +350,10 @@ export function PaymentsPage({ account }: { account: Account }) {
                     })
                   }
                 />
-                <a className="button secondary" href="#/groups">
+                <a
+                  className="button secondary"
+                  href={"#/groups?course=" + course}
+                >
                   Групи та мої записи
                 </a>
               </>

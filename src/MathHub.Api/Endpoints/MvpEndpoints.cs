@@ -1,3 +1,4 @@
+using MathHub.Infrastructure.Integration;
 using System.Net;
 using System.Security.Claims;
 using System.Text.Json;
@@ -12,7 +13,7 @@ namespace MathHub.Api.Endpoints;
 public sealed record ContextCommand(string Context);
 public sealed record CodeCommand(string Code);
 public sealed record PaymentCommand(Guid RequestId);
-public sealed record QuestionCommand(string Context, string Text, string Topic, string[] Options, string CorrectAnswer, double Difficulty, bool Active);
+public sealed record QuestionCommand(string Context, string Text, string Topic, string[] Options, string CorrectAnswer, double Difficulty, bool Active, string Explanation = "");
 public static class MvpEndpoints
 {
     private const string Cookie = "mathhub.refresh";
@@ -33,7 +34,7 @@ public static class MvpEndpoints
     public static void MapMvp(this WebApplication app)
     {
         var auth = app.MapGroup("/api/auth");
-        auth.MapPost("/register", async (RegisterAccount r, HttpContext c, IIdentityService s, CancellationToken ct) => { CheckOrigin(c); return Results.Ok(await s.RegisterAsync(r, ct)); }).RequireRateLimiting("auth");
+        auth.MapPost("/register", async (RegisterAccount r, HttpContext c, IIdentityService s, AccountService accounts, CancellationToken ct) => { CheckOrigin(c); var result = await s.RegisterAsync(r, ct); await accounts.Issue(result.UserId, "Verify", ct); return Results.Ok(new { result.UserId, result.RequiresParent, requiresEmail = true, message = "Акаунт створено. Підтвердіть email одноразовим посиланням. У локальній версії відкрийте відповідний лист action-*.json у папці .local/mail через VS Code. Для дитини до 16 років також потрібне підтвердження батьків." }); }).RequireRateLimiting("auth");
         auth.MapPost("/login", async (SignIn r, HttpContext c, IIdentityService s, CancellationToken ct) => { CheckOrigin(c); return Tokens(c, await s.SignInAsync(r, ct)); }).RequireRateLimiting("auth");
         auth.MapPost("/refresh", async (HttpContext c, IIdentityService s, CancellationToken ct) => { CheckOrigin(c); return Tokens(c, await s.RefreshAsync(c.Request.Cookies[Cookie] ?? "", ct)); }).RequireRateLimiting("auth");
         auth.MapPost("/logout", async (HttpContext c, IIdentityService s, CancellationToken ct) => { CheckOrigin(c); Guid? sid = Guid.TryParse(c.User.FindFirstValue("sid"), out var id) ? id : null; await s.LogoutAsync(c.Request.Cookies[Cookie], sid, ct); c.Response.Cookies.Delete(Cookie, new CookieOptions { Path = "/api/auth" }); return Results.NoContent(); });
@@ -59,19 +60,20 @@ public static class MvpEndpoints
         parents.MapPost("/children/{id:guid}/confirm", async (Guid id, CodeCommand r, HttpContext c, IIdentityService s, CancellationToken ct) => { await s.ConfirmChildAsync(User(c), id, r.Code ?? "", ct); return Results.NoContent(); });
         parents.MapGet("/children/{id:guid}/enrollments", async (Guid id, HttpContext c, MathHubDbContext db, IEnrollmentService s, CancellationToken ct) => { await CheckParent(db, User(c), id, ct); return await s.GetMineAsync(id, ct); });
         parents.MapPost("/children/{childId:guid}/enrollments/{id:guid}/payment", async (Guid childId, Guid id, PaymentCommand r, HttpContext c, MathHubDbContext db, IEnrollmentService s, CancellationToken ct) => { await CheckParent(db, User(c), childId, ct); return await s.ConfirmAsync(childId, id, r.RequestId, ct); });
-        var admin = app.MapGroup("/api/admin").RequireAuthorization(p => p.RequireRole("Administrator"));
+        var admin = app.MapGroup("/api/admin").RequireAuthorization(p => p.RequireRole("Administrator", "Teacher"));
+        admin.AddEndpointFilter(async (context, next) => { if (context.HttpContext.User.IsInRole("Teacher")) await context.HttpContext.RequestServices.GetRequiredService<IntegrationService>().Teacher(User(context.HttpContext), context.HttpContext.RequestAborted); return await next(context); });
         admin.MapGet("/questions", async (MathHubDbContext db, CancellationToken ct) => await db.Questions.AsNoTracking().OrderBy(q => q.Context).ThenBy(q => q.Difficulty).ToListAsync(ct));
-        admin.MapPost("/questions", async (QuestionCommand r, MathHubDbContext db, CancellationToken ct) => { ValidateQuestion(r); var q = new QuestionRow { Context = r.Context, Text = r.Text, Topic = r.Topic, OptionsJson = JsonSerializer.Serialize(r.Options), CorrectAnswer = r.CorrectAnswer, Difficulty = r.Difficulty, Active = r.Active }; db.Questions.Add(q); await db.SaveChangesAsync(ct); return Results.Created($"/api/admin/questions/{q.Id}", q); });
+        admin.MapPost("/questions", async (QuestionCommand r, MathHubDbContext db, CancellationToken ct) => { ValidateQuestion(r); var q = new QuestionRow { Context = r.Context, Text = r.Text, Topic = r.Topic, OptionsJson = JsonSerializer.Serialize(r.Options), CorrectAnswer = r.CorrectAnswer, Difficulty = r.Difficulty, Explanation = r.Explanation ?? "", Active = r.Active }; db.Questions.Add(q); await db.SaveChangesAsync(ct); return Results.Created($"/api/admin/questions/{q.Id}", q); });
         admin.MapPut("/questions/{id:guid}", async (Guid id, QuestionCommand r, MathHubDbContext db, CancellationToken ct) =>
         {
             ValidateQuestion(r); var old = await db.Questions.SingleOrDefaultAsync(q => q.Id == id, ct) ?? throw new RequestRejectedException(ErrorKind.NotFound, "question.missing", "Завдання не знайдено.");
             // Published questions are immutable. Existing tests keep their original statement and answer key.
-            old.Active = false; var q = new QuestionRow { Context = r.Context, Text = r.Text, Topic = r.Topic, OptionsJson = JsonSerializer.Serialize(r.Options), CorrectAnswer = r.CorrectAnswer, Difficulty = r.Difficulty, Active = r.Active, Version = old.Version + 1 }; db.Questions.Add(q); await db.SaveChangesAsync(ct); return Results.Ok(q);
+            old.Active = false; var q = new QuestionRow { Context = r.Context, Text = r.Text, Topic = r.Topic, OptionsJson = JsonSerializer.Serialize(r.Options), CorrectAnswer = r.CorrectAnswer, Difficulty = r.Difficulty, Explanation = r.Explanation ?? "", Active = r.Active, Version = old.Version + 1 }; db.Questions.Add(q); await db.SaveChangesAsync(ct); return Results.Ok(q);
         });
     }
     private static void ValidateQuestion(QuestionCommand r)
     {
-        if (!SeedData.Contexts.Any(c => c.Id == r.Context) || string.IsNullOrWhiteSpace(r.Text) || r.Text.Length > 2000 || string.IsNullOrWhiteSpace(r.Topic) || r.Topic.Length > 100 || r.Options is null || r.Options.Length != 4 || r.Options.Any(o => string.IsNullOrWhiteSpace(o) || o.Length > 200) || r.Options.Distinct().Count() != 4 || !r.Options.Contains(r.CorrectAnswer) || !double.IsFinite(r.Difficulty) || r.Difficulty is < 0 or > 100)
+        if (!SeedData.Contexts.Any(c => c.Id == r.Context) || string.IsNullOrWhiteSpace(r.Text) || r.Text.Length > 2000 || string.IsNullOrWhiteSpace(r.Topic) || r.Topic.Length > 100 || r.Options is null || r.Options.Length != 4 || r.Options.Any(o => string.IsNullOrWhiteSpace(o) || o.Length > 200) || r.Options.Distinct().Count() != 4 || !r.Options.Contains(r.CorrectAnswer) || !double.IsFinite(r.Difficulty) || r.Difficulty is < 0 or > 100 || (r.Explanation?.Length ?? 0) > 4000)
             throw new RequestRejectedException(ErrorKind.Validation, "question.invalid", "Потрібні контекст, текст, тема, 4 різні варіанти, правильна відповідь і складність 0–100.");
     }
     private static async Task CheckParent(MathHubDbContext db, Guid parentId, Guid childId, CancellationToken ct)

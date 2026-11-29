@@ -1,3 +1,4 @@
+using MathHub.Infrastructure.Integration;
 using System.Text.Json;
 using Microsoft.EntityFrameworkCore;
 using MathHub.Infrastructure.Persistence;
@@ -6,7 +7,7 @@ using MathHub.Modules.Billing.Application;
 using MathHub.Modules.Groups.Application;
 using MathHub.SharedKernel.Application;
 namespace MathHub.Infrastructure.Groups;
-public sealed class EnrollmentService(MathHubDbContext db, EfGroupRepository repository, IGroupMatchingStrategy matcher, IPaymentGateway gateway, IClock clock) : IEnrollmentService
+public sealed class EnrollmentService(MathHubDbContext db, EfGroupRepository repository, IGroupMatchingStrategy matcher, IPaymentGateway gateway, IClock clock, IntegrationService rules) : IEnrollmentService
 {
     private static RequestRejectedException Fail(ErrorKind kind, string code, string message) => new(kind, code, message);
     public async Task<IReadOnlyList<CourseView>> GetCoursesAsync(CancellationToken ct)
@@ -39,7 +40,7 @@ public sealed class EnrollmentService(MathHubDbContext db, EfGroupRepository rep
         await db.Enrollments.Where(e => e.StudentId == studentId && e.Status == "Reserved" && e.ReservedUntil <= clock.UtcNow).ExecuteUpdateAsync(e => e.SetProperty(x => x.Status, "Expired"), ct);
         if (await repository.HasActiveCourseEnrollmentAsync(studentId, course.Id, ct)) throw Fail(ErrorKind.Conflict, "course.duplicate", "У вас уже є активний запис або резерв на цей курс.");
         var age = IdentityService.Age(user.BirthDate, clock.UtcNow); var cohort = age < 9 ? "5–8" : age < 13 ? "9–12" : age < 16 ? "13–15" : age < 18 ? "16–17" : "18+";
-        var candidates = await db.Groups.Where(g => g.CourseId == course.Id && g.AgeCohort == cohort && g.Slot == command.Slot && !g.Archived).ToListAsync(ct);
+        var candidates = await db.Groups.Where(g => g.CourseId == course.Id && g.AgeCohort == cohort && g.Slot == command.Slot && !g.Archived && (g.DeltaLimit == 5 || user.ExtendedGroupConsent)).ToListAsync(ct);
         var domains = new List<MathHub.Modules.Groups.Domain.CohortGroup>(); foreach (var row in candidates) domains.Add(await repository.LoadAsync(row, ct));
         var selected = matcher.Select(domains, new(course.Id, cohort, score), clock.UtcNow);
         if (selected is null)
@@ -73,6 +74,13 @@ public sealed class EnrollmentService(MathHubDbContext db, EfGroupRepository rep
         if (valid) group.Confirm(enrollmentId, clock.UtcNow); else group.ExpireReservations(clock.UtcNow);
         await repository.SaveAsync(group, ct);
         db.Payments.Add(new PaymentRow { StudentId = studentId, EnrollmentId = enrollmentId, RequestId = requestId, Amount = current.PriceSnapshot, GatewayReference = charge.Reference, CreatedAt = clock.UtcNow, Status = valid ? "Succeeded" : "Refunded" });
+        if (valid) {
+            var u = await db.Accounts.SingleAsync(x=>x.Id==studentId,ct); u.Balance += current.PriceSnapshot;
+            if(u.Balance>=current.PriceSnapshot) u.LowBalanceSince=null;
+            db.Ledger.Add(new LedgerRow {StudentId=studentId,ActorId=studentId,RequestId=requestId,Kind="EnrollmentCredit",Amount=current.PriceSnapshot,Description="Передплата першого заняття",CreatedAt=clock.UtcNow});
+            await rules.Notify(studentId,$"enrollment:{enrollmentId}","Запис підтверджено","Вартість першого заняття зараховано на навчальний баланс. Розклад з’явиться після формування групи.",ct);
+            rules.Audit(studentId,"enrollment.confirm",enrollmentId);
+        }
         var result = new PaymentConfirmation(valid, valid ? await ViewAsync(current, ct) : null, valid ? "Тестову оплату прийнято. Місце у групі підтверджено." : "Резерв прострочено. Тестовий платіж компенсовано; кошти не списувалися.");
         Remember(studentId, "payment", requestId, payload, result); await db.SaveChangesAsync(ct); await tx.CommitAsync(ct); return result;
     }
@@ -90,6 +98,6 @@ public sealed class EnrollmentService(MathHubDbContext db, EfGroupRepository rep
         var active = await db.Enrollments.CountAsync(x => x.GroupId == g.Id && x.Status == "Active", ct);
         var occupied = await db.Enrollments.CountAsync(x => x.GroupId == g.Id && (x.Status == "Active" || x.Status == "Reserved" && x.ReservedUntil > clock.UtcNow), ct);
         var state = g.Archived ? "Archived" : active >= 5 ? "ClosedFull" : active >= 3 ? "Open" : "Forming";
-        return new(e.Id, course.Id, course.Title, g.Id, g.Slot, e.Status == "Reserved" && e.ReservedUntil <= clock.UtcNow ? "Expired" : e.Status, state, active, occupied, e.ScoreAtEntry, e.PriceSnapshot, e.ReservedUntil);
+        return new(e.Id, course.Id, course.Title, g.Id, g.Slot, e.Status == "Reserved" && e.ReservedUntil <= clock.UtcNow ? "Expired" : e.Status, state, active, occupied, e.ScoreAtEntry, e.PriceSnapshot, e.ReservedUntil, g.DeltaLimit);
     }
 }

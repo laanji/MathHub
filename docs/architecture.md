@@ -1,3 +1,5 @@
+> Історичний документ Лаб4. Актуальна реалізація Лаб5: [інтеграція](lab5-integration.md), [матриця вимог](lab5-requirements.md), [демонстрація](lab5-demo.md).
+
 # Архітектура MVP
 
 Модульний моноліт ASP.NET Core 8 / EF Core 8 / PostgreSQL 16 та React 18 + TypeScript. Одна БД розділена схемами `identity`, `assessment`, `groups`, `billing`, `platform`. Спільний Infrastructure-проєкт реалізує інтерфейси модулів без створення додаткових проєктів для кожного адаптера.

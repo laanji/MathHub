@@ -4,8 +4,8 @@ export default defineConfig({
     port: 5173,
     strictPort: true,
     proxy: {
-      "/api": "http://127.0.0.1:5080",
-      "/health": "http://127.0.0.1:5080",
+      "/api": { target: "https://localhost:5081", secure: false },
+      "/health": { target: "https://localhost:5081", secure: false },
     },
   },
   build: { sourcemap: false },

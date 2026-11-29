@@ -10,7 +10,7 @@ using MathHub.Modules.Assessment.Domain;
 using MathHub.Modules.Identity.Application;
 using MathHub.SharedKernel.Application;
 namespace MathHub.Infrastructure.Security;
-public sealed class IdentityService(MathHubDbContext db, JwtSettings settings, IClock clock, LocalMailStore mail) : IIdentityService
+public sealed class IdentityService(MathHubDbContext db, JwtSettings settings, IClock clock, LocalMailStore mail, MathHub.Infrastructure.Integration.IntegrationService rules) : IIdentityService
 {
     public static string Hash(string value) => Convert.ToHexString(SHA256.HashData(Encoding.UTF8.GetBytes(value)));
     private static RequestRejectedException Reject(ErrorKind kind, string code, string message) => new(kind, code, message);
@@ -30,7 +30,7 @@ public sealed class IdentityService(MathHubDbContext db, JwtSettings settings, I
         if (age < 16 && request.Role == "Student" && (!MailAddress.TryCreate(parentEmail, out _) || parentEmail == email))
             throw Reject(ErrorKind.Validation, "parent.email", "Для учня до 16 років потрібен окремий email батьків або опікуна.");
         if (await db.Accounts.AnyAsync(u => u.Email == email, ct)) throw Reject(ErrorKind.Conflict, "identity.email", "Цей email уже зареєстрований.");
-        var account = new AccountRow { Email = email, DisplayName = request.DisplayName.Trim(), PasswordHash = BCrypt.Net.BCrypt.HashPassword(request.Password, 11), BirthDate = request.BirthDate, Role = request.Role, IsActive = age >= 16 || request.Role == "Parent" };
+        var account = new AccountRow { Email = email, DisplayName = request.DisplayName.Trim(), PasswordHash = BCrypt.Net.BCrypt.HashPassword(request.Password, 11), BirthDate = request.BirthDate, Role = request.Role, EmailConfirmed = false, IsActive = age >= 16 || request.Role == "Parent" };
         db.Accounts.Add(account);
         string? code = null;
         if (!account.IsActive)
@@ -54,10 +54,11 @@ public sealed class IdentityService(MathHubDbContext db, JwtSettings settings, I
             await db.SaveChangesAsync(ct); await tx.CommitAsync(ct);
             throw Reject(ErrorKind.Unauthorized, "identity.login", "Некоректний email або пароль, або вхід тимчасово заблоковано.");
         }
+        if (!user.EmailConfirmed) throw Reject(ErrorKind.Forbidden, "email.unconfirmed", "Спочатку підтвердіть email посиланням із листа (локально: .local/mail). ");
         if (!user.IsActive) throw Reject(ErrorKind.Forbidden, "parent.pending", "Потрібне підтвердження батьків або опікуна.");
         user.FailedLogins = 0; user.LockedUntil = null;
         var session = new AuthSessionRow { UserId = user.Id, ExpiresAt = clock.UtcNow.AddDays(14) }; db.AuthSessions.Add(session);
-        var tokens = CreateTokens(user, session); await db.SaveChangesAsync(ct); await tx.CommitAsync(ct); return tokens;
+        rules.Audit(user.Id, "account.login", user.Id); var tokens = CreateTokens(user, session); await db.SaveChangesAsync(ct); await tx.CommitAsync(ct); return tokens;
     }
     private SessionTokens CreateTokens(AccountRow user, AuthSessionRow session)
     {
@@ -76,7 +77,7 @@ public sealed class IdentityService(MathHubDbContext db, JwtSettings settings, I
         if (current.Used) { session.Revoked = true; await db.SaveChangesAsync(ct); await tx.CommitAsync(ct); throw Reject(ErrorKind.Unauthorized, "refresh.reused", "Сесію відкликано. Увійдіть знову."); }
         var user = await db.Accounts.SingleAsync(u => u.Id == session.UserId, ct);
         if (session.Revoked || session.ExpiresAt <= clock.UtcNow || !user.IsActive) throw Reject(ErrorKind.Unauthorized, "refresh.expired", "Сесію завершено. Увійдіть знову.");
-        current.Used = true; var tokens = CreateTokens(user, session); await db.SaveChangesAsync(ct); await tx.CommitAsync(ct); return tokens;
+        current.Used = true; rules.Audit(user.Id, "account.refresh", user.Id); var tokens = CreateTokens(user, session); await db.SaveChangesAsync(ct); await tx.CommitAsync(ct); return tokens;
     }
     public async Task LogoutAsync(string? token, Guid? sessionId, CancellationToken ct)
     {

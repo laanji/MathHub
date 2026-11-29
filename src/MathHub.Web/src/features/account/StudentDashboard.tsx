@@ -17,6 +17,7 @@ export function StudentDashboard({
   groupsOnly?: boolean;
   onAccount: (a: Account) => void;
 }) {
+  const [elapsed, setElapsed] = useState(0);
   const [test, setTest] = useState<Test | null>(null);
   const [contexts, setContexts] = useState<Context[]>([]);
   const [courses, setCourses] = useState<Course[]>([]);
@@ -35,6 +36,23 @@ export function StudentDashboard({
     requestId: string;
   } | null>(null);
   const requests = useRef<Record<string, string>>({});
+  useEffect(() => {
+    const tick = () =>
+      setElapsed(
+        test?.question
+          ? Math.max(
+              0,
+              Math.floor(
+                (Date.now() - new Date(test.question.startedAt).getTime()) /
+                  1000,
+              ),
+            )
+          : 0,
+      );
+    tick();
+    const timer = setInterval(tick, 1000);
+    return () => clearInterval(timer);
+  }, [test?.question?.id]);
   async function load() {
     const [t, c, k, e, a] = await Promise.all([
       api<Test | null>("/student/tests/current"),
@@ -205,6 +223,17 @@ export function StudentDashboard({
                   {account.mathScore ?? "—"}
                   <small>/100</small>
                 </div>
+                <a href="#/progress">Переглянути теми та історію результатів</a>
+                {test?.result &&
+                  Date.now() - new Date(test.result.completedAt).getTime() >=
+                    30 * 86400000 && (
+                    <button
+                      className="button secondary"
+                      onClick={() => setTest(null)}
+                    >
+                      Повторна діагностика
+                    </button>
+                  )}
                 <span className="status success">
                   {account.rank
                     ? account.rank + " " + account.subRank
@@ -237,6 +266,10 @@ export function StudentDashboard({
                       max={20}
                       aria-label="Прогрес діагностики"
                     />
+                    <p className="question-timer">
+                      Час на завдання: {Math.floor(elapsed / 60)}:
+                      {String(elapsed % 60).padStart(2, "0")}
+                    </p>
                     <h2>{test.question.text}</h2>
                     <fieldset disabled={busy} className="answers">
                       <legend className="sr-only">Оберіть відповідь</legend>
@@ -270,10 +303,24 @@ export function StudentDashboard({
                   </>
                 ) : test?.result ? (
                   <>
+                    <a href="#/progress">
+                      Переглянути теми та історію результатів
+                    </a>
+                    {test?.result &&
+                      Date.now() -
+                        new Date(test.result.completedAt).getTime() >=
+                        30 * 86400000 && (
+                        <button
+                          className="button secondary"
+                          onClick={() => setTest(null)}
+                        >
+                          Повторна діагностика
+                        </button>
+                      )}
                     <span className="status success">
                       Діагностику завершено ✓
                     </span>
-                    <h2>Ваш старт — {test.result.mathScore} балів</h2>
+                    <h2>Ваш результат — {test.result.mathScore} балів</h2>
                     <p>
                       {test.result.rank} {test.result.subRank} · правильних
                       відповідей {test.result.correct} із {test.result.total}.
@@ -382,52 +429,65 @@ export function StudentDashboard({
               Група починає навчання від 3 підтверджених учнів, максимум — 5.
             </p>
             <div className="catalog-grid">
-              {courses.map((c, i) => (
-                <article
-                  className={"panel catalog-card catalog-" + i}
-                  key={c.id}
-                >
-                  <span className="eyebrow">НАПРЯМ 0{i + 1}</span>
-                  <h3>{c.title}</h3>
-                  <p>{c.description}</p>
-                  <strong className="course-price">
-                    {c.pricePerLesson} грн <small>/ заняття</small>
-                  </strong>
-                  <label>
-                    Зручний розклад
-                    <select
-                      value={slots[c.id] ?? c.slots[0]}
-                      onChange={(e) =>
-                        setSlots({ ...slots, [c.id]: e.target.value })
-                      }
-                    >
-                      {c.slots.map((s) => (
-                        <option key={s}>{s}</option>
-                      ))}
-                    </select>
-                  </label>
-                  <button
-                    className="button primary full"
-                    disabled={
-                      busy ||
-                      account.mathScore === null ||
-                      enrollments.some(
-                        (e) =>
-                          e.courseId === c.id &&
-                          (e.status === "Active" ||
-                            (e.status === "Reserved" &&
-                              new Date(e.reservedUntil).getTime() >
-                                Date.now())),
-                      )
-                    }
-                    onClick={() => reserve(c)}
+              {courses
+                .slice()
+                .sort((a, b) =>
+                  a.id ===
+                  new URLSearchParams(location.hash.split("?")[1]).get("course")
+                    ? -1
+                    : b.id ===
+                        new URLSearchParams(location.hash.split("?")[1]).get(
+                          "course",
+                        )
+                      ? 1
+                      : 0,
+                )
+                .map((c, i) => (
+                  <article
+                    className={"panel catalog-card catalog-" + i}
+                    key={c.id}
                   >
-                    {account.mathScore === null
-                      ? "Спочатку діагностика"
-                      : "Зарезервувати місце →"}
-                  </button>
-                </article>
-              ))}
+                    <span className="eyebrow">НАПРЯМ 0{i + 1}</span>
+                    <h3>{c.title}</h3>
+                    <p>{c.description}</p>
+                    <strong className="course-price">
+                      {c.pricePerLesson} грн <small>/ заняття</small>
+                    </strong>
+                    <label>
+                      Зручний розклад
+                      <select
+                        value={slots[c.id] ?? c.slots[0]}
+                        onChange={(e) =>
+                          setSlots({ ...slots, [c.id]: e.target.value })
+                        }
+                      >
+                        {c.slots.map((s) => (
+                          <option key={s}>{s}</option>
+                        ))}
+                      </select>
+                    </label>
+                    <button
+                      className="button primary full"
+                      disabled={
+                        busy ||
+                        account.mathScore === null ||
+                        enrollments.some(
+                          (e) =>
+                            e.courseId === c.id &&
+                            (e.status === "Active" ||
+                              (e.status === "Reserved" &&
+                                new Date(e.reservedUntil).getTime() >
+                                  Date.now())),
+                        )
+                      }
+                      onClick={() => reserve(c)}
+                    >
+                      {account.mathScore === null
+                        ? "Спочатку діагностика"
+                        : "Зарезервувати місце →"}
+                    </button>
+                  </article>
+                ))}
             </div>
           </section>
         </>

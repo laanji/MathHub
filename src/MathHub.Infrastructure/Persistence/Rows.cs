@@ -6,6 +6,10 @@ public sealed class AccountRow
     public string DisplayName { get; set; } = "";
     public string PasswordHash { get; set; } = "";
     public string Role { get; set; } = "Student";
+    public bool EmailConfirmed { get; set; } = true;
+    public bool ExtendedGroupConsent { get; set; }
+    public decimal Balance { get; set; }
+    public DateTimeOffset? LowBalanceSince { get; set; }
     public DateOnly BirthDate { get; set; }
     public bool IsActive { get; set; }
     public int FailedLogins { get; set; }
@@ -43,6 +47,7 @@ public sealed class RefreshTokenRow
 }
 public sealed class QuestionRow
 {
+    public string Explanation { get; set; } = "";
     public Guid Id { get; set; } = Guid.NewGuid();
     public string Context { get; set; } = "";
     public string Text { get; set; } = "";
@@ -55,6 +60,7 @@ public sealed class QuestionRow
 }
 public sealed class TestRow
 {
+    public DateTimeOffset QuestionStartedAt { get; set; } = DateTimeOffset.UtcNow;
     public Guid Id { get; set; } = Guid.NewGuid();
     public Guid StudentId { get; set; }
     public string Context { get; set; } = "";
@@ -82,6 +88,10 @@ public sealed class AnswerRow
 }
 public sealed class TeacherRow
 {
+    public Guid? UserId { get; set; }
+    public bool Verified { get; set; } = true;
+    public bool Active { get; set; } = true;
+    public string Qualification { get; set; } = "";
     public Guid Id { get; set; } = Guid.NewGuid();
     public string DisplayName { get; set; } = "";
     public string Subject { get; set; } = "";
@@ -114,6 +124,7 @@ public sealed class CourseRow
 }
 public sealed class GroupRow
 {
+    public Guid? TeacherId { get; set; }
     public Guid Id { get; set; } = Guid.NewGuid();
     public Guid CourseId { get; set; }
     public string AgeCohort { get; set; } = "";

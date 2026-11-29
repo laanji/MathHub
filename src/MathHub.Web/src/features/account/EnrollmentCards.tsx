@@ -46,7 +46,10 @@ export function EnrollmentCards({
             <p className="muted">
               Група №{e.groupId.slice(0, 8)} · запис №{e.id.slice(0, 8)}
             </p>
-            <p>{e.slot}</p>
+            <p>
+              {e.slot}{" "}
+              {e.deltaLimit === 10 && <strong>· Розширена група Δ ≤ 10</strong>}
+            </p>
             <p className="muted">
               {state[e.groupState]} · підтверджено {e.activeCount}/5 · зайнято з
               резервами {e.occupiedSeats}/5

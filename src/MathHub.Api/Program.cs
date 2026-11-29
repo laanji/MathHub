@@ -1,3 +1,4 @@
+using MathHub.Infrastructure.Integration;
 using System.Security.Claims;
 using System.Text;
 using System.Threading.RateLimiting;
@@ -50,8 +51,21 @@ builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme).AddJw
     };
 });
 builder.Services.AddAuthorization();
-builder.Services.AddRateLimiter(options => { options.RejectionStatusCode = 429; options.AddPolicy("auth", context => RateLimitPartition.GetFixedWindowLimiter(context.Connection.RemoteIpAddress?.ToString() ?? "local", _ => new() { PermitLimit = 30, Window = TimeSpan.FromMinutes(1), QueueLimit = 0 })); });
+builder.Services.AddRateLimiter(options => { options.RejectionStatusCode = 429; options.AddPolicy("auth", context => RateLimitPartition.GetFixedWindowLimiter(context.Connection.RemoteIpAddress?.ToString() ?? "local", _ => new() { PermitLimit = 20, Window = TimeSpan.FromMinutes(1), QueueLimit = 0 })); });
+builder.Services.AddScoped<IntegrationService>();
+builder.Services.AddScoped<LearningService>();
+builder.Services.AddScoped<PlatformService>();
+builder.Services.AddScoped<AccountService>();
+builder.Services.AddHostedService<NotificationWorker>();
+builder.Services.AddHostedService<BackupWorker>();
+builder.Logging.AddJsonConsole();
 var app = builder.Build();
+app.Use(async (context, next) => {
+    context.Response.Headers.XContentTypeOptions = "nosniff";
+    context.Response.Headers["Referrer-Policy"] = "strict-origin-when-cross-origin";
+    if (context.Request.Path.StartsWithSegments("/api")) context.Response.Headers.CacheControl = "no-store";
+    await next();
+});
 app.UseExceptionHandler(); app.UseAuthentication(); app.UseAuthorization(); app.UseRateLimiter();
 var webPath = Path.Combine(root.FullName, "src", "MathHub.Web", "dist");
 if (Directory.Exists(webPath))
@@ -61,7 +75,7 @@ if (Directory.Exists(webPath))
     app.UseStaticFiles(new StaticFileOptions { FileProvider = files });
 }
 app.MapGet("/health", async (MathHubDbContext db, CancellationToken ct) => await db.Database.CanConnectAsync(ct) ? Results.Ok(new { status = "healthy", database = "PostgreSQL" }) : Results.StatusCode(503));
-app.MapAssessmentPreview(); app.MapMvp(); app.MapCatalog();
+app.MapAssessmentPreview(); app.MapMvp(); app.MapCatalog(); app.MapIntegration();
 app.MapGet("/api/config", () => new { developmentMailbox = app.Environment.IsDevelopment(), paymentsMode = "mock" });
 if (app.Environment.IsDevelopment()) app.MapDevelopmentMailbox();
 await using (var scope = app.Services.CreateAsyncScope())

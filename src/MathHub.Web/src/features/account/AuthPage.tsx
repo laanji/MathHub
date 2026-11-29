@@ -27,27 +27,32 @@ export function AuthPage({
       const email = String(data.get("email"));
       const password = String(data.get("password"));
       if (register) {
-        const result = await api<{ message: string; requiresParent: boolean }>(
-          "/auth/register",
-          "POST",
-          {
-            email,
-            password,
-            displayName: data.get("displayName"),
-            birthDate: data.get("birthDate"),
-            role,
-            parentEmail: data.get("parentEmail") || null,
-            consent: data.get("consent") === "on",
-          },
-        );
-        if (result.requiresParent) {
+        const result = await api<{
+          message: string;
+          requiresParent: boolean;
+          requiresEmail: boolean;
+        }>("/auth/register", "POST", {
+          email,
+          password,
+          displayName: data.get("displayName"),
+          birthDate: data.get("birthDate"),
+          role,
+          parentEmail: data.get("parentEmail") || null,
+          consent: data.get("consent") === "on",
+        });
+        if (result.requiresParent || result.requiresEmail) {
           setNotice(result.message);
           return;
         }
       }
       await login(email, password);
       onSignedIn(await api<Account>("/auth/me"));
-      location.hash = "/account";
+      const next = sessionStorage.getItem("mathhub-next");
+      sessionStorage.removeItem("mathhub-next");
+      location.hash =
+        next?.startsWith("#/") && !next.startsWith("#/login")
+          ? next
+          : "/account";
     } catch (e) {
       setError((e as Error).message);
     } finally {
@@ -87,6 +92,7 @@ export function AuthPage({
             ? "Кілька деталей — і можна починати."
             : "Увійдіть, щоб продовжити навчальний шлях."}
         </p>
+        <a href="#/access">Забули пароль?</a>
         <div className="tabs">
           <a className={!register ? "selected" : ""} href="#/login">
             Вхід
@@ -97,7 +103,7 @@ export function AuthPage({
         </div>
         {notice ? (
           <div className="notice" role="status">
-            <h3>Потрібне підтвердження батьків</h3>
+            <h3>Підтвердьте реєстрацію</h3>
             <p>{notice}</p>
             <p>
               Для локальної демонстрації лист доступний у кабінеті батьків за

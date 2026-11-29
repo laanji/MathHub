@@ -6,6 +6,9 @@
     <ProjectReference Include="../Modules/Assessment/MathHub.Modules.Assessment.csproj" />
     <ProjectReference Include="../Modules/Groups/MathHub.Modules.Groups.csproj" />
     <ProjectReference Include="../Modules/Billing/MathHub.Modules.Billing.csproj" />
+    <ProjectReference Include="../Modules/Learning/MathHub.Modules.Learning.csproj" />
+    <ProjectReference Include="../Modules/Gamification/MathHub.Modules.Gamification.csproj" />
+    <ProjectReference Include="../Modules/Notifications/MathHub.Modules.Notifications.csproj" />
     <PackageReference Include="Npgsql.EntityFrameworkCore.PostgreSQL" Version="8.0.11" />
     <PackageReference Include="Microsoft.EntityFrameworkCore.Design" Version="8.0.22"><PrivateAssets>all</PrivateAssets></PackageReference>
     <PackageReference Include="System.IdentityModel.Tokens.Jwt" Version="8.14.0" />

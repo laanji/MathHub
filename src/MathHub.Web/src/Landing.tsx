@@ -100,6 +100,9 @@ export function Landing() {
                 Обрати напрям <span>→</span>
               </a>
             </div>
+            <a className="practice-link" href="#/practice">
+              Спробувати 5 завдань без реєстрації
+            </a>
             <div className="hero-proof">
               <span className="proof-icon">✳</span>
               <p>
