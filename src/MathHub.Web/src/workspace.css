@@ -214,7 +214,7 @@
   color: #bd245f;
   border-bottom: 2px solid #d92b70;
 }
-.narrow {
+.portal.narrow {
   max-width: 760px;
 }
 .workspace .page-actions {

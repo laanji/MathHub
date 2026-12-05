@@ -21,6 +21,7 @@ using MathHub.Modules.Identity.Application;
 using MathHub.SharedKernel.Application;
 
 var builder = WebApplication.CreateBuilder(args);
+builder.WebHost.ConfigureKestrel(o => { o.AddServerHeader = false; o.Limits.MaxRequestBodySize = 16 * 1024 * 1024; });
 var root = new DirectoryInfo(builder.Environment.ContentRootPath);
 while (root.Parent is not null && !File.Exists(Path.Combine(root.FullName, "MathHub.sln"))) root = root.Parent;
 builder.Configuration.AddJsonFile(Path.Combine(root.FullName, ".local", "appsettings.local.json"), optional: true, reloadOnChange: false).AddEnvironmentVariables();
@@ -29,6 +30,7 @@ var jwt = builder.Configuration.GetSection("Jwt").Get<JwtSettings>() ?? throw ne
 if (Encoding.UTF8.GetByteCount(jwt.Key) < 32) throw new InvalidOperationException("JWT key must contain at least 32 bytes.");
 builder.Services.AddSingleton(jwt);
 builder.Services.AddDbContext<MathHubDbContext>(o => o.UseNpgsql(connection));
+builder.Services.ConfigureHttpJsonOptions(o => o.SerializerOptions.UnmappedMemberHandling = System.Text.Json.Serialization.JsonUnmappedMemberHandling.Disallow);
 builder.Services.AddProblemDetails(); builder.Services.AddExceptionHandler<BusinessRuleExceptionHandler>();
 builder.Services.AddSingleton<IClock, SystemClock>(); builder.Services.AddSingleton<IScoringEngine, EloScoringEngine>();
 builder.Services.AddSingleton(new LocalMailStore(Path.Combine(root.FullName, ".local", "mail")));
@@ -51,7 +53,18 @@ builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme).AddJw
     };
 });
 builder.Services.AddAuthorization();
-builder.Services.AddRateLimiter(options => { options.RejectionStatusCode = 429; options.AddPolicy("auth", context => RateLimitPartition.GetFixedWindowLimiter(context.Connection.RemoteIpAddress?.ToString() ?? "local", _ => new() { PermitLimit = 20, Window = TimeSpan.FromMinutes(1), QueueLimit = 0 })); });
+builder.Services.AddRateLimiter(options => {
+    options.RejectionStatusCode = 429;
+    options.GlobalLimiter = PartitionedRateLimiter.Create<HttpContext, string>(context => !context.Request.Path.StartsWithSegments("/api")
+        ? RateLimitPartition.GetNoLimiter("static")
+        : RateLimitPartition.GetTokenBucketLimiter(context.User.FindFirstValue("sub") ?? context.Connection.RemoteIpAddress?.ToString() ?? "local",
+            _ => new TokenBucketRateLimiterOptions { TokenLimit = 300, TokensPerPeriod = 300, ReplenishmentPeriod = TimeSpan.FromMinutes(1), AutoReplenishment = true, QueueLimit = 0 }));
+    options.AddPolicy("auth", context => RateLimitPartition.GetFixedWindowLimiter(context.Connection.RemoteIpAddress?.ToString() ?? "local", _ => new() { PermitLimit = 20, Window = TimeSpan.FromMinutes(1), QueueLimit = 0 }));
+    options.OnRejected = async (context, ct) => {
+        context.HttpContext.Response.Headers.RetryAfter = context.Lease.TryGetMetadata(MetadataName.RetryAfter, out var retry) ? Math.Ceiling(retry.TotalSeconds).ToString(System.Globalization.CultureInfo.InvariantCulture) : "60";
+        await context.HttpContext.Response.WriteAsJsonAsync(new { detail = "Забагато запитів. Зачекайте хвилину та спробуйте знову.", code = "rate.limit" }, ct);
+    };
+});
 builder.Services.AddScoped<IntegrationService>();
 builder.Services.AddScoped<LearningService>();
 builder.Services.AddScoped<PlatformService>();
@@ -60,22 +73,16 @@ builder.Services.AddHostedService<NotificationWorker>();
 builder.Services.AddHostedService<BackupWorker>();
 builder.Logging.AddJsonConsole();
 var app = builder.Build();
-app.Use(async (context, next) => {
-    context.Response.Headers.XContentTypeOptions = "nosniff";
-    context.Response.Headers["Referrer-Policy"] = "strict-origin-when-cross-origin";
-    if (context.Request.Path.StartsWithSegments("/api")) context.Response.Headers.CacheControl = "no-store";
-    await next();
-});
-app.UseExceptionHandler(); app.UseAuthentication(); app.UseAuthorization(); app.UseRateLimiter();
+app.UseMiddleware<SiteSecurityMiddleware>();
+app.UseExceptionHandler(); app.UseRouting(); app.UseAuthentication(); app.UseAuthorization(); app.UseRateLimiter();
 var webPath = Path.Combine(root.FullName, "src", "MathHub.Web", "dist");
 if (Directory.Exists(webPath))
 {
     var files = new PhysicalFileProvider(webPath);
-    app.UseDefaultFiles(new DefaultFilesOptions { FileProvider = files });
     app.UseStaticFiles(new StaticFileOptions { FileProvider = files });
 }
 app.MapGet("/health", async (MathHubDbContext db, CancellationToken ct) => await db.Database.CanConnectAsync(ct) ? Results.Ok(new { status = "healthy", database = "PostgreSQL" }) : Results.StatusCode(503));
-app.MapAssessmentPreview(); app.MapMvp(); app.MapCatalog(); app.MapIntegration();
+app.MapAssessmentPreview(); app.MapMvp(); app.MapCatalog(); app.MapIntegration(); app.MapSitePages(webPath);
 app.MapGet("/api/config", () => new { developmentMailbox = app.Environment.IsDevelopment(), paymentsMode = "mock" });
 if (app.Environment.IsDevelopment()) app.MapDevelopmentMailbox();
 await using (var scope = app.Services.CreateAsyncScope())

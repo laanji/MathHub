@@ -47,7 +47,7 @@ public static class IntegrationEndpoints
         }).RequireRateLimiting("auth");
         auth.MapPost("/forgot", async (EmailCommand r, AccountService s, CancellationToken ct) => { await s.RequestReset(r.Email, ct); return Results.Ok(new { message = "Якщо активний акаунт існує, одноразове посилання надіслано. У локальній версії лист знаходиться у .local/mail." }); }).RequireRateLimiting("auth");
         auth.MapPost("/access", async (AccessCommand r, AccountService s, CancellationToken ct) => { await s.Consume(r.Token, r.Password, ct); return Results.NoContent(); }).RequireRateLimiting("auth");
-        auth.MapPut("/profile", async (ProfileCommand r, HttpContext c, MathHubDbContext db, CancellationToken ct) => { var u = await db.Accounts.SingleAsync(x => x.Id == User(c), ct); u.DisplayName = Text(r.DisplayName, 100, "Ім’я"); await db.SaveChangesAsync(ct); return Results.NoContent(); }).RequireAuthorization();
+        auth.MapPut("/profile", async (ProfileCommand r, HttpContext c, MathHubDbContext db, CancellationToken ct) => { var u = await db.Accounts.SingleAsync(x => x.Id == User(c), ct); u.DisplayName = Text(r.DisplayName, 100, "ПІБ"); await db.SaveChangesAsync(ct); return Results.NoContent(); }).RequireAuthorization();
         auth.MapPost("/password", async (PasswordCommand r, HttpContext c, AccountService s, CancellationToken ct) => { await s.ChangePassword(User(c), r.CurrentPassword, r.NewPassword, ct); return Results.NoContent(); }).RequireAuthorization().RequireRateLimiting("auth");
         var learning = app.MapGroup("/api/learning").RequireAuthorization();
         learning.MapGet("/students/{id:guid}", async (Guid id, HttpContext c, LearningService s, CancellationToken ct) => await s.StudentOverview(User(c), id, ct));

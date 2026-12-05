@@ -21,9 +21,9 @@ export function GuestPractice() {
             <h2>Правильних відповідей: {result}/5</h2>
             <p>
               Це коротке знайомство з платформою. Результат не зберігається та
-              не є вашим MathScore.
+              не визначає ваш рейтинг знань.
             </p>
-            <a className="button primary" href="#/register">
+            <a className="button primary" href="/register">
               Створити акаунт і пройти діагностику
             </a>
           </>

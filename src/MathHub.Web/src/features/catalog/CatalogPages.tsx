@@ -1,7 +1,10 @@
+import { contextLabel } from "../../lib/labels";
 import { useEffect, useRef, useState } from "react";
 import { api } from "../../lib/api";
 import type { Account, Course, Enrollment } from "../../lib/types";
 import { EnrollmentCards } from "../account/EnrollmentCards";
+import { CoursePrice, monthlyCoursePrice } from "../../components/CoursePrice";
+import { CourseSymbol } from "../../components/CourseSymbol";
 type Teacher = {
   id: string;
   displayName: string;
@@ -41,11 +44,20 @@ function useList<T>(path: string) {
 export function CoursesPage() {
   const { items, error, loading, load } = useList<Course>("/courses");
   const [search, setSearch] = useState("");
-  const [context, setContext] = useState("");
+  const [context, setContext] = useState(
+    new URLSearchParams(location.search).get("context") ?? "",
+  );
   const [maxPrice, setMaxPrice] = useState("");
+  const visibleCourses = items.filter(
+    (c) =>
+      (!context || c.context === context) &&
+      (!maxPrice || monthlyCoursePrice(c.pricePerLesson) <= Number(maxPrice)) &&
+      (c.title + " " + c.description)
+        .toLowerCase()
+        .includes(search.toLowerCase()),
+  );
   return (
-    <main className="portal">
-      <span className="eyebrow">КАТАЛОГ MATHHUB</span>
+    <main className="portal courses-page">
       <h1>Курси математики</h1>
       <p>
         Оберіть напрям, зручний час і почніть навчання у мінігрупі. Оплата у
@@ -72,50 +84,73 @@ export function CoursesPage() {
           <option value="">Усі напрями</option>
           {Array.from(new Set(items.map((c) => c.context))).map((c) => (
             <option key={c} value={c}>
-              {c}
+              {contextLabel(c)}
             </option>
           ))}
         </select>
         <input
-          aria-label="Максимальна ціна заняття"
+          aria-label="Максимальний бюджет за 8 занять на місяць"
           type="number"
-          placeholder="Ціна до, грн"
+          min="0"
+          placeholder="Бюджет на місяць до, грн"
           value={maxPrice}
           onChange={(e) => setMaxPrice(e.target.value)}
         />
       </div>
+      {!loading && !error && visibleCourses.length === 0 && (
+        <div className="catalog-empty" role="status">
+          <h2>За цими умовами курсів немає</h2>
+          <p>Змініть напрям, пошуковий запит або місячний бюджет.</p>
+          <button
+            className="button secondary"
+            onClick={() => {
+              setSearch("");
+              setContext("");
+              setMaxPrice("");
+            }}
+          >
+            Скинути фільтри
+          </button>
+        </div>
+      )}
       <div className="catalog-grid">
-        {items
-          .filter(
-            (c) =>
-              (!context || c.context === context) &&
-              (!maxPrice || c.pricePerLesson <= Number(maxPrice)) &&
-              (c.title + " " + c.description)
-                .toLowerCase()
-                .includes(search.toLowerCase()),
-          )
-          .map((c, i) => (
-            <article className={"panel catalog-card catalog-" + i} key={c.id}>
-              <span className="status">Демонстраційний курс</span>
-              <h2>{c.title}</h2>
-              <p>{c.description}</p>
-              <strong className="course-price">
-                {c.pricePerLesson} грн <small>/ заняття</small>
-              </strong>
-              <p>{c.slots.join(" · ")}</p>
-              <div className="page-actions">
-                <a className="button primary" href={"#/groups?course=" + c.id}>
-                  Підібрати групу
-                </a>
-                <a
-                  className="button secondary"
-                  href={"#/payments?course=" + c.id}
-                >
-                  Перевірити оплату
-                </a>
-              </div>
-            </article>
-          ))}
+        {visibleCourses.map((c) => (
+          <article className={"course-offer offer-" + c.context} key={c.id}>
+            <div className="offer-topline">
+              <span className="offer-icon">
+                <CourseSymbol context={c.context} />
+              </span>
+              <span className="offer-context">{contextLabel(c.context)}</span>
+            </div>
+            <h2>{c.title}</h2>
+            <p className="offer-description">{c.description}</p>
+            <ul className="offer-facts">
+              <li>Онлайн</li>
+              <li>3–5 учнів</li>
+            </ul>
+            <div className="offer-schedule">
+              <strong>Доступний час</strong>
+              <ul>
+                {c.slots.map((slot) => (
+                  <li key={slot}>{slot}</li>
+                ))}
+              </ul>
+            </div>
+            <CoursePrice pricePerLesson={c.pricePerLesson} />
+            <div className="offer-actions">
+              <a
+                className="button primary offer-cta"
+                href={"/groups?course=" + c.id}
+                aria-label={"Обрати групу та записатися: " + c.title}
+              >
+                Обрати групу та записатися
+              </a>
+              <a className="offer-test-link" href={"/payments?course=" + c.id}>
+                Перевірити оплату
+              </a>
+            </div>
+          </article>
+        ))}
       </div>
     </main>
   );
@@ -123,8 +158,7 @@ export function CoursesPage() {
 export function TeachersPage() {
   const { items, error, loading, load } = useList<Teacher>("/teachers");
   return (
-    <main className="portal">
-      <span className="eyebrow">КОМАНДА MATHHUB</span>
+    <main className="portal teachers-page">
       <h1>Наші викладачі</h1>
       <p>Знайомтеся з викладачами математики MathHub.</p>
       {loading && <p role="status">Завантажуємо профілі…</p>}
@@ -135,7 +169,7 @@ export function TeachersPage() {
       )}
       <div className="teacher-grid">
         {items.map((t, i) => (
-          <article className="panel" key={t.id}>
+          <article className="panel teacher-card" key={t.id}>
             <img
               className={"teacher-photo teacher-photo-" + i}
               src={t.photoPath}
@@ -156,7 +190,7 @@ export function TeachersPage() {
 }
 export function SignInPrompt({ title }: { title: string }) {
   useEffect(() => {
-    sessionStorage.setItem("mathhub-next", location.hash);
+    sessionStorage.setItem("mathhub-next", location.pathname + location.search);
   }, []);
   return (
     <main className="portal">
@@ -165,13 +199,13 @@ export function SignInPrompt({ title }: { title: string }) {
         <h2>Увійдіть у свій акаунт</h2>
         <p>
           Групи, записи й історія оплат прив’язані до користувача. Для резерву
-          потрібен MathScore; демонстрацію оплати можна пройти окремо.
+          потрібен рейтинг знань; демонстрацію оплати можна пройти окремо.
         </p>
         <div className="page-actions">
-          <a className="button primary" href="#/login">
+          <a className="button primary" href="/login">
             Увійти
           </a>
-          <a className="button secondary" href="#/register">
+          <a className="button secondary" href="/register">
             Реєстрація
           </a>
         </div>
@@ -185,7 +219,7 @@ export function PaymentsPage({ account }: { account: Account }) {
   const [demo, setDemo] = useState<Payment[]>([]);
   const [payments, setPayments] = useState<Payment[]>([]);
   const [course, setCourse] = useState(
-    new URLSearchParams(location.hash.split("?")[1]).get("course") ?? "",
+    new URLSearchParams(location.search).get("course") ?? "",
   );
   const [scenario, setScenario] = useState("success");
   const [busy, setBusy] = useState(false);
@@ -352,7 +386,7 @@ export function PaymentsPage({ account }: { account: Account }) {
                 />
                 <a
                   className="button secondary"
-                  href={"#/groups?course=" + course}
+                  href={"/groups?course=" + course}
                 >
                   Групи та мої записи
                 </a>
@@ -360,7 +394,7 @@ export function PaymentsPage({ account }: { account: Account }) {
             ) : (
               <p>
                 Підтвердити резерв дитини можна в{" "}
-                <a href="#/account">батьківському кабінеті</a>.
+                <a href="/account">батьківському кабінеті</a>.
               </p>
             )}
           </section>

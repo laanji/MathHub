@@ -1,6 +1,5 @@
-@import url("https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;650;700;750;800&display=swap");
 :root {
-  font-family: Manrope, Arial, sans-serif;
+  font-family: "Golos Text", Arial, sans-serif;
   color: #141416;
   background: #fafafa;
   font-synthesis: none;
@@ -244,7 +243,7 @@ h1 > span:not(.pink-period) {
   font-size: 73px;
   color: #eedee6;
   transform: rotate(-12deg);
-  font-family: Georgia, serif;
+  font-family: "Unbounded", "Golos Text", sans-serif;
 }
 .test-description {
   font-size: 12px;
@@ -404,7 +403,7 @@ h1 > span:not(.pink-period) {
   font-weight: 800;
 }
 .course-mark {
-  font-family: Georgia, serif;
+  font-family: "Unbounded", "Golos Text", sans-serif;
   font-size: 86px;
   line-height: 1;
   color: #7ca894;

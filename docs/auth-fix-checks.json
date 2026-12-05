@@ -1,0 +1,55 @@
+{
+  "checkedOn": "2026-12-03",
+  "api": {
+    "checkedAt": "2026-12-03T15:46:34.163789+00:00",
+    "passed": [
+      "Registration, email confirmation and authenticated sessions",
+      "Guest practice provides five questions without answer keys",
+      "Full diagnostic persisted for 1",
+      "Full diagnostic persisted for 2",
+      "Full diagnostic persisted for 3",
+      "Three students share a ready group",
+      "Enrollment credits exactly one prepaid lesson",
+      "Teacher invitation, verification gate and group assignment",
+      "Schedule rejects overlapping lessons",
+      "Homework resubmissions, grading and feedback persist",
+      "Foreign student records and management access denied",
+      "Attendance charges once and activates low balance reminder",
+      "Wallet idempotence, payload conflict and declined payment",
+      "Recording visible to active student",
+      "Teacher cancellation refunds exactly once",
+      "Daily activity is once per day and does not change MathScore",
+      "Support conversation, read-only profile and restricted management",
+      "Notifications persisted",
+      "One-use password reset revokes previous sessions",
+      "Profile updates and current-password validation",
+      "Audit log populated",
+      "Parent confirmation, child payment restriction and parent access",
+      "Extended group matching rejects consent before seven-day waiting period",
+      "Private PNG/DOCX uploads, signature validation and foreign-file access",
+      "Teacher deactivation revokes login while preserving history"
+    ],
+    "count": 25
+  },
+  "browser": {
+    "passed": [
+      "Adult registration UI does not demand a parent account",
+      "Literal JSON copy confirms email through UI",
+      "Legacy escaped link and reopening verified email are handled",
+      "Confirmed account signs in through UI",
+      "Session survives full reload",
+      "Password reset through local mail and UI",
+      "New password signs in"
+    ],
+    "errors": [],
+    "mailFormatFixed": true
+  },
+  "recovery": {
+    "passed": [
+      "Used reset link gives a specific error",
+      "Recovery link resets the form and issues a fresh reset",
+      "VS Code mail helper selects and decodes the latest reset URL",
+      "Email confirmation mode and adaptive access form"
+    ]
+  }
+}

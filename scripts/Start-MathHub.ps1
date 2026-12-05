@@ -1,5 +1,6 @@
-param([switch]$NoBrowser)
+﻿param([switch]$NoBrowser)
 $ErrorActionPreference='Stop'
+. (Join-Path $PSScriptRoot 'Resolve-DotNet.ps1')
 $projectRoot=Split-Path $PSScriptRoot -Parent
 $localRoot=Join-Path $projectRoot '.local'
 function Wait-Api {
@@ -20,17 +21,17 @@ if(Test-Path $recordPath) {
         return
     }
 }
-& dotnet dev-certs https --check --trust *> $null
+& $dotnet dev-certs https --check --trust *> $null
 if($LASTEXITCODE -ne 0) {
     Write-Host 'Setting up the local ASP.NET HTTPS certificate. Confirm the Windows trust dialog if shown.'
-    & dotnet dev-certs https --trust
+    & $dotnet dev-certs https --trust
     if($LASTEXITCODE -ne 0){throw 'HTTPS certificate setup failed. Run: dotnet dev-certs https --trust'}
 }
 & (Join-Path $PSScriptRoot 'Initialize-Local.ps1')
 Push-Location $projectRoot
 try {
     Write-Host 'Building MathHub...'
-    & dotnet build MathHub.sln --configuration Debug --nologo -v quiet -m:1
+    & $dotnet build MathHub.sln --configuration Release --nologo -v quiet -m:1
     if($LASTEXITCODE -ne 0){throw 'Backend build failed.'}
     Push-Location (Join-Path $projectRoot 'src/MathHub.Web')
     try {
@@ -41,12 +42,12 @@ try {
         if($LASTEXITCODE -ne 0){throw 'Frontend build failed.'}
     } finally {Pop-Location}
 } finally {Pop-Location}
-$apiDll=Join-Path $projectRoot 'src/MathHub.Api/bin/Debug/net8.0/MathHub.Api.dll'
+$apiDll=Join-Path $projectRoot 'src/MathHub.Api/bin/Release/net10.0/MathHub.Api.dll'
 $contentRoot=Join-Path $projectRoot 'src/MathHub.Api'
 $previousEnvironment=$env:ASPNETCORE_ENVIRONMENT
 try {
     $env:ASPNETCORE_ENVIRONMENT='Development'
-    $server=Start-Process -FilePath (Get-Command dotnet).Source -ArgumentList @("`"$apiDll`"",'--urls','https://localhost:5081','--contentRoot',"`"$contentRoot`"") -WorkingDirectory $projectRoot -WindowStyle Hidden -PassThru -RedirectStandardOutput (Join-Path $localRoot 'api.log') -RedirectStandardError (Join-Path $localRoot 'api.error.log')
+    $server=Start-Process -FilePath $dotnet -ArgumentList @("`"$apiDll`"",'--urls','https://localhost:5081','--contentRoot',"`"$contentRoot`"") -WorkingDirectory $projectRoot -WindowStyle Hidden -PassThru -RedirectStandardOutput (Join-Path $localRoot 'api.log') -RedirectStandardError (Join-Path $localRoot 'api.error.log')
     @{ProcessId=$server.Id;StartTicks=$server.StartTime.ToUniversalTime().Ticks} | ConvertTo-Json | Set-Content -LiteralPath $recordPath -Encoding utf8
 } finally {$env:ASPNETCORE_ENVIRONMENT=$previousEnvironment}
 Wait-Api

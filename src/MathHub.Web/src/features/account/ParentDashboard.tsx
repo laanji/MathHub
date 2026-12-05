@@ -1,3 +1,4 @@
+import { givenName } from "../../lib/labels";
 import { useEffect, useRef, useState } from "react";
 import { api } from "../../lib/api";
 import type { Account, Child, Enrollment } from "../../lib/types";
@@ -87,7 +88,7 @@ export function ParentDashboard({ account }: { account: Account }) {
       <div className="dashboard-heading">
         <div>
           <span className="eyebrow">КАБІНЕТ БАТЬКІВ</span>
-          <h1>Вітаємо, {account.displayName.split(" ")[0]}.</h1>
+          <h1>Вітаємо, {givenName(account.displayName)}.</h1>
           <p>
             Підтверджуйте акаунти дітей і переглядайте їхні навчальні записи.
           </p>
@@ -117,7 +118,7 @@ export function ParentDashboard({ account }: { account: Account }) {
             Під час реєстрації дитини до 16 років вкажіть саме ваш email:{" "}
             <strong>{account.email}</strong>.
           </p>
-          <a href="#/register" className="button secondary">
+          <a href="/register" className="button secondary">
             Форма реєстрації →
           </a>
         </div>
@@ -171,7 +172,8 @@ export function ParentDashboard({ account }: { account: Account }) {
           ) : (
             <>
               <p className="child-score">
-                MathScore <strong>{c.mathScore ?? "ще не визначено"}</strong>
+                Рейтинг знань{" "}
+                <strong>{c.mathScore ?? "ще не визначено"}</strong>
               </p>
               <EnrollmentCards
                 items={items[c.id] ?? []}

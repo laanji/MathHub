@@ -1,0 +1,12 @@
+{
+  "checkedOn": "2026-12-03",
+  "checks": [
+    "Landing has no visible MathScore or English level names",
+    "Catalogue direction options are Ukrainian",
+    "Selecting Алгебра · 7–8 класи preserves context=intermediate and displays Алгебра без прогалин",
+    "Landing and internal footer use Математика у своєму темпі · 2026",
+    "Rating block has no horizontal overflow at 390px",
+    "TypeScript/Vite build and Prettier check pass"
+  ],
+  "compatibility": "API and database field names and context/rank values unchanged; localized presentation only"
+}

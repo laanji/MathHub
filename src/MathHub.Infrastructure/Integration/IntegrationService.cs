@@ -13,7 +13,7 @@ public sealed class IntegrationService(MathHubDbContext db, IClock clock)
     public static RequestRejectedException Error(string message, ErrorKind kind = ErrorKind.Validation) => new(kind, "integration.rule", message);
     public static string Text(string? value, int max, string label)
     {
-        if (string.IsNullOrWhiteSpace(value) || value.Trim().Length > max) throw Error($"{label}: від 1 до {max} символів.");
+        if (string.IsNullOrWhiteSpace(value) || value.Trim().Length > max || value.Any(c => char.IsControl(c) && c is not ('\n' or '\r' or '\t'))) throw Error($"{label}: від 1 до {max} символів.");
         return value.Trim();
     }
     public static string Url(string? value)

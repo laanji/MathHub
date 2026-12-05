@@ -1,0 +1,26 @@
+{
+  "checkedAt": "2026-12-03T17:23:10.663049+00:00",
+  "baseUrl": "https://localhost:5081",
+  "passed": [
+    "Frontend TypeScript + Vite production build passed",
+    "Frontend Prettier format check passed",
+    "Student sign-in and given-name identity in shared header",
+    "Rating immediately updated from undefined to 33/100 after 20-question diagnostic",
+    "Rating link opens progress; sticky header remains at viewport top during scroll",
+    "Personal navigation appears on home and internal pages with active-page indication",
+    "Daily correct answer persisted across reload and displayed in progress",
+    "Daily incorrect answer persisted across reload; activity summary immediately updates 0 to 1",
+    "Repeated daily POST cannot replace the first answer or increment streak twice",
+    "Daily completion does not change rating",
+    "Teacher grid has 4 columns at 1920px, 3 at 1366px, 2 at 768px and 1 at 390/360px",
+    "Student home and teacher page: no horizontal overflow at 360,390,768,1366,1920px",
+    "Guest home: no horizontal overflow at 360,390,768,1920px; clear sign-in CTA",
+    "Mobile menu closes after navigation, outside click and Escape; Escape restores toggle focus",
+    "No browser console errors observed in final session"
+  ],
+  "limits": [
+    "Targeted local UI/API acceptance checks; not a complete WCAG audit or cross-browser certification.",
+    "No server implementation or database schema changed in this task.",
+    "Day rollover handler reviewed in source; no manipulation of the system clock or real user records."
+  ]
+}

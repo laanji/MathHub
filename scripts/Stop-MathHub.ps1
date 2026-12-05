@@ -1,4 +1,4 @@
-$ErrorActionPreference='Stop'
+﻿$ErrorActionPreference='Stop'
 $projectRoot=Split-Path $PSScriptRoot -Parent
 $localRoot=Join-Path $projectRoot '.local'
 $recordPath=Join-Path $localRoot 'server.json'
@@ -7,8 +7,8 @@ if(Test-Path $recordPath) {
     $server=Get-Process -Id $record.ProcessId -ErrorAction SilentlyContinue
     if($server -and $server.StartTime.ToUniversalTime().Ticks -eq $record.StartTicks) {
         $command=Get-CimInstance Win32_Process -Filter "ProcessId=$($server.Id)"
-        $expectedDll=Join-Path $projectRoot 'src/MathHub.Api/bin/Debug/net8.0/MathHub.Api.dll'
-        if(!$command.CommandLine.Contains($expectedDll)){throw 'Unexpected process command line; refusing to stop.'}
+        $expectedDlls=@('src/MathHub.Api/bin/Debug/net8.0/MathHub.Api.dll','src/MathHub.Api/bin/Release/net8.0/MathHub.Api.dll','src/MathHub.Api/bin/Debug/net10.0/MathHub.Api.dll','src/MathHub.Api/bin/Release/net10.0/MathHub.Api.dll') | ForEach-Object { Join-Path $projectRoot $_ }
+        if(!($expectedDlls | Where-Object { $command.CommandLine.IndexOf($_,[StringComparison]::OrdinalIgnoreCase) -ge 0 })){throw 'Unexpected process command line; refusing to stop.'}
         Stop-Process -Id $server.Id
     }
     Remove-Item -LiteralPath $recordPath

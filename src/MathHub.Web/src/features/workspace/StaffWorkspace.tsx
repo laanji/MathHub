@@ -1,3 +1,4 @@
+import { contextLabels } from "../../lib/labels";
 import { useState } from "react";
 import { api } from "../../lib/api";
 import {
@@ -79,7 +80,7 @@ export function TeachingPage() {
                   .filter((m) => m.groupId === g.id)
                   .map((m) => (
                     <p key={m.studentId}>
-                      {m.displayName} — MathScore {m.mathScore}
+                      {m.displayName} — рейтинг знань {m.mathScore}
                     </p>
                   ))}
               </article>
@@ -390,14 +391,7 @@ type Course = {
   slotsJson: string;
   active: boolean;
 };
-const contexts = [
-  ["starter", "Початкова математика"],
-  ["elementary", "Дроби та відсотки"],
-  ["intermediate", "Алгебра 7–8"],
-  ["advanced", "Алгебра 9–10"],
-  ["proficient", "НМТ"],
-  ["master", "Поглиблена математика"],
-];
+const contexts = Object.entries(contextLabels);
 export function ManagementPage() {
   const r = useResource<{
     teachers: Teacher[];
@@ -408,6 +402,11 @@ export function ManagementPage() {
   const [search, setSearch] = useState("");
   return (
     <>
+      <p className="management-description">
+        Керуйте курсами, призначайте викладачів групам і запрошуйте працівників.
+        Звернення користувачів — у <a href="/support">підтримці</a>, історія
+        змін — у <a href="/audit">журналі дій</a>.
+      </p>
       <Messages {...r} />
       <div className="tabs">
         {[
@@ -519,7 +518,7 @@ export function ManagementPage() {
               <details className="panel">
                 <summary>Запросити викладача або консультанта</summary>
                 <p>
-                  Одноразове запрошення буде записано в .local/mail. Пароль
+                  Створіть одноразове посилання для активації акаунта. Пароль
                   встановлює власник акаунта за посиланням.
                 </p>
                 <Form
@@ -537,7 +536,7 @@ export function ManagementPage() {
                     )
                   }
                 >
-                  <Field label="Ім’я та прізвище" name="name" />
+                  <Field label="Прізвище, ім’я та по батькові" name="name" />
                   <Field label="Email" name="email" type="email" />
                   <Field
                     label="Спеціалізація"
@@ -731,6 +730,27 @@ function CourseForm({
     </Form>
   );
 }
+const auditActionLabels: Record<string, string> = {
+  "account.login": "Вхід в акаунт",
+  "account.refresh": "Оновлення сесії",
+  "account.verify": "Підтвердження email",
+  "account.reset": "Відновлення пароля",
+  "account.password": "Зміна пароля",
+  "account.invite": "Запрошення працівника",
+  "teacher.verify": "Перевірка профілю викладача",
+  "group.teacher": "Призначення викладача",
+  "group.archive": "Архівування групи",
+  "group.extended-consent": "Згода на розширений підбір групи",
+  "course.save": "Збереження курсу",
+  "enrollment.confirm": "Підтвердження запису",
+  "lesson.create": "Створення заняття",
+  "lesson.update": "Зміна заняття",
+  "lesson.cancel": "Скасування заняття",
+  "attendance.mark": "Відмітка відвідування",
+  "homework.create": "Створення домашньої роботи",
+  "homework.grade": "Оцінювання домашньої роботи",
+  "wallet.topup": "Поповнення балансу",
+};
 export function AuditPage() {
   const r = useResource<
     {
@@ -762,7 +782,9 @@ export function AuditPage() {
             {r.data?.map((a) => (
               <tr key={a.id}>
                 <td>{date(a.createdAt)}</td>
-                <td>{a.action}</td>
+                <td title={a.action}>
+                  {auditActionLabels[a.action] ?? a.action}
+                </td>
                 <td>{a.actorId.slice(0, 8)}</td>
                 <td>{a.targetId.slice(0, 8)}</td>
               </tr>

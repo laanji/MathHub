@@ -28,7 +28,7 @@ public static class MvpEndpoints
     }
     private static IResult Tokens(HttpContext c, SessionTokens t)
     {
-        c.Response.Cookies.Append(Cookie, t.RefreshToken, new CookieOptions { HttpOnly = true, Secure = c.Request.IsHttps, SameSite = SameSiteMode.Strict, Path = "/api/auth", MaxAge = TimeSpan.FromDays(14), IsEssential = true });
+        c.Response.Cookies.Append(Cookie, t.RefreshToken, new CookieOptions { HttpOnly = true, Secure = true, SameSite = SameSiteMode.Strict, Path = "/api/auth", MaxAge = TimeSpan.FromDays(14), IsEssential = true });
         c.Response.Headers.CacheControl = "no-store"; return Results.Ok(new { t.AccessToken, t.ExpiresAt });
     }
     public static void MapMvp(this WebApplication app)
@@ -37,7 +37,7 @@ public static class MvpEndpoints
         auth.MapPost("/register", async (RegisterAccount r, HttpContext c, IIdentityService s, AccountService accounts, CancellationToken ct) => { CheckOrigin(c); var result = await s.RegisterAsync(r, ct); await accounts.Issue(result.UserId, "Verify", ct); return Results.Ok(new { result.UserId, result.RequiresParent, requiresEmail = true, message = "Акаунт створено. Підтвердіть email одноразовим посиланням. У локальній версії відкрийте відповідний лист action-*.json у папці .local/mail через VS Code. Для дитини до 16 років також потрібне підтвердження батьків." }); }).RequireRateLimiting("auth");
         auth.MapPost("/login", async (SignIn r, HttpContext c, IIdentityService s, CancellationToken ct) => { CheckOrigin(c); return Tokens(c, await s.SignInAsync(r, ct)); }).RequireRateLimiting("auth");
         auth.MapPost("/refresh", async (HttpContext c, IIdentityService s, CancellationToken ct) => { CheckOrigin(c); return Tokens(c, await s.RefreshAsync(c.Request.Cookies[Cookie] ?? "", ct)); }).RequireRateLimiting("auth");
-        auth.MapPost("/logout", async (HttpContext c, IIdentityService s, CancellationToken ct) => { CheckOrigin(c); Guid? sid = Guid.TryParse(c.User.FindFirstValue("sid"), out var id) ? id : null; await s.LogoutAsync(c.Request.Cookies[Cookie], sid, ct); c.Response.Cookies.Delete(Cookie, new CookieOptions { Path = "/api/auth" }); return Results.NoContent(); });
+        auth.MapPost("/logout", async (HttpContext c, IIdentityService s, CancellationToken ct) => { CheckOrigin(c); Guid? sid = Guid.TryParse(c.User.FindFirstValue("sid"), out var id) ? id : null; await s.LogoutAsync(c.Request.Cookies[Cookie], sid, ct); c.Response.Cookies.Delete(Cookie, new CookieOptions { Path = "/api/auth", Secure = true, HttpOnly = true, SameSite = SameSiteMode.Strict }); return Results.NoContent(); });
         auth.MapGet("/me", async (HttpContext c, IIdentityService s, CancellationToken ct) => { c.Response.Headers.CacheControl = "no-store"; return Results.Ok(await s.GetAccountAsync(User(c), ct)); }).RequireAuthorization();
         app.MapGet("/api/contexts", () => SeedData.Contexts);
         app.MapGet("/api/courses", async (IEnrollmentService s, CancellationToken ct) => await s.GetCoursesAsync(ct));

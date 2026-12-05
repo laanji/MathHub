@@ -1,3 +1,4 @@
+import { givenName, levelLabel, pointsLabel } from "../../lib/labels";
 import { useEffect, useRef, useState } from "react";
 import { api } from "../../lib/api";
 import type {
@@ -8,6 +9,7 @@ import type {
   Test,
 } from "../../lib/types";
 import { EnrollmentCards } from "./EnrollmentCards";
+import { CoursePrice } from "../../components/CoursePrice";
 export function StudentDashboard({
   account,
   onAccount,
@@ -174,12 +176,12 @@ export function StudentDashboard({
           <h1>
             {groupsOnly
               ? "Групи та мої записи"
-              : "Привіт, " + account.displayName.split(" ")[0]}
+              : "Привіт, " + givenName(account.displayName)}
             <span className="pink-period">.</span>
           </h1>
           <p>Ваш рівень. Ваш розклад. Ваш наступний крок.</p>
         </div>
-        <a className="button secondary" href="#">
+        <a className="button secondary" href="/">
           На головну ↗
         </a>
       </div>
@@ -203,13 +205,14 @@ export function StudentDashboard({
               <p>
                 Пройдіть діагностику, оберіть курс і розклад нижче, зарезервуйте
                 місце та підтвердьте його тестовою оплатою. Група підбирається
-                автоматично за віком і MathScore; чужі профілі не показуємо.
+                автоматично за віком і рейтингом знань; чужі профілі не
+                показуємо.
               </p>
               <div className="page-actions">
-                <a className="button secondary" href="#/account">
+                <a className="button secondary" href="/account">
                   Діагностика в кабінеті
                 </a>
-                <a className="button secondary" href="#/payments">
+                <a className="button secondary" href="/payments">
                   Оплата та квитанції
                 </a>
               </div>
@@ -218,12 +221,12 @@ export function StudentDashboard({
           {!groupsOnly && (
             <div className="dashboard-grid">
               <section className="panel score-panel">
-                <span className="eyebrow">МІЙ MATHSCORE</span>
+                <span className="eyebrow">МІЙ РЕЙТИНГ ЗНАНЬ</span>
                 <div className="score-number">
                   {account.mathScore ?? "—"}
                   <small>/100</small>
                 </div>
-                <a href="#/progress">Переглянути теми та історію результатів</a>
+                <a href="/progress">Переглянути теми та історію результатів</a>
                 {test?.result &&
                   Date.now() - new Date(test.result.completedAt).getTime() >=
                     30 * 86400000 && (
@@ -236,7 +239,7 @@ export function StudentDashboard({
                   )}
                 <span className="status success">
                   {account.rank
-                    ? account.rank + " " + account.subRank
+                    ? levelLabel(account.rank, account.subRank)
                     : "Рівень ще не визначено"}
                 </span>
                 <p>
@@ -303,7 +306,7 @@ export function StudentDashboard({
                   </>
                 ) : test?.result ? (
                   <>
-                    <a href="#/progress">
+                    <a href="/progress">
                       Переглянути теми та історію результатів
                     </a>
                     {test?.result &&
@@ -320,14 +323,18 @@ export function StudentDashboard({
                     <span className="status success">
                       Діагностику завершено ✓
                     </span>
-                    <h2>Ваш результат — {test.result.mathScore} балів</h2>
+                    <h2>
+                      Ваш результат — {test.result.mathScore}{" "}
+                      {pointsLabel(test.result.mathScore)}
+                    </h2>
                     <p>
-                      {test.result.rank} {test.result.subRank} · правильних
-                      відповідей {test.result.correct} із {test.result.total}.
+                      {levelLabel(test.result.rank, test.result.subRank)} ·
+                      правильних відповідей {test.result.correct} із{" "}
+                      {test.result.total}.
                     </p>
                     <p>
-                      MathScore враховує складність завдань, а не лише відсоток
-                      правильних відповідей.
+                      Рейтинг знань враховує складність завдань, а не лише
+                      відсоток правильних відповідей.
                     </p>
                     <button
                       className="button primary"
@@ -425,20 +432,18 @@ export function StudentDashboard({
             <span className="eyebrow">НАСТУПНИЙ КРОК</span>
             <h2>Оберіть свій курс</h2>
             <p>
-              Підберемо мінігрупу за віком, розкладом і близьким MathScore.
-              Група починає навчання від 3 підтверджених учнів, максимум — 5.
+              Підберемо мінігрупу за віком, розкладом і близьким рейтингом
+              знань. Група починає навчання від 3 підтверджених учнів, максимум
+              — 5.
             </p>
             <div className="catalog-grid">
               {courses
                 .slice()
                 .sort((a, b) =>
-                  a.id ===
-                  new URLSearchParams(location.hash.split("?")[1]).get("course")
+                  a.id === new URLSearchParams(location.search).get("course")
                     ? -1
                     : b.id ===
-                        new URLSearchParams(location.hash.split("?")[1]).get(
-                          "course",
-                        )
+                        new URLSearchParams(location.search).get("course")
                       ? 1
                       : 0,
                 )
@@ -450,9 +455,7 @@ export function StudentDashboard({
                     <span className="eyebrow">НАПРЯМ 0{i + 1}</span>
                     <h3>{c.title}</h3>
                     <p>{c.description}</p>
-                    <strong className="course-price">
-                      {c.pricePerLesson} грн <small>/ заняття</small>
-                    </strong>
+                    <CoursePrice pricePerLesson={c.pricePerLesson} />
                     <label>
                       Зручний розклад
                       <select

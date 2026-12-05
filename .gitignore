@@ -16,3 +16,10 @@ work/
 *.tsbuildinfo
 
 .local/
+
+# Private certificates, database exports and local credentials
+*.pfx
+*.p12
+*.key
+*.dump
+*.pgpass

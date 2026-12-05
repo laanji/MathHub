@@ -1,0 +1,102 @@
+{
+  "/": {
+    "title": "Школа математики MathHub",
+    "description": "Визначте рівень знань, оберіть курс математики та навчайтеся в мінігрупі. Щоденна практика й особистий прогрес.",
+    "indexable": true
+  },
+  "/courses": {
+    "title": "Курси математики | MathHub",
+    "description": "Оберіть курс математики за напрямом, розкладом і місячним бюджетом. Прозорий розрахунок вартості для 8 занять.",
+    "indexable": true
+  },
+  "/teachers": {
+    "title": "Викладачі математики | MathHub",
+    "description": "Освіта, спеціалізація та досвід викладачів MathHub.",
+    "indexable": true
+  },
+  "/practice": {
+    "title": "Практика з математики без реєстрації | MathHub",
+    "description": "П’ять завдань із математики без створення акаунта. Для збереження прогресу увійдіть у MathHub.",
+    "indexable": true
+  },
+  "/login": {
+    "title": "Вхід в акаунт | MathHub",
+    "description": "Увійдіть в акаунт учня, батьків або працівника MathHub.",
+    "indexable": false
+  },
+  "/register": {
+    "title": "Реєстрація учня або батьків | MathHub",
+    "description": "Створіть акаунт MathHub та підтвердьте адресу електронної пошти.",
+    "indexable": false
+  },
+  "/access": {
+    "title": "Відновлення доступу | MathHub",
+    "description": "Відновіть пароль або підтвердьте email MathHub.",
+    "indexable": false
+  },
+  "/account": {
+    "title": "Мій навчальний простір | MathHub",
+    "description": "Ваш рейтинг знань, діагностика та записи на навчання.",
+    "indexable": false
+  },
+  "/learning": {
+    "title": "Моє навчання: заняття та домашні роботи | MathHub",
+    "description": "Розклад, матеріали занять, домашні роботи й оцінки.",
+    "indexable": false
+  },
+  "/progress": {
+    "title": "Мій прогрес і рейтинг знань | MathHub",
+    "description": "Історія діагностики, теми для повторення та щоденна практика.",
+    "indexable": false
+  },
+  "/groups": {
+    "title": "Групи та мої записи | MathHub",
+    "description": "Підбір мінігрупи за віком, рейтингом знань і розкладом.",
+    "indexable": false
+  },
+  "/payments": {
+    "title": "Оплата навчання та квитанції | MathHub",
+    "description": "Перевірте статус оплати й перегляньте квитанції MathHub.",
+    "indexable": false
+  },
+  "/wallet": {
+    "title": "Навчальний баланс та історія операцій | MathHub",
+    "description": "Баланс навчання, поповнення, списання та повернення.",
+    "indexable": false
+  },
+  "/notifications": {
+    "title": "Мої сповіщення | MathHub",
+    "description": "Повідомлення про навчання, оплату та відповіді підтримки.",
+    "indexable": false
+  },
+  "/support": {
+    "title": "Підтримка: звернення та відповіді | MathHub",
+    "description": "Зверніться до підтримки MathHub або перегляньте відповідь.",
+    "indexable": false
+  },
+  "/settings": {
+    "title": "Налаштування акаунта | MathHub",
+    "description": "Змініть ПІБ або пароль вашого акаунта MathHub.",
+    "indexable": false
+  },
+  "/teaching": {
+    "title": "Кабінет викладача: заняття та роботи | MathHub",
+    "description": "Керуйте заняттями своєї групи та перевіряйте домашні роботи.",
+    "indexable": false
+  },
+  "/management": {
+    "title": "Адміністрування: курси, групи та викладачі | MathHub",
+    "description": "Керування курсами, групами, викладачами та запрошеннями працівників.",
+    "indexable": false
+  },
+  "/audit": {
+    "title": "Журнал дій адміністратора | MathHub",
+    "description": "Історія важливих дій і змін у MathHub.",
+    "indexable": false
+  },
+  "/bank": {
+    "title": "Банк завдань з математики | MathHub",
+    "description": "Керування діагностичними завданнями та варіантами відповідей.",
+    "indexable": false
+  }
+}

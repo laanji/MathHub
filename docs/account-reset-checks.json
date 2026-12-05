@@ -1,0 +1,37 @@
+{
+  "checkedAt": "2026-12-04T07:58:40.914305+00:00",
+  "deletedRegisteredAccounts": 118,
+  "preservedBootstrapAdministrator": true,
+  "remainingRegisteredAccounts": 0,
+  "before": {
+    "registered": 118,
+    "bootstrapAdmin": 1,
+    "courses": 11,
+    "questions": 246,
+    "teacherProfiles": 10,
+    "tests": 64,
+    "enrollments": 63
+  },
+  "after": {
+    "registered": 0,
+    "bootstrapAdmin": 1,
+    "courses": 11,
+    "questions": 246,
+    "teacherProfiles": 10,
+    "tests": 0,
+    "enrollments": 0
+  },
+  "backup": ".local/backups/account-reset-20261204-095835-a5e2b72a/mathhub-before-reset.dump",
+  "checks": [
+    "Backup created and pg_restore archive listing validated before deletion",
+    "All registered accounts removed atomically; bootstrap administrator retained",
+    "Old access token and login fail after deletion",
+    "Same email can register, confirm and sign in with a new empty profile",
+    "Temporary re-registration account removed again",
+    "Course, question-bank and public teacher-profile counts unchanged",
+    "Backup fully restored and account count verified in an isolated database; temporary restore database removed"
+  ],
+  "backupRestorationVerified": true,
+  "savedAccountsInBackup": 119,
+  "extraArchivedStaleMail": 0
+}

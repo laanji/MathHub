@@ -1,3 +1,9 @@
+import { currentRoute, installNavigation, navigate } from "./lib/router";
+import { pageDefinitions, updatePageMetadata } from "./lib/pageMetadata";
+import { SiteFooter } from "./components/SiteFooter";
+import { SiteHeader } from "./components/SiteHeader";
+import "./site-polish.css";
+import "./ux-navigation.css";
 import { GuestPractice } from "./features/assessment/GuestPractice";
 import {
   WorkspaceNav,
@@ -16,7 +22,7 @@ import {
   AuditPage,
 } from "./features/workspace/StaffWorkspace";
 import "./workspace.css";
-import { useEffect, useState } from "react";
+import { useEffect, useState, useRef } from "react";
 import { Landing } from "./Landing";
 import { api, initializeSession, logout } from "./lib/api";
 import type { Account } from "./lib/types";
@@ -32,117 +38,151 @@ import {
   SignInPrompt,
 } from "./features/catalog/CatalogPages";
 export function App() {
-  const [route, setRoute] = useState(location.hash);
+  const [route, setRoute] = useState(currentRoute);
   const [account, setAccount] = useState<Account | null>(null);
   const [ready, setReady] = useState(false);
+  const previousPage = useRef(route.split("?")[0]);
+  useEffect(() => {
+    const page = route.split("?")[0];
+    if (previousPage.current === page) return;
+    previousPage.current = page;
+    const heading = document.querySelector<HTMLElement>("main h1");
+    if (heading) {
+      heading.tabIndex = -1;
+      heading.focus({ preventScroll: true });
+    }
+    window.scrollTo({ top: 0, left: 0, behavior: "instant" });
+  }, [route]);
   useEffect(() => {
     const change = () => {
-      setRoute(location.hash);
-      if (location.hash.startsWith("#/")) window.scrollTo(0, 0);
+      setRoute(currentRoute());
+      window.scrollTo({ top: 0, left: 0, behavior: "instant" });
     };
-    window.addEventListener("hashchange", change);
+    const uninstall = installNavigation(change);
     initializeSession()
       .then(async (ok) => {
         if (ok) setAccount(await api<Account>("/auth/me"));
       })
       .catch(() => setAccount(null))
       .finally(() => setReady(true));
-    return () => window.removeEventListener("hashchange", change);
+    return uninstall;
   }, []);
+  useEffect(
+    () => updatePageMetadata(route, account?.role),
+    [route, account?.role],
+  );
+  useEffect(() => {
+    if (route.split("?")[0] !== "/account" || !account) return;
+    const path =
+      account.role === "Administrator"
+        ? "/management"
+        : account.role === "Teacher"
+          ? "/teaching"
+          : account.role === "Support"
+            ? "/support"
+            : null;
+    if (path) navigate(path, true);
+  }, [route, account?.role]);
+  useEffect(() => {
+    const path = route.split("?")[0];
+    if (
+      ready &&
+      !account &&
+      pageDefinitions[path] &&
+      !pageDefinitions[path].indexable &&
+      !["/login", "/register", "/access"].includes(path)
+    )
+      sessionStorage.setItem("mathhub-next", route);
+  }, [route, account, ready]);
   async function signOut() {
     await logout();
     setAccount(null);
-    location.hash = "/login";
+    navigate("/login");
   }
-  if (!route.startsWith("#/")) return <Landing />;
+  const header = (
+    <SiteHeader
+      route={route}
+      account={account}
+      onSignOut={() => {
+        void signOut().catch(() => {
+          setAccount(null);
+          navigate("/login");
+        });
+      }}
+    />
+  );
+  if (route.split("?")[0] === "/")
+    return (
+      <>
+        <div className="site-shell">{header}</div>
+        {account && <WorkspaceNav account={account} route={route} />}
+        <Landing account={account} ready={ready} />
+      </>
+    );
   const page = route.split("?")[0];
-  const register = page === "#/register";
+  const register = page === "/register";
   const titles: Record<string, string> = {
-    "#/learning": "Моє навчання",
-    "#/progress": "Мій прогрес",
-    "#/wallet": "Баланс і операції",
-    "#/notifications": "Сповіщення",
-    "#/support": "Підтримка",
-    "#/settings": "Налаштування акаунта",
-    "#/teaching": "Кабінет викладача",
-    "#/management": "Керування платформою",
-    "#/audit": "Журнал аудиту",
+    "/learning": "Моє навчання",
+    "/progress": "Мій прогрес",
+    "/wallet": "Баланс і операції",
+    "/notifications": "Сповіщення",
+    "/support": "Підтримка",
+    "/settings": "Налаштування акаунта",
+    "/teaching": "Кабінет викладача",
+    "/management": "Керування платформою",
+    "/audit": "Журнал аудиту",
   };
   const effectivePage =
-    page === "#/account" && account?.role === "Teacher"
-      ? "#/teaching"
-      : page === "#/account" && account?.role === "Administrator"
-        ? "#/management"
-        : page === "#/account" && account?.role === "Support"
-          ? "#/support"
+    page === "/account" && account?.role === "Teacher"
+      ? "/teaching"
+      : page === "/account" && account?.role === "Administrator"
+        ? "/management"
+        : page === "/account" && account?.role === "Support"
+          ? "/support"
           : page;
   const title = titles[effectivePage];
-  const authRoute = register || route === "#/login";
+  const authRoute = register || page === "/login";
+  const restricted: Record<string, string[]> = {
+    "/management": ["Administrator"],
+    "/audit": ["Administrator"],
+    "/bank": ["Administrator", "Teacher"],
+    "/teaching": ["Teacher"],
+    "/learning": ["Student", "Parent"],
+    "/progress": ["Student", "Parent"],
+    "/wallet": ["Student", "Parent"],
+    "/groups": ["Student", "Parent"],
+  };
+  const forbidden =
+    account && restricted[page] && !restricted[page].includes(account.role);
+
   return (
     <>
-      <header className="header portal-header">
-        <a className="brand" href="#" aria-label="MathHub — на головну">
-          <img src="/brand/mathhub.png" alt="MathHub.ua" />
-        </a>
-        <nav>
-          <a href="#">Головна</a>
-          <a
-            href="#/courses"
-            aria-current={page === "#/courses" ? "page" : undefined}
-          >
-            Курси
+      <div className="site-shell">{header}</div>
+      {account && <WorkspaceNav account={account} route={route} />}
+      {forbidden ? (
+        <main className="portal">
+          <h1>Немає доступу до цього розділу</h1>
+          <p>Оберіть доступний розділ у меню свого акаунта.</p>
+          <a className="button primary" href="/account">
+            Мій простір
           </a>
-          <a
-            href="#/teachers"
-            aria-current={page === "#/teachers" ? "page" : undefined}
-          >
-            Наші викладачі
+        </main>
+      ) : !pageDefinitions[page] ? (
+        <main className="portal">
+          <h1>Сторінку не знайдено</h1>
+          <p>Перевірте адресу або оберіть потрібний розділ у меню.</p>
+          <a className="button primary" href="/">
+            На головну
           </a>
-          <a
-            href="#/groups"
-            aria-current={page === "#/groups" ? "page" : undefined}
-          >
-            Групи та записи
-          </a>
-          <a
-            href="#/payments"
-            aria-current={page === "#/payments" ? "page" : undefined}
-          >
-            Оплата
-          </a>
-          {account && <a href="#/account">Мій кабінет</a>}
-        </nav>
-        {account ? (
-          <div className="account-menu">
-            <span>{account.displayName}</span>
-            <button
-              className="button secondary"
-              onClick={() => {
-                signOut().catch(() => {
-                  setAccount(null);
-                  location.hash = "/login";
-                });
-              }}
-            >
-              Вийти
-            </button>
-          </div>
-        ) : (
-          <a className="header-cta" href={register ? "#/login" : "#/register"}>
-            {register ? "Увійти" : "Створити акаунт"}
-          </a>
-        )}
-      </header>
-      {account && <WorkspaceNav account={account} />}
-      {page === "#/practice" ? (
+        </main>
+      ) : page === "/practice" ? (
         <GuestPractice />
-      ) : page === "#/access" ? (
-        <AccessPage />
+      ) : page === "/access" ? (
+        <AccessPage key={route} />
       ) : title && account ? (
         <main className="portal workspace">
-          <span className="eyebrow">MATHHUB · ОСОБИСТИЙ ПРОСТІР</span>
           <h1>{title}</h1>
-          {effectivePage === "#/learning" &&
+          {effectivePage === "/learning" &&
           ["Student", "Parent"].includes(account.role) ? (
             <StudentSelect account={account}>
               {(id) => (
@@ -153,7 +193,7 @@ export function App() {
                 />
               )}
             </StudentSelect>
-          ) : effectivePage === "#/progress" &&
+          ) : effectivePage === "/progress" &&
             ["Student", "Parent"].includes(account.role) ? (
             <StudentSelect account={account}>
               {(id) => (
@@ -164,46 +204,45 @@ export function App() {
                 />
               )}
             </StudentSelect>
-          ) : effectivePage === "#/wallet" &&
+          ) : effectivePage === "/wallet" &&
             ["Student", "Parent"].includes(account.role) ? (
             <StudentSelect account={account}>
               {(id) => <WalletPage key={id} student={id} account={account} />}
             </StudentSelect>
-          ) : effectivePage === "#/notifications" ? (
+          ) : effectivePage === "/notifications" ? (
             <NotificationsPage />
-          ) : effectivePage === "#/support" ? (
+          ) : effectivePage === "/support" ? (
             <SupportPage account={account} />
-          ) : effectivePage === "#/settings" ? (
+          ) : effectivePage === "/settings" ? (
             <SettingsPage account={account} onAccount={setAccount} />
-          ) : effectivePage === "#/teaching" && account.role === "Teacher" ? (
+          ) : effectivePage === "/teaching" && account.role === "Teacher" ? (
             <TeachingPage />
-          ) : effectivePage === "#/management" &&
+          ) : effectivePage === "/management" &&
             account.role === "Administrator" ? (
             <ManagementPage />
-          ) : effectivePage === "#/audit" &&
-            account.role === "Administrator" ? (
+          ) : effectivePage === "/audit" && account.role === "Administrator" ? (
             <AuditPage />
           ) : (
             <p>Цей розділ недоступний для вашої ролі.</p>
           )}
         </main>
-      ) : page === "#/bank" &&
+      ) : page === "/bank" &&
         account &&
         ["Teacher", "Administrator"].includes(account.role) ? (
         <AdminBank />
-      ) : page === "#/courses" ? (
+      ) : page === "/courses" ? (
         <CoursesPage />
-      ) : page === "#/teachers" ? (
+      ) : page === "/teachers" ? (
         <TeachersPage />
       ) : !ready ? (
         <main className="portal">
           <p role="status">Перевіряємо сесію…</p>
         </main>
-      ) : (page === "#/groups" || page === "#/payments") && !account ? (
+      ) : (page === "/groups" || page === "/payments") && !account ? (
         <SignInPrompt
-          title={page === "#/groups" ? "Групи та мої записи" : "Оплата"}
+          title={page === "/groups" ? "Групи та мої записи" : "Оплата"}
         />
-      ) : page === "#/payments" && account ? (
+      ) : page === "/payments" && account ? (
         <PaymentsPage account={account} />
       ) : authRoute || !account ? (
         <AuthPage
@@ -216,20 +255,14 @@ export function App() {
           key={page}
           account={account}
           onAccount={setAccount}
-          groupsOnly={page === "#/groups"}
+          groupsOnly={page === "/groups"}
         />
       ) : account.role === "Parent" ? (
         <ParentDashboard account={account} />
       ) : (
         <AdminBank />
       )}
-      <footer>
-        <a className="footer-brand" href="#">
-          MathHub<span>.ua</span>
-        </a>
-        <p>Ваш наступний крок у математиці.</p>
-        <span>Навчальна платформа · 2026</span>
-      </footer>
+      <SiteFooter />
     </>
   );
 }

@@ -1,3 +1,5 @@
+import { DailyTask } from "../assessment/DailyTask";
+import { systemText } from "../../lib/labels";
 import { useEffect, useState, type FormEvent, type ReactNode } from "react";
 import { api, logout, download } from "../../lib/api";
 import type { Account, Child } from "../../lib/types";
@@ -137,7 +139,10 @@ export function Field({
         type={type}
         defaultValue={value}
         required={required}
-        maxLength={type === "text" ? 3000 : undefined}
+        minLength={type === "password" && name !== "current" ? 8 : undefined}
+        maxLength={
+          type === "password" ? 72 : type === "text" ? 3000 : undefined
+        }
       />
     </label>
   );
@@ -170,33 +175,62 @@ export function Form({
     </form>
   );
 }
-export function WorkspaceNav({ account }: { account: Account }) {
+export function WorkspaceNav({
+  account,
+  route,
+}: {
+  account: Account;
+  route: string;
+}) {
+  const student = account.role === "Student" || account.role === "Parent";
+  const overview =
+    account.role === "Teacher"
+      ? "/teaching"
+      : account.role === "Administrator"
+        ? "/management"
+        : account.role === "Support"
+          ? "/support"
+          : "/account";
+  const links = [
+    ...(student
+      ? [
+          ["/account", "Огляд"],
+          ["/learning", "Моє навчання"],
+          ["/progress", "Прогрес"],
+          ["/wallet", "Баланс"],
+        ]
+      : []),
+    ...(account.role === "Teacher"
+      ? [
+          ["/teaching", "Заняття й роботи"],
+          ["/bank", "Банк завдань"],
+        ]
+      : []),
+    ...(account.role === "Administrator"
+      ? [
+          ["/management", "Керування"],
+          ["/bank", "Банк завдань"],
+          ["/audit", "Аудит"],
+        ]
+      : []),
+    ["/notifications", "Сповіщення"],
+    ["/support", "Підтримка"],
+    ["/settings", "Налаштування"],
+  ];
+  const page =
+    route.split("?")[0] === "/account" ? overview : route.split("?")[0];
   return (
-    <nav className="workspace-nav" aria-label="Розділи кабінету">
-      <a href="#/account">Огляд</a>
-      {account.role === "Student" || account.role === "Parent" ? (
-        <>
-          <a href="#/learning">Моє навчання</a>
-          <a href="#/progress">Прогрес</a>
-          <a href="#/wallet">Баланс</a>
-        </>
-      ) : null}
-      {account.role === "Teacher" && (
-        <>
-          <a href="#/teaching">Заняття й роботи</a>
-          <a href="#/bank">Банк завдань</a>
-        </>
-      )}
-      {account.role === "Administrator" && (
-        <>
-          <a href="#/management">Керування</a>
-          <a href="#/bank">Банк завдань</a>
-          <a href="#/audit">Аудит</a>
-        </>
-      )}
-      <a href="#/notifications">Сповіщення</a>
-      <a href="#/support">Підтримка</a>
-      <a href="#/settings">Налаштування</a>
+    <nav className="workspace-nav personal-navigation" aria-label="Мій простір">
+      <span className="workspace-nav-label">Мій простір</span>
+      <ul>
+        {links.map(([href, label]) => (
+          <li key={href}>
+            <a href={href} aria-current={page === href ? "page" : undefined}>
+              {label}
+            </a>
+          </li>
+        ))}
+      </ul>
     </nav>
   );
 }
@@ -555,6 +589,7 @@ export function ProgressPage({
   student: string;
   readOnly: boolean;
 }) {
+  const [dailyStreak, setDailyStreak] = useState<number | null>(null);
   const r = useResource<{
     history: { id: string; score: number; completedAt: string }[];
     topics: {
@@ -571,14 +606,15 @@ export function ProgressPage({
       {r.data && (
         <>
           <section className="workspace-summary">
-            <span className="eyebrow">МАЛІ КРОКИ ЩОДНЯ</span>
-            <h2>Ваш вогник: {r.data.streak} дн.</h2>
+            <h2>Серія активності: {dailyStreak ?? r.data.streak} дн.</h2>
             <p>
               Заняття, здача домашньої роботи або щоденна задача подовжують
               серію один раз на день за Києвом.
             </p>
           </section>
-          {!readOnly && <DailyCard />}
+          {!readOnly && (
+            <DailyTask mode="progress" onStreakChange={setDailyStreak} />
+          )}
           <h2>Теми останньої діагностики</h2>
           <p>
             Орієнтир за відповідями: від 70% правильних — засвоєно у межах цього
@@ -606,7 +642,7 @@ export function ProgressPage({
               </tbody>
             </table>
           </div>
-          <h2>Історія MathScore</h2>
+          <h2>Історія рейтингу знань</h2>
           {r.data.history.map((t) => (
             <p key={t.id}>
               {date(t.completedAt)} — <b>{t.score}/100</b>
@@ -618,52 +654,6 @@ export function ProgressPage({
         </>
       )}
     </>
-  );
-}
-function DailyCard() {
-  const r = useResource<{
-    question: string;
-    options: number[];
-    completed: boolean;
-    correct: boolean;
-    streak: number;
-  }>("/portal/daily");
-  return (
-    <section className="panel daily-card">
-      <span className="eyebrow">ЗАДАЧА ДНЯ · БЕЗ ЗМІНИ MATHSCORE</span>
-      <Messages {...r} />
-      {r.data && (
-        <>
-          <h3>{r.data.question}</h3>
-          {r.data.completed ? (
-            <p>
-              {r.data.correct
-                ? "Правильна відповідь!"
-                : "Цього разу відповідь неправильна. Спробуйте нову задачу завтра."}{" "}
-              Вогник: {r.data.streak} дн.
-            </p>
-          ) : (
-            <div className="page-actions">
-              {r.data.options.map((n) => (
-                <button
-                  className="button secondary"
-                  disabled={r.busy}
-                  key={n}
-                  onClick={() =>
-                    void r.run(
-                      () => api("/portal/daily", "POST", { answer: n }),
-                      "Щоденну активність зараховано.",
-                    )
-                  }
-                >
-                  {n}
-                </button>
-              ))}
-            </div>
-          )}
-        </>
-      )}
-    </section>
   );
 }
 export function NotificationsPage() {
@@ -686,7 +676,7 @@ export function NotificationsPage() {
         >
           <small>{date(n.createdAt)}</small>
           <h3>{n.title}</h3>
-          <p>{n.body}</p>
+          <p>{systemText(n.body)}</p>
           {!n.read && (
             <button
               className="button secondary"
@@ -898,11 +888,7 @@ export function SettingsPage({
               })
             }
           >
-            <Field
-              label="Ім’я"
-              name="displayName"
-              value={account.displayName}
-            />
+            <Field label="ПІБ" name="displayName" value={account.displayName} />
           </Form>
         </section>
         <section className="panel">
@@ -917,14 +903,13 @@ export function SettingsPage({
                   newPassword: f.get("next"),
                 });
                 await logout();
-                location.href = location.pathname + "#/login";
-                location.reload();
+                location.assign("/login");
               })
             }
           >
             <Field label="Поточний пароль" name="current" type="password" />
             <Field
-              label="Новий пароль (від 10 символів)"
+              label="Новий пароль (від 8 символів)"
               name="next"
               type="password"
             />
@@ -935,9 +920,16 @@ export function SettingsPage({
   );
 }
 export function AccessPage() {
-  const params = new URLSearchParams(location.hash.split("?")[1]);
+  // Older JSON mail escaped ampersands; accept links copied literally from those files.
+  const query = location.search
+    .slice(1)
+    .replace(/(?:\\|%5c)u0026/gi, "&")
+    .replace(/&amp;/g, "&");
+  const params = new URLSearchParams(query);
   const token = params.get("token");
-  const [verification, setVerification] = useState(false);
+  const [verification, setVerification] = useState(
+    params.get("purpose") === "Verify",
+  );
   const purpose = params.get("purpose");
   const [error, setError] = useState("");
   const [notice, setNotice] = useState("");
@@ -956,7 +948,9 @@ export function AccessPage() {
       setNotice(
         token
           ? "Готово. Тепер можна увійти у свій акаунт."
-          : "Якщо акаунт існує, лист надіслано. Локально відкрийте .local/mail у VS Code та знайдіть свій action-*.json. Додайте значення link до адреси сайту.",
+          : verification
+            ? "Перевірте пошту. Якщо адреса очікує підтвердження, ви отримаєте лист із новим посиланням."
+            : "Перевірте пошту. Якщо акаунт із цією адресою існує, ви отримаєте лист із посиланням для відновлення пароля.",
       );
     } catch (e) {
       setError((e as Error).message);
@@ -972,11 +966,13 @@ export function AccessPage() {
             ? purpose === "Verify"
               ? "Підтвердження email"
               : "Встановіть пароль"
-            : "Відновлення доступу"}
+            : verification
+              ? "Підтвердження email"
+              : "Відновлення доступу"}
         </h1>
         <Messages error={error} notice={notice} />
         {!token && (
-          <label>
+          <label className="checkbox">
             <input
               type="checkbox"
               checked={verification}
@@ -994,7 +990,7 @@ export function AccessPage() {
             {token ? (
               purpose !== "Verify" && (
                 <Field
-                  label="Новий пароль (від 10 символів)"
+                  label="Новий пароль (від 8 символів)"
                   name="password"
                   type="password"
                 />
@@ -1004,7 +1000,20 @@ export function AccessPage() {
             )}
           </Form>
         )}
-        <a href="#/login">Повернутися до входу</a>
+        {token && (
+          <p>
+            <a
+              href={purpose === "Verify" ? "/access?purpose=Verify" : "/access"}
+            >
+              Запросити нове посилання
+            </a>
+          </p>
+        )}
+        <p>
+          Посилання підтверджує email або встановлює пароль. Для наступних
+          входів воно не потрібне.
+        </p>
+        <a href="/login">Повернутися до входу</a>
       </section>
     </main>
   );
@@ -1018,9 +1027,9 @@ function GroupConsent({ student }: { student: string }) {
     <details className="panel">
       <summary>Не вдається дочекатися групи?</summary>
       <p>
-        Після 7 діб можна погодитися на різницю MathScore до 10 балів. Група
-        стане розширеною лише за згодою всіх її учасників. До 16 років згоду
-        надають батьки.
+        Після 7 діб можна погодитися на різницю рейтингу знань до 10 балів.
+        Група стане розширеною лише за згодою всіх її учасників. До 16 років
+        згоду надають батьки.
       </p>
       <Messages error={error} notice={message} />
       <button

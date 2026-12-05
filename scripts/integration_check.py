@@ -21,7 +21,7 @@ class Client:
  def __init__(self):
   self.token=None;self.id=None;self.cookies=http.cookiejar.CookieJar();self.opener=urllib.request.build_opener(urllib.request.HTTPSHandler(context=context),urllib.request.HTTPCookieProcessor(self.cookies))
  def call(self,path,method='GET',body=None,status=200):
-  data=None if body is None else json.dumps(body).encode();headers={'Content-Type':'application/json'}
+  data=None if body is None else json.dumps(body).encode();headers={'Content-Type':'application/json','Origin':base}
   if self.token:headers['Authorization']='Bearer '+self.token
   for attempt in range(3):
    request=urllib.request.Request(base+'/api'+path,data=data,method=method,headers=headers)
@@ -38,12 +38,17 @@ class Client:
 def mail(email,purpose):
  for f in sorted((root/'.local/mail').glob('action-*.json'),key=lambda p:p.stat().st_mtime,reverse=True):
   d=json.loads(f.read_text(encoding='utf-8-sig'))
-  if d.get('to')==email and d.get('purpose')==purpose:return urllib.parse.parse_qs(d['link'].split('?')[1])['token'][0]
+  if d.get('to')==email and d.get('purpose')==purpose:
+   raw_link=f.read_text(encoding='utf-8-sig').split('"link": "',1)[1].split('"',1)[0]
+   assert raw_link==d['link'] and raw_link.startswith((base+'/access?',base+'/#/access?')),'Local mail must provide a directly copyable full URL'
+   assert not f.with_suffix('.txt').exists(),'Only JSON mail should be generated'
+   return urllib.parse.parse_qs(d['link'].split('?')[1])['token'][0]
  raise AssertionError('Expected local action email not found')
 def register(n,role='Student',birth='2000-01-01',parent=None):
  c=Client();email=f'{prefix}.{n}@example.test'
  result=c.call('/auth/register','POST',{'email':email,'password':password,'displayName':'Перевірка '+n,'birthDate':birth,'role':role,'parentEmail':parent,'consent':True})
  token=mail(email,'Verify');c.call('/auth/access','POST',{'token':token},204)
+ c.call('/auth/access','POST',{'token':token},204) # Reopening verified email is harmless, including before parent approval.
  c.email=email;c.id=result['userId']
  if not result['requiresParent']:c.login(email)
  return c

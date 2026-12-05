@@ -1,0 +1,543 @@
+/* Shared signed-in identity and daily practice. Keep task-critical text readable. */
+.site-shell {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  background: rgba(250, 250, 250, 0.97);
+  border-bottom: 1px solid #eee8ed;
+}
+.site-shell .header.site-header {
+  position: relative;
+  width: 100%;
+  max-width: 1744px;
+  height: 94px;
+  min-height: 94px;
+  padding: 0 48px;
+  gap: 24px;
+}
+.site-shell .site-header .site-account {
+  gap: 14px;
+}
+.site-header .header-rating {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  color: #17674f;
+  background: #edf8f3;
+  border: 1px solid #cae6da;
+  border-radius: 14px;
+  padding: 7px 14px;
+  min-height: 58px;
+}
+.site-header .header-rating > span {
+  font-size: 13px;
+  font-weight: 650;
+}
+.site-header .header-rating strong {
+  font-size: 22px;
+  line-height: 1.2;
+}
+.site-header .header-rating small {
+  font-size: 13px;
+  font-weight: 500;
+  margin-left: 3px;
+}
+.site-shell .site-header .account-identity {
+  border-radius: 16px;
+  padding: 8px 12px;
+  min-height: 58px;
+  gap: 10px;
+}
+.site-header .account-avatar {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: #fce5ef;
+  color: #a82056;
+  font-weight: 800;
+}
+.site-header .account-name {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+.site-header .account-name strong {
+  max-width: 135px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-size: 15px;
+}
+.site-header .account-name small {
+  font-size: 13px;
+  font-weight: 500;
+  color: #655862;
+}
+.workspace-nav.personal-navigation {
+  width: calc(100% - 96px);
+  max-width: 1648px;
+  margin: 16px auto 22px;
+  padding: 0 0 14px;
+  align-items: center;
+  gap: 20px;
+  border-bottom: 1px solid #e8e1e7;
+  flex-wrap: nowrap;
+}
+.personal-navigation .workspace-nav-label {
+  font-size: 14px;
+  font-weight: 800;
+  color: #655862;
+  white-space: nowrap;
+}
+.personal-navigation ul {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  gap: 6px;
+}
+.workspace-nav.personal-navigation a {
+  display: block;
+  padding: 11px 16px;
+  font-size: 15px;
+  min-height: 44px;
+  border-radius: 12px;
+  border-color: transparent;
+  background: transparent;
+  white-space: nowrap;
+}
+.workspace-nav.personal-navigation a[aria-current="page"] {
+  background: #fbe7ef;
+  color: #9d1f50;
+  border: 1px solid #e5a7c0;
+  font-weight: 800;
+  box-shadow: inset 0 -2px #c32b68;
+}
+.workspace-nav.personal-navigation a:hover {
+  background: #fbeef3;
+  border-color: #e4c9d5;
+}
+main h1[tabindex="-1"]:focus {
+  outline: none;
+}
+.daily-task {
+  background: #fff;
+  border: 1px solid #e7e1e7;
+  border-radius: 28px;
+  padding: 32px;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+.hero-refined .daily-task-home {
+  padding: 36px clamp(24px, 2.6vw, 48px);
+}
+.daily-task .daily-topline {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 15px;
+  font-weight: 700;
+  color: #62545f;
+  flex-wrap: wrap;
+}
+.daily-task .daily-streak {
+  background: #edf8f3;
+  color: #17674f;
+  padding: 7px 11px;
+  border-radius: 10px;
+  font-size: 14px;
+}
+.daily-task h2 {
+  font-size: clamp(28px, 2.7vw, 42px);
+  letter-spacing: -0.035em;
+  line-height: 1.15;
+  margin: 0;
+}
+.daily-task .daily-intro {
+  font-size: 18px;
+  color: #62545f;
+  line-height: 1.6;
+}
+.daily-task .daily-question {
+  padding: 28px 18px;
+  background: #f7f5fa;
+  border-radius: 20px;
+  text-align: center;
+  margin-top: 4px;
+}
+.daily-task .daily-question > span {
+  font-size: 15px;
+  color: #6a5868;
+}
+.daily-task .daily-question h3 {
+  font-size: clamp(24px, 2.1vw, 34px);
+  line-height: 1.4;
+  margin: 16px 0 0;
+  letter-spacing: -0.02em;
+}
+.daily-task form {
+  display: grid;
+  gap: 20px;
+}
+.daily-task .daily-options {
+  border: 0;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+  min-width: 0;
+}
+.daily-options legend {
+  font-size: 16px;
+  color: #62545f;
+  margin-bottom: 12px;
+}
+.daily-task .daily-options label {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border: 1px solid #d8ced8;
+  padding: 16px 8px;
+  border-radius: 14px;
+  cursor: pointer;
+  margin: 0;
+  font-size: 21px;
+  font-weight: 750;
+  color: #27212a;
+}
+.daily-task .daily-options input {
+  accent-color: #bd285f;
+  width: 16px;
+  height: 16px;
+  margin: 0;
+}
+.daily-task .daily-options label.is-selected {
+  background: #fcecf3;
+  border-color: #be2864;
+  box-shadow: inset 0 0 0 1px #be2864;
+  color: #a21f54;
+}
+.daily-options label:has(input:focus-visible) {
+  outline: 3px solid #9146a4;
+  outline-offset: 3px;
+}
+.daily-task .button {
+  font-size: 16px;
+  min-height: 50px;
+  border-radius: 12px;
+  padding: 14px 20px;
+  justify-content: center;
+}
+.daily-task .daily-submit {
+  width: 100%;
+}
+.daily-task .daily-submit:disabled {
+  background: #e7dce2;
+  color: #675661;
+  opacity: 1;
+}
+.daily-task .daily-footnote {
+  margin-top: auto;
+  padding-top: 20px;
+  border-top: 1px solid #eee6ed;
+  font-size: 15px;
+  line-height: 1.6;
+  color: #655961;
+}
+.daily-task .daily-result {
+  border-radius: 16px;
+  padding: 22px;
+  background: #edf8f3;
+  border: 1px solid #c5e3d5;
+  color: #17624b;
+  font-size: 18px;
+}
+.daily-task .daily-result.is-incorrect {
+  background: #fff6ed;
+  border-color: #eed9bf;
+  color: #794521;
+}
+.daily-task .daily-result p {
+  color: inherit;
+  margin: 8px 0 16px;
+  font-size: 16px;
+}
+.daily-task .daily-result a,
+.daily-task .daily-secondary {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  font-weight: 650;
+  font-size: 16px;
+}
+.daily-task .daily-error {
+  color: #942635;
+  font-size: 16px;
+}
+.daily-error button {
+  margin-top: 12px;
+}
+.daily-task .daily-invitation {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 18px;
+  padding: 18px 0;
+}
+.daily-invitation .daily-symbol {
+  color: #bb2864;
+  background: #fcecf3;
+  padding: 15px 22px;
+  border-radius: 16px;
+  font-size: 30px;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+}
+.daily-task .daily-invitation h3 {
+  margin: 0;
+  font-size: 24px;
+  letter-spacing: -0.02em;
+}
+.daily-task .daily-invitation p {
+  font-size: 17px;
+  color: #62545f;
+}
+.portal.teachers-page {
+  max-width: 1704px;
+}
+.teachers-page .teacher-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+}
+.teachers-page .teacher-card {
+  padding: 18px;
+  border-radius: 22px;
+  min-width: 0;
+}
+.teachers-page .teacher-photo {
+  height: 228px;
+  border-radius: 14px;
+  margin-bottom: 16px;
+  object-position: center 24%;
+}
+.teachers-page .teacher-photo-1 {
+  object-position: center 36%;
+}
+.teachers-page .teacher-card h2 {
+  font-size: 22px;
+  line-height: 1.3;
+  letter-spacing: -0.04em;
+  margin: 0 0 12px;
+}
+.teachers-page .teacher-card strong {
+  font-size: 15px;
+  color: #a32658;
+}
+.teachers-page .teacher-card p {
+  margin-top: 12px;
+  font-size: 16px;
+  line-height: 1.65;
+}
+@media (min-width: 1600px) {
+  .teachers-page .teacher-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+@media (max-width: 1280px) {
+  .site-shell .header.site-header {
+    grid-template-columns: 1fr auto auto;
+    gap: 20px;
+  }
+  .site-shell .site-menu-toggle {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    background: #fff;
+    border: 1px solid #ded5de;
+    border-radius: 12px;
+  }
+  .site-shell .header.site-header nav {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 24px;
+    right: 24px;
+    background: #fff;
+    border: 1px solid #e2d8e0;
+    border-radius: 18px;
+    padding: 16px;
+    box-shadow: 0 12px 30px #26142112;
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .site-shell .header.site-header nav.is-open {
+    display: flex;
+  }
+  .site-shell .header.site-header nav a {
+    padding: 12px;
+    border-radius: 8px;
+  }
+  .workspace-nav.personal-navigation {
+    align-items: flex-start;
+    gap: 6px;
+    flex-direction: column;
+  }
+}
+@media (max-width: 850px) {
+  .site-shell .header.site-header {
+    padding: 0 24px;
+  }
+  .workspace-nav.personal-navigation {
+    width: calc(100% - 48px);
+  }
+  .personal-navigation ul {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    max-width: 100%;
+    padding: 4px 4px 10px;
+  }
+  .personal-navigation .workspace-nav-label {
+    padding-left: 4px;
+  }
+  .teachers-page .teacher-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+  }
+  .teachers-page .teacher-photo {
+    height: 210px;
+  }
+}
+@media (max-width: 580px) {
+  .site-shell .header.site-header {
+    min-height: 80px;
+    height: auto;
+    padding: 8px 18px;
+    gap: 8px;
+  }
+  .site-shell .header.site-header.has-account {
+    grid-template-columns: 1fr auto;
+  }
+  .site-shell .has-account .site-account {
+    grid-column: 1 / -1;
+    justify-content: flex-end;
+    padding: 0 0 6px;
+    gap: 10px;
+  }
+  .site-shell .site-header .account-identity {
+    min-height: 48px;
+    padding: 6px 10px;
+  }
+  .site-shell .site-header .header-cta span {
+    display: flex;
+  }
+  .site-shell .site-header .account-avatar {
+    display: none;
+  }
+  .site-shell .site-header .account-name {
+    flex-direction: column;
+  }
+  .site-shell .site-header .header-rating {
+    min-height: 48px;
+    padding: 5px 10px;
+  }
+  .site-header .header-rating strong {
+    font-size: 19px;
+  }
+  .site-shell .site-header .signout-button {
+    min-height: 44px;
+    font-size: 14px;
+    padding: 8px 0;
+  }
+  .workspace-nav.personal-navigation {
+    width: calc(100% - 28px);
+    margin-top: 12px;
+    margin-bottom: 16px;
+    padding-bottom: 0;
+  }
+  .workspace-nav.personal-navigation a {
+    padding: 10px 12px;
+    font-size: 15px;
+  }
+  .hero-refined .daily-task-home,
+  .daily-task {
+    padding: 24px 20px;
+    border-radius: 22px;
+    gap: 16px;
+  }
+  .daily-task .daily-intro {
+    font-size: 17px;
+  }
+  .daily-task .daily-options {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .daily-task .daily-options label {
+    padding: 13px 8px;
+  }
+  .teachers-page .teacher-grid {
+    grid-template-columns: 1fr;
+  }
+  .teachers-page .teacher-photo {
+    height: 240px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+.site-shell .site-header nav ul {
+  display: flex;
+  align-items: center;
+  gap: clamp(16px, 1.7vw, 30px);
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+.site-shell .site-header nav li a {
+  display: block;
+}
+.portal .score-panel > a,
+.portal .test-panel > a {
+  display: block;
+  width: fit-content;
+  font-size: 16px;
+  font-weight: 650;
+  color: #9d1f50;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  margin: 16px 0;
+}
+.portal .score-panel > .status,
+.portal .test-panel > .status {
+  display: inline-block;
+  margin: 0 0 12px;
+}
+.portal .test-panel > .eyebrow {
+  display: block;
+  margin-bottom: 18px;
+}
+@media (max-width: 1280px) {
+  .site-shell .site-header nav ul {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+  }
+}
+@media (max-width: 580px) {
+  .site-shell .site-header .header-cta .account-avatar {
+    display: none;
+  }
+  .site-shell .site-header .account-name strong {
+    max-width: 110px;
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "checkedAt": "2026-12-04T07:56:27.041594+00:00",
+  "runtime": {
+    "sdk": "10.0.404",
+    "runtime": "10.0.15",
+    "source": "https://builds.dotnet.microsoft.com/dotnet/Sdk/10.0.404/dotnet-sdk-10.0.404-win-x64.zip",
+    "verifiedSha512": true
+  },
+  "npmKnownVulnerabilities": {
+    "info": 0,
+    "low": 0,
+    "moderate": 0,
+    "high": 0,
+    "critical": 0,
+    "total": 0
+  },
+  "nugetKnownVulnerabilities": 0,
+  "nugetScanScope": "direct and transitive packages; completed dotnet list package --vulnerable --include-transitive --no-restore --format json against nuget.org",
+  "serverPackages": {
+    "Microsoft.AspNetCore.Authentication.JwtBearer": "10.0.15",
+    "Microsoft.EntityFrameworkCore.Design": "10.0.15",
+    "Npgsql.EntityFrameworkCore.PostgreSQL": "10.0.4",
+    "System.IdentityModel.Tokens.Jwt": "8.25.0",
+    "BCrypt.Net-Next": "4.0.3"
+  },
+  "gitScan": {
+    "textBlobsScanned": 200,
+    "realLocalSecretMatches": [],
+    "credentialPatternMatches": [],
+    "scope": "all locally available Git refs and history; pattern scan is not a guarantee against every secret format"
+  }
+}

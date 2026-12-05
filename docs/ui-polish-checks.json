@@ -1,0 +1,32 @@
+{
+  "checkedOn": "2026-12-03",
+  "password": {
+    "checkedAt": "2026-12-03T16:46:59.004976+00:00",
+    "passed": [
+      "Registration rejects seven characters",
+      "Registration accepts exactly eight characters",
+      "Eight-character password signs in",
+      "Password change enforces the same eight-character minimum",
+      "Reset rejects seven and accepts eight without consuming invalid attempts"
+    ]
+  },
+  "browser": [
+    "Same five public navigation links on home, teacher catalogue and authenticated account",
+    "Five distinct practice questions, explanation after every answer, correct final count, restart resets progress",
+    "Wrong answer shown separately from the correct answer",
+    "PIB registration label and minlength=8 observed in DOM",
+    "Sign-in with exactly eight characters; sign-out from home",
+    "Guest overflow checked at 360,768,1366,1920px",
+    "Authenticated header overflow checked at 360,390,768,1366,1920px",
+    "Mobile navigation opens, closes on selection, keeps identical links",
+    "Final hero fits width at 1920x1080; bottom measured at 883px",
+    "Teacher page title and description are specific; private account marked noindex"
+  ],
+  "build": {
+    "backend": "Release build passed, 0 warnings, 0 errors",
+    "frontend": "TypeScript and Vite passed",
+    "format": "Prettier check passed"
+  },
+  "references": "Both Instagram reels were opened; visible frames and descriptions reviewed. Full audio transcript was unavailable.",
+  "scope": "Local mail retained. No public deployment or full SEO/security certification claimed."
+}

@@ -1,3 +1,4 @@
+import { systemText } from "./labels";
 let accessToken: string | null = null;
 let refreshing: Promise<boolean> | null = null;
 export class ApiError extends Error {
@@ -12,12 +13,12 @@ export class ApiError extends Error {
 async function parseError(response: Response) {
   const body = await response.json().catch(() => null);
   return new ApiError(
-    body?.detail ??
+    (body?.detail ? systemText(body.detail) : undefined) ??
       (response.status === 429
-        ? "Р—Р°Р±Р°РіР°С‚Рѕ СЃРїСЂРѕР±. Р—Р°С‡РµРєР°Р№С‚Рµ С…РІРёР»РёРЅСѓ."
+        ? "Забагато спроб. Зачекайте хвилину."
         : response.status === 401
-          ? "РЎРµСЃС–СЋ Р·Р°РІРµСЂС€РµРЅРѕ. РЈРІС–Р№РґС–С‚СЊ Р·РЅРѕРІСѓ."
-          : "РќРµ РІРґР°Р»РѕСЃСЏ РІРёРєРѕРЅР°С‚Рё Р·Р°РїРёС‚. РЎРїСЂРѕР±СѓР№С‚Рµ С‰Рµ СЂР°Р·."),
+          ? "Сесію завершено. Увійдіть знову."
+          : "Не вдалося виконати запит. Спробуйте ще раз."),
     response.status,
     body?.code ?? "request.failed",
   );
@@ -70,7 +71,7 @@ export async function api<T>(
     });
   } catch {
     throw new ApiError(
-      "РќРµРјР°С” Р·РІвЂ™СЏР·РєСѓ С–Р· СЃРµСЂРІРµСЂРѕРј. РџРµСЂРµРІС–СЂС‚Рµ РїС–РґРєР»СЋС‡РµРЅРЅСЏ С‚Р° РїРѕРІС‚РѕСЂС–С‚СЊ СЃРїСЂРѕР±Сѓ.",
+      "Немає зв’язку із сервером. Перевірте підключення та повторіть спробу.",
       0,
       "network",
     );

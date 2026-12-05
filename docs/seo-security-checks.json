@@ -1,0 +1,32 @@
+{
+  "checkedAt": "2026-12-04T18:35:35.565851+00:00",
+  "passed": [
+    "All 20 routes have unique server-rendered titles, descriptions, one clean canonical and HEAD support",
+    "Trailing slash, alternate casing and index.html redirect to a single URL",
+    "Unknown routes return 404; local deployment is excluded from indexing",
+    "Existing private administrator credentials work; management, bank, support and audit are accessible",
+    "Admin role and isAdmin injection rejected; ordinary student cannot access staff or foreign records",
+    "Forged price, amount, negative quantity, promo and payment status rejected; server price and idempotency preserved",
+    "SVG/script photo payloads rejected; names remain plain text rather than executable instructions",
+    "Environment, Git metadata, private settings and administrator helper are not exposed"
+  ],
+  "adminCapabilities": [
+    "courses",
+    "teachers",
+    "groups"
+  ],
+  "limitations": [
+    "Public indexing is intentionally disabled for this local Development instance.",
+    "Production mock payment guards are enforced in code; no real payment provider is configured."
+  ],
+  "browserChecks": [
+    "Client title/canonical match the current clean URL",
+    "Direct reload and browser Back work",
+    "Legacy hash route and email-purpose route migrate to clean paths",
+    "Login returns to the requested progress page",
+    "Student is denied access to the administrator screen",
+    "Unknown URL displays the 404 page",
+    "No horizontal overflow at 360,390,768,1366,1920px",
+    "No CSP violation observed"
+  ]
+}

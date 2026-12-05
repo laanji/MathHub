@@ -1,0 +1,138 @@
+/* Display typography with a distinct geometric silhouette; body remains easy to read. */
+:root {
+  --font-body: "Golos Text", Arial, sans-serif;
+  --font-display: "Unbounded", "Golos Text", sans-serif;
+  font-family: var(--font-body);
+}
+body,
+input,
+select,
+textarea,
+button {
+  font-family: var(--font-body);
+}
+body {
+  font-size: 17px;
+}
+h1,
+h2,
+h3,
+.portal h1,
+.portal h2,
+.portal h3 {
+  font-family: var(--font-display);
+  font-weight: 750;
+  letter-spacing: -0.045em;
+  overflow-wrap: anywhere;
+}
+.hero-refined h1 {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: clamp(44px, 3.9vw, 74px);
+  line-height: 1.16;
+  letter-spacing: -0.035em;
+}
+.portal h1 {
+  font-size: clamp(30px, 3.1vw, 46px);
+  line-height: 1.2;
+}
+.portal h2 {
+  font-size: clamp(23px, 2.1vw, 30px);
+  line-height: 1.35;
+}
+.portal h3 {
+  font-size: 21px;
+  line-height: 1.4;
+}
+.daily-task h2 {
+  font-size: clamp(27px, 2.25vw, 38px);
+  line-height: 1.3;
+}
+.daily-task .daily-question h3 {
+  font-size: clamp(22px, 1.8vw, 30px);
+  line-height: 1.5;
+}
+.daily-task .daily-invitation h3 {
+  font-size: 23px;
+  line-height: 1.4;
+}
+.teachers-page .teacher-card h2 {
+  font-size: 19px;
+  line-height: 1.45;
+  letter-spacing: -0.04em;
+}
+.portal.auth-layout .auth-form h2 {
+  font-family: var(--font-display);
+  font-size: clamp(23px, 2vw, 30px);
+}
+.score-number,
+.score-display > strong,
+.site-header .header-rating strong {
+  font-family: var(--font-display);
+  font-weight: 750;
+  font-variant-numeric: tabular-nums;
+}
+.site-header .header-rating strong {
+  font-size: 20px;
+}
+.site-header .header-rating small {
+  font-family: var(--font-body);
+}
+.button,
+.header-cta {
+  font-weight: 700;
+}
+.header.site-header nav,
+.workspace-nav.personal-navigation a {
+  font-weight: 650;
+}
+@media (max-width: 850px) {
+  .hero-refined h1 {
+    font-size: clamp(42px, 6.7vw, 62px);
+  }
+}
+@media (max-width: 580px) {
+  .hero-refined h1 {
+    font-size: clamp(30px, 8vw, 44px);
+    line-height: 1.2;
+    letter-spacing: -0.06em;
+  }
+  .daily-task h2 {
+    font-size: 26px;
+  }
+  .portal h1 {
+    font-size: 30px;
+  }
+  .portal h2 {
+    font-size: 23px;
+  }
+  .site-header .header-rating strong {
+    font-size: 18px;
+  }
+}
+
+.site-footer nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+.site-footer nav a,
+.site-footer > span {
+  font-size: 14px;
+}
+.hero-refined .hero-benefits {
+  line-height: 1.6;
+}
+.course .course-price {
+  margin-top: 20px;
+  font-size: 17px;
+}
+.course .course-meta {
+  margin-bottom: 24px;
+}
+.auth-intro .auth-role-help {
+  margin-top: 24px;
+}
+.management-description a {
+  text-decoration: underline;
+}

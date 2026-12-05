@@ -1,3 +1,4 @@
+import { navigate, safeReturnPath } from "../../lib/router";
 import { useState, type FormEvent } from "react";
 import { api, login } from "../../lib/api";
 import type { Account } from "../../lib/types";
@@ -12,6 +13,7 @@ export function AuthPage({
   const [birth, setBirth] = useState("");
   const [error, setError] = useState("");
   const [notice, setNotice] = useState("");
+  const [requiresParent, setRequiresParent] = useState(false);
   const [busy, setBusy] = useState(false);
   const under16 =
     !!birth &&
@@ -41,7 +43,10 @@ export function AuthPage({
           consent: data.get("consent") === "on",
         });
         if (result.requiresParent || result.requiresEmail) {
-          setNotice(result.message);
+          setRequiresParent(result.requiresParent);
+          setNotice(
+            "Щоб завершити реєстрацію, відкрийте лист із підтвердженням і перейдіть за посиланням.",
+          );
           return;
         }
       }
@@ -49,10 +54,7 @@ export function AuthPage({
       onSignedIn(await api<Account>("/auth/me"));
       const next = sessionStorage.getItem("mathhub-next");
       sessionStorage.removeItem("mathhub-next");
-      location.hash =
-        next?.startsWith("#/") && !next.startsWith("#/login")
-          ? next
-          : "/account";
+      navigate(safeReturnPath(next));
     } catch (e) {
       setError((e as Error).message);
     } finally {
@@ -62,64 +64,71 @@ export function AuthPage({
   return (
     <main className="portal auth-layout">
       <aside className="auth-intro">
-        <span className="eyebrow">ВАШ НАСТУПНИЙ КРОК</span>
-        <h1>
-          Математика починається
-          <br />з вас<span className="pink-period">.</span>
-        </h1>
-        <p>
-          Збережіть свій MathScore, знайдіть групу близького рівня та рухайтеся
-          у своєму темпі.
-        </p>
-        <div className="auth-steps">
-          <p>
-            <b>01</b> Створіть акаунт
-          </p>
-          <p>
-            <b>02</b> Визначте свій рівень
-          </p>
-          <p>
-            <b>03</b> Оберіть курс і розклад
-          </p>
-        </div>
-        <a href="#">← На головну</a>
-      </aside>
-      <section className="panel auth-form">
-        <span className="eyebrow">MATHHUB · ОСОБИСТИЙ КАБІНЕТ</span>
-        <h2>{register ? "Створити акаунт" : "Раді бачити вас"}</h2>
+        <h1>{register ? "Реєстрація в MathHub" : "Вхід до MathHub"}</h1>
         <p>
           {register
-            ? "Кілька деталей — і можна починати."
+            ? "Акаунт учня зберігає результати діагностики, записи на курси та домашні роботи. Батьківський акаунт дає доступ до навчання й оплат дитини."
+            : "Одна форма входу для учнів, батьків і працівників. Доступні розділи визначаються роллю акаунта."}
+        </p>
+        <p className="auth-role-help">
+          Викладачі й консультанти отримують запрошення від адміністратора.
+        </p>
+        <a href="/">← На головну</a>
+      </aside>
+      <section className="panel auth-form">
+        <h2>{register ? "Створити акаунт" : "Увійти в акаунт"}</h2>
+        <p>
+          {register
+            ? "Заповніть дані та підтвердьте email після реєстрації."
             : "Увійдіть, щоб продовжити навчальний шлях."}
         </p>
-        <a href="#/access">Забули пароль?</a>
+        <div className="auth-support-links">
+          <a href="/access">Забули пароль?</a>
+          <a href="/access?purpose=Verify">Не підтверджено email?</a>
+        </div>
         <div className="tabs">
-          <a className={!register ? "selected" : ""} href="#/login">
+          <a className={!register ? "selected" : ""} href="/login">
             Вхід
           </a>
-          <a className={register ? "selected" : ""} href="#/register">
+          <a className={register ? "selected" : ""} href="/register">
             Реєстрація
           </a>
         </div>
         {notice ? (
           <div className="notice" role="status">
-            <h3>Підтвердьте реєстрацію</h3>
+            <h3>Перевірте пошту</h3>
             <p>{notice}</p>
+
             <p>
-              Для локальної демонстрації лист доступний у кабінеті батьків за
-              кнопкою «Тестова пошта».
+              <a href="/access?purpose=Verify">
+                Надіслати нове підтвердження email
+              </a>
             </p>
-            <a
-              className="button primary"
-              href="#/register"
-              onClick={() => {
-                setNotice("");
-                setRole("Parent");
-                setBirth("");
-              }}
-            >
-              Створити акаунт батьків →
-            </a>
+            <p>
+              <a
+                className="button primary"
+                href="/login"
+                onClick={() => setNotice("")}
+              >
+                Перейти до входу
+              </a>
+            </p>
+            {requiresParent && (
+              <p>
+                Для учня до 16 років також потрібен акаунт батьків і
+                підтвердження зв’язку.{" "}
+                <a
+                  href="/register"
+                  onClick={() => {
+                    setNotice("");
+                    setRole("Parent");
+                    setBirth("");
+                  }}
+                >
+                  Створити акаунт батьків
+                </a>
+              </p>
+            )}
           </div>
         ) : (
           <form onSubmit={submit}>
@@ -136,9 +145,10 @@ export function AuthPage({
                   </select>
                 </label>
                 <label>
-                  Ім’я та прізвище
+                  Прізвище, ім’я та по батькові
                   <input
                     name="displayName"
+                    placeholder="Друченко Олексій Сергійович"
                     autoComplete="name"
                     required
                     maxLength={100}
@@ -174,12 +184,12 @@ export function AuthPage({
                 name="password"
                 autoComplete={register ? "new-password" : "current-password"}
                 required
-                minLength={register ? 10 : undefined}
+                minLength={register ? 8 : undefined}
                 maxLength={72}
               />
               {register && (
                 <small>
-                  Щонайменше 10 символів. Пароль не надсилається в листах.
+                  Щонайменше 8 символів. Пароль не надсилається в листах.
                 </small>
               )}
             </label>

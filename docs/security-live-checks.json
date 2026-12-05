@@ -1,0 +1,22 @@
+{
+  "checkedAt": "2026-12-04T07:53:27.545621+00:00",
+  "baseUrl": "https://localhost:5081",
+  "passed": [
+    "Security headers on the served page; no Server banner",
+    "Private files, source code and backups are not served",
+    "Unauthenticated private and admin routes denied",
+    "Untrusted Origin and cross-site cookie requests denied across auth and portal",
+    "No permissive CORS response to an attacker origin",
+    "Malformed JSON produces a safe error without stack trace",
+    "Secure HttpOnly SameSite refresh cookie and uncached account response",
+    "Student cannot access administrator or teacher functions",
+    "Foreign progress, balance and learning records denied",
+    "Unsafe upload, control character and self-assigned administrator role rejected",
+    "Logging out revokes an already-issued access token",
+    "Auth rate limit returns 429 with Retry-After"
+  ],
+  "limitations": [
+    "Targeted application checks and dependency scans are not an independent penetration test.",
+    "Local Development mode is retained for the local mail adapter; published environments must use Production."
+  ]
+}

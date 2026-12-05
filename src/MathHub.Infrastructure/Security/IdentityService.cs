@@ -19,10 +19,10 @@ public sealed class IdentityService(MathHubDbContext db, JwtSettings settings, I
     public async Task<RegistrationResult> RegisterAsync(RegisterAccount request, CancellationToken ct)
     {
         var email = (request.Email ?? "").Trim().ToLowerInvariant();
-        if (!MailAddress.TryCreate(email, out var parsed) || parsed.Address != email || email.Length > 254 || string.IsNullOrWhiteSpace(request.DisplayName) || request.DisplayName.Trim().Length > 100)
-            throw Reject(ErrorKind.Validation, "identity.invalid", "Вкажіть коректні ім’я та email.");
-        if (string.IsNullOrEmpty(request.Password) || request.Password.Length < 10 || Encoding.UTF8.GetByteCount(request.Password) > 72)
-            throw Reject(ErrorKind.Validation, "password.length", "Пароль має містити щонайменше 10 символів і не більше 72 байтів.");
+        if (!MailAddress.TryCreate(email, out var parsed) || parsed.Address != email || email.Length > 254 || string.IsNullOrWhiteSpace(request.DisplayName) || request.DisplayName.Trim().Length > 100 || request.DisplayName.Any(char.IsControl))
+            throw Reject(ErrorKind.Validation, "identity.invalid", "Вкажіть коректні ПІБ та email.");
+        if (string.IsNullOrEmpty(request.Password) || request.Password.Length < 8 || Encoding.UTF8.GetByteCount(request.Password) > 72)
+            throw Reject(ErrorKind.Validation, "password.length", "Пароль має містити щонайменше 8 символів і не більше 72 байтів.");
         var age = Age(request.BirthDate, clock.UtcNow);
         if (age is < 5 or > 100 || request.Role is not ("Student" or "Parent") || request.Role == "Parent" && age < 16 || !request.Consent)
             throw Reject(ErrorKind.Validation, "identity.profile", "Перевірте дату народження, роль та згоду на обробку даних.");

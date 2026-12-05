@@ -1,0 +1,374 @@
+/* Shared brand tokens and surface treatments across public and account pages. */
+:root {
+  --ink: #141416;
+  --text-secondary: #4b5563;
+  --brand-pink: #bd205e;
+  --brand-pink-tint: #fdf2f6;
+  --brand-accent: #4f46e5;
+  --brand-accent-tint: #eef2ff;
+  --brand-accent-ink: #3730a3;
+  --surface-border: #e0e4e2;
+  --green: var(--brand-accent);
+  --offer-ink: var(--ink);
+  --offer-muted: var(--text-secondary);
+  --offer-green: var(--brand-accent);
+}
+a:focus-visible,
+button:focus-visible,
+summary:focus-visible,
+.daily-options label:has(input:focus-visible) {
+  outline-color: var(--brand-pink);
+}
+.hero-refined .hero-badge {
+  font-size: 16px;
+  line-height: 1.6;
+  max-width: 100%;
+  color: #39434a;
+}
+.hero-refined .hero-description {
+  color: var(--text-secondary);
+}
+.daily-task .daily-topline {
+  color: var(--text-secondary);
+}
+.daily-task .daily-intro {
+  max-width: 38ch;
+  color: var(--text-secondary);
+  margin-top: 4px;
+  margin-bottom: 8px;
+  line-height: 1.75;
+}
+.daily-task .daily-invitation {
+  padding: 28px;
+  gap: 24px;
+  background: #fafafa;
+  border: 1px solid var(--surface-border);
+  border-radius: 20px;
+  margin: 8px 0 20px;
+}
+.daily-task .daily-invitation p {
+  max-width: 40ch;
+  margin: 0;
+  font-size: 18px;
+  line-height: 1.75;
+  color: #30343a;
+}
+.daily-invitation-actions {
+  display: grid;
+  width: 100%;
+  gap: 12px;
+}
+.daily-invitation-actions .button {
+  width: 100%;
+  text-align: center;
+}
+.daily-task .daily-secondary {
+  background: white;
+  border-color: #cbd5e1;
+  color: #30343a;
+  text-decoration: none;
+  line-height: 1.6;
+}
+.daily-task .daily-secondary:hover {
+  background: #f4f4f5;
+}
+.daily-task .daily-footnote {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--ink);
+  font-size: 17px;
+  font-weight: 600;
+  line-height: 1.65;
+}
+.daily-task .daily-footnote::before {
+  content: "";
+  display: block;
+  width: 5px;
+  min-height: 30px;
+  align-self: stretch;
+  flex-shrink: 0;
+  border-radius: 4px;
+  background: var(--brand-accent);
+}
+.daily-task .daily-question {
+  background: #fafafa;
+  border: 1px solid #e0e4eb;
+}
+.daily-task .daily-question > span {
+  color: var(--brand-accent-ink);
+}
+.site-header .header-rating,
+.daily-task .daily-streak,
+.daily-task .daily-result:not(.is-incorrect),
+.portal .notice,
+.portal .status.success {
+  background: var(--brand-accent-tint);
+  border-color: #c7d2fe;
+  color: var(--brand-accent-ink);
+}
+.course-offer {
+  --offer-accent: var(--brand-accent);
+  --offer-tint: var(--brand-accent-tint);
+}
+.offer-intermediate {
+  --offer-accent: var(--brand-pink);
+  --offer-tint: var(--brand-pink-tint);
+}
+.offer-proficient {
+  --offer-accent: var(--ink);
+  --offer-tint: #f1f3f2;
+}
+.offer-context {
+  color: var(--brand-accent-ink);
+}
+.offer-intermediate .offer-context {
+  color: #9d174d;
+}
+.offer-proficient .offer-context {
+  color: var(--ink);
+}
+.course-format-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  margin-top: 18px;
+  color: #9d174d;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.6;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.section.start-guide {
+  background: #f4f5f5;
+  border-color: var(--surface-border);
+}
+.start-guide-label {
+  color: #9d174d;
+}
+.start-guide h2,
+.start-guide-steps h3 {
+  color: var(--ink);
+}
+.start-guide-steps p {
+  color: var(--text-secondary);
+}
+.start-guide-intro p {
+  color: var(--text-secondary);
+}
+.start-guide-intro .button.primary {
+  background: var(--brand-pink);
+  border-color: var(--brand-pink);
+}
+.start-guide-intro .button.primary:hover {
+  background: #9d174d;
+}
+.start-guide-steps li {
+  border-color: var(--surface-border);
+}
+.start-guide-steps li:first-child {
+  background: white;
+  border-color: var(--surface-border);
+}
+.start-step-number {
+  background: var(--brand-accent-tint);
+  color: var(--brand-accent-ink);
+}
+.start-step-result {
+  color: var(--text-secondary);
+  border-color: #e0e4eb;
+}
+.start-guide-steps li:nth-child(2) {
+  background: white;
+  border-color: var(--surface-border);
+}
+.start-guide-steps li:nth-child(2) .start-step-number {
+  background: var(--brand-pink-tint);
+  color: #9d174d;
+}
+.start-guide-steps li:nth-child(2) .start-step-result {
+  color: var(--text-secondary);
+  border-color: #e0e4eb;
+}
+.start-guide-steps li:nth-child(3) {
+  background: white;
+  border-color: var(--surface-border);
+}
+.start-guide-steps li:nth-child(3) h3 {
+  color: var(--ink);
+}
+.start-guide-steps li:nth-child(3) p {
+  color: var(--text-secondary);
+}
+.start-guide-steps li:nth-child(3) .start-step-number {
+  background: #f3f4f6;
+  color: var(--ink);
+}
+.start-guide-steps li:nth-child(3) .start-step-result {
+  color: var(--text-secondary);
+  border-color: #e0e4eb;
+}
+.section.faq-help details[open] summary .faq-toggle {
+  transform: none;
+}
+.section.faq-help details[open] summary .faq-toggle svg {
+  transform: rotate(45deg);
+}
+
+/* Forms, teachers and role workspaces share the same contrast and controls. */
+.portal > p,
+.portal .panel p,
+.workspace-summary p {
+  color: var(--text-secondary);
+}
+.portal .panel {
+  border-color: var(--surface-border);
+  box-shadow: 0 4px 18px #14141604;
+}
+.portal .panel:not(.daily-task) > h2:first-child {
+  margin-top: 0;
+}
+.portal label,
+.portal .workspace-form label {
+  font-size: 16px;
+  line-height: 1.6;
+  color: #30343a;
+}
+.portal .button {
+  font-size: 16px;
+  min-height: 48px;
+  line-height: 1.5;
+}
+.portal input:not([type="checkbox"]):not([type="radio"]),
+.portal select {
+  min-height: 50px;
+  font-size: 16px;
+}
+.portal .button.primary,
+.daily-task .button.primary {
+  background: var(--brand-pink);
+  border-color: var(--brand-pink);
+  color: white;
+}
+.portal .button.primary:hover:not(:disabled),
+.daily-task .button.primary:hover:not(:disabled) {
+  background: #9d174d;
+  border-color: #9d174d;
+}
+.portal .button.secondary {
+  background: white;
+  border-color: #bdc6c1;
+  color: var(--ink);
+}
+.portal .button.secondary:hover {
+  background: #fafafa;
+  border-color: #a1a1aa;
+}
+.portal small {
+  color: #56616a;
+  font-size: 14px;
+}
+.portal .eyebrow {
+  color: #58616a;
+  font-size: 13px;
+}
+.workspace-summary {
+  background: white;
+  border: 1px solid var(--surface-border);
+  border-left: 3px solid var(--brand-pink);
+}
+.workspace-summary h2 {
+  color: var(--ink);
+}
+.portal .score-panel {
+  background: var(--brand-accent-tint);
+}
+.score-number {
+  color: var(--brand-accent-ink);
+}
+.score-number small {
+  color: #606379;
+}
+.portal .score-track {
+  background: #e0e7ff;
+}
+.portal .score-track > span {
+  background: var(--brand-accent);
+}
+.workspace th {
+  background: #f7f7f8;
+  color: #30343a;
+}
+.portal.auth-layout .auth-intro {
+  background: white;
+  border: 1px solid var(--surface-border);
+  border-top: 3px solid var(--brand-pink);
+  border-radius: 24px;
+  padding: 32px;
+}
+.auth-intro h1 {
+  color: var(--ink);
+}
+.auth-intro p {
+  max-width: none;
+  font-size: 17px;
+}
+.auth-intro > a {
+  color: #9d174d;
+  font-size: 16px;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.teacher-card > strong {
+  color: #9d174d;
+}
+.portal .catalog-card {
+  background: white;
+  border-top: 4px solid var(--brand-accent);
+}
+.portal .catalog-card:nth-child(3n + 2) {
+  border-top-color: var(--brand-pink);
+}
+.portal .catalog-card:nth-child(3n) {
+  border-top-color: var(--ink);
+}
+.portal .catalog-card p {
+  font-size: 17px;
+}
+.catalog-empty {
+  background: #fafafa;
+  border-color: var(--surface-border);
+}
+.daily-task .daily-submit:disabled {
+  background: #e5e7eb;
+  border-color: #e5e7eb;
+  color: #59616b;
+}
+.workspace .grade {
+  color: var(--brand-accent-ink);
+}
+@media (max-width: 650px) {
+  .hero-refined .hero-badge {
+    font-size: 15px;
+  }
+  .daily-task .daily-invitation {
+    padding: 22px;
+    margin-bottom: 12px;
+  }
+  .daily-task .daily-invitation p {
+    font-size: 17px;
+  }
+  .daily-task .daily-footnote {
+    font-size: 16px;
+  }
+  .portal.auth-layout .auth-intro {
+    padding: 24px;
+  }
+  .portal.auth-layout .auth-intro > p {
+    display: none;
+  }
+  .portal.auth-layout .auth-intro h1 {
+    margin: 0;
+  }
+}

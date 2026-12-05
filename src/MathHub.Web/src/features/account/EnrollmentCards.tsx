@@ -55,8 +55,8 @@ export function EnrollmentCards({
               резервами {e.occupiedSeats}/5
             </p>
             <p className="muted">
-              MathScore при записі: {e.scoreAtEntry} · {e.priceSnapshot} грн /
-              заняття
+              Рейтинг на момент запису: {e.scoreAtEntry} · {e.priceSnapshot} грн
+              / заняття
             </p>
             {e.status === "Reserved" && (
               <small>

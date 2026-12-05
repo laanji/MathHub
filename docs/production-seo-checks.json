@@ -1,0 +1,12 @@
+{
+  "checkedAt": "2026-12-04T18:38:01.798134+00:00",
+  "passed": [
+    "Configured Production origin used for canonical without tracking parameters",
+    "Public pages indexable; private pages noindex",
+    "Sitemap lists exactly the four public pages",
+    "HSTS set for Production HTTPS",
+    "Demo payment, enrollment payment and wallet top-up blocked in Production",
+    "Development mailbox endpoint absent"
+  ],
+  "scope": "temporary local HTTPS Production probe on port 5099; no internet publication"
+}
