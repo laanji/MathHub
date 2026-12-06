@@ -1,0 +1,96 @@
+{
+  "requirement": "NFR-16, Lab1 section 4.4, p.16",
+  "scope": "All production C# files in Assessment/Domain and Groups/Domain plus IGroupMatchingStrategy.cs (contains DeltaMatchingStrategy). Infrastructure/API/EF migrations excluded only from this separately declared domain scope, not from broad coverage.",
+  "coverageSourceSha256": "d5cba3768819ad23d56d7ba7c90b385f5ee6a4f97f3a8e1e1e3a9625f0fedfd7",
+  "thresholdPercent": 70,
+  "unit": {
+    "covered": 145,
+    "valid": 150,
+    "percent": 96.67
+  },
+  "groups": {
+    "Assessment domain": {
+      "covered": 76,
+      "valid": 80,
+      "percent": 95.0
+    },
+    "Groups domain and matching": {
+      "covered": 69,
+      "valid": 70,
+      "percent": 98.57
+    }
+  },
+  "files": {
+    "src/Modules/Assessment/Domain/EloScoringEngine.cs": {
+      "covered": 5,
+      "valid": 5,
+      "percent": 100.0,
+      "sourceSha256": "b1fd6e082a6444c3d3e6655e794668705b9fcd0386c6ba4eb37e8f14eb27214e",
+      "instrumentedLines": true
+    },
+    "src/Modules/Assessment/Domain/IScoringEngine.cs": {
+      "covered": 0,
+      "valid": 0,
+      "percent": null,
+      "sourceSha256": "816f2829700181ec4b3a309fbedc8bff245fdb982acf8a3aad6e32eb7fcdcfc4",
+      "instrumentedLines": false
+    },
+    "src/Modules/Assessment/Domain/MathScore.cs": {
+      "covered": 7,
+      "valid": 7,
+      "percent": 100.0,
+      "sourceSha256": "792a4d78ef8b834a88760877cc23a10000cfe6235a040c999aca60c7b14aea2b",
+      "instrumentedLines": true
+    },
+    "src/Modules/Assessment/Domain/Question.cs": {
+      "covered": 16,
+      "valid": 19,
+      "percent": 84.21,
+      "sourceSha256": "046b07c317c81d55dfbd8c7bd3b0c7e0cd7bd88e35ebc7dd5e4c4f1737cfe2b9",
+      "instrumentedLines": true
+    },
+    "src/Modules/Assessment/Domain/RankResolver.cs": {
+      "covered": 13,
+      "valid": 13,
+      "percent": 100.0,
+      "sourceSha256": "b6c24d0fae6aa04a2a613ad186b216366055c0fba626f479a36bd55920d2c097",
+      "instrumentedLines": true
+    },
+    "src/Modules/Assessment/Domain/TestSession.cs": {
+      "covered": 35,
+      "valid": 36,
+      "percent": 97.22,
+      "sourceSha256": "7f48b01cc49e6bc3f1eeeb64974b0269dea48d596da6205a694a390a5b58781c",
+      "instrumentedLines": true
+    },
+    "src/Modules/Groups/Application/IGroupMatchingStrategy.cs": {
+      "covered": 5,
+      "valid": 5,
+      "percent": 100.0,
+      "sourceSha256": "ac7f1ad56d370984756cbf85f2bf099e1edf4c1a70bbeb05ffb3c33f739a7fd3",
+      "instrumentedLines": true
+    },
+    "src/Modules/Groups/Domain/CohortGroup.cs": {
+      "covered": 37,
+      "valid": 38,
+      "percent": 97.37,
+      "sourceSha256": "82ac41e2dc37c73454e38a859d459ce3ea20f9102fc23511a6beac479f799448",
+      "instrumentedLines": true
+    },
+    "src/Modules/Groups/Domain/Course.cs": {
+      "covered": 13,
+      "valid": 13,
+      "percent": 100.0,
+      "sourceSha256": "2af8152d4aa3f7ae7b5a4724987e81016af77f5b733347accaaad940f852f22f",
+      "instrumentedLines": true
+    },
+    "src/Modules/Groups/Domain/Enrollment.cs": {
+      "covered": 14,
+      "valid": 14,
+      "percent": 100.0,
+      "sourceSha256": "6f1bfd2d2792b52986d3635131c5465e56611be00f8c50ee863491be730c9487",
+      "instrumentedLines": true
+    }
+  },
+  "interpretation": "Unit coverage of the named domain rules; does not establish unit coverage of all application services or functional completeness. An interface-only file can have no instrumented executable lines."
+}

@@ -8,7 +8,7 @@
 
 - [MVP Лаб4](https://github.com/laanji/MathHub/tree/b729c553bf2d03e4e1edb3e066ee88ee905c23cd) — тег `lab4-mvp`.
 - [Фінальна версія Лаб5](https://github.com/laanji/MathHub/tree/lab5-final) — тег `lab5-final`. Це окрема збережена версія для захисту Лаб5; `main` містить наступні зміни.
-- [Тести та валідація Лаб6](https://github.com/laanji/MathHub/tree/lab6-validation) — тег `lab6-validation`.
+- [Тести та валідація Лаб6](https://github.com/laanji/MathHub/tree/lab6-validation-v2) — тег `lab6-validation-v2` (попередній `lab6-validation` збережено).
 - Попередній знімок `lab5-integration` збережено в історії.
 - [Результат Лаб5](docs/lab5-final.md), [матриця 49 FR / 17 NFR](docs/lab5-requirements.md), [демонстрація та SQL](docs/lab5-demo.md), [архітектура](docs/lab5-integration.md).
 - [Результати Лаб6 і запуск тестів](docs/lab6/README.md), [49 FR / 17 NFR](docs/lab6/requirements.md), [дефекти](docs/lab6/defects.md). Звіти Word/PDF лежать окремо від коду в батьківській папці `SDLC`.
@@ -17,7 +17,7 @@
 
 У терміналі VS Code з кореня проєкту: `.\scripts\lab6\Run-Lab6.ps1`. Потрібен Python 3.10+; інший шлях задається `-Python`. Тести працюють на **5091** з окремою БД `mathhub_lab6_*` і не очищають основну `mathhub`. [Повна інструкція, результати й обмеження](docs/lab6/README.md).
 
-Підтверджено 224 unit, 34 компонентні, 10 транзакційних, 8 auth, 25 наскрізних перевірок; окремо — 20 браузерних сценаріїв і 40 адаптивних комбінацій. Виправлено DOCX XML, origin листів і вичерпання підключень PostgreSQL. Загальна ціль unit-покриття 70% ще не досягнута; відкладені вимоги наведено в матриці.
+Підтверджено 224 unit, 34 компонентні, 10 транзакційних, 8 auth, 25 наскрізних перевірок; окремо — 20 браузерних сценаріїв і 40 адаптивних комбінацій. Виправлено DOCX XML, origin листів і вичерпання підключень PostgreSQL. NFR-16: доменне ядро має 145/150 виконаних рядків (96,67%), вище цілі 70%; широкі залежності unit-проєкту — 8,7%, це інша область. [Відхилення від первинного ТЗ й межі вимірів](docs/lab6/srs-alignment.md); NFR-01/02/06 підтверджені неповністю.
 
 ## Запуск із VS Code
 
@@ -160,7 +160,7 @@ scripts/                    launch, stop, restore, reset and integration check
 docs/                       architecture, requirement matrix and instructions
 ```
 
-SDK зафіксований `global.json`; NuGet — `.csproj` та `packages.lock.json`; EF CLI — `.config/dotnet-tools.json`. Frontend має точні версії й `package-lock.json`, встановлення через `npm ci`. EF-міграції зберігаються в Git. CI виконує locked restore та збірки.
+SDK зафіксований `global.json`; NuGet — `.csproj` та `packages.lock.json`; EF CLI — `.config/dotnet-tools.json`. Frontend має точні версії й `package-lock.json`, встановлення через `npm ci`. EF-міграції зберігаються в Git. CI виконує locked restore, збірки та unit-тести зі збереженням TRX/Cobertura.
 
 ```powershell
 dotnet tool restore
@@ -182,4 +182,4 @@ python scripts/integration_check.py --root .
 
 Працює груповий онлайн-цикл. Індивідуальні/очні заняття, олімпіадні програми як окремий повний процес, Level-Up/Exit-тести, сертифікати, ліги й лідерборд залишаються в беклозі. На головній є опис ширших можливостей школи; він не означає наявності всіх відповідних механізмів бронювання. Контакти поки не заповнені. Немає SMTP, реального платіжного шлюзу, автоматичного відеозапису або повної CRM продажів.
 
-Наявні перевірки не доводять відсутність усіх багів, 70% покриття, p95 під навантаженням, місячний uptime чи повну WCAG-відповідність. Вимірювання, дефекти та валідація FR/NFR — [Лаб6](docs/lab6-plan.md).
+Лаб6 містить виміряні p95 для конкретних профілів і 96,67% unit-покриття оголошеного доменного ядра. Повна відповідність NFR-01/02/06, місячний uptime і WCAG не підтверджені; широкий unit-показник залежностей — 8,7%. [Результати](docs/lab6/README.md), [точні межі й відхилення від ТЗ](docs/lab6/srs-alignment.md).

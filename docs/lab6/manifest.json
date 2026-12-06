@@ -12,6 +12,10 @@
     "bytes": 9312,
     "sha256": "8b3013c838c6b2a0224e003b4e9f6c8ec8c2b8fe5e971ddcce41760ee77f2a73"
   },
+  "business-coverage.json": {
+    "bytes": 3423,
+    "sha256": "e34bb0a826724be3b60091797bc61e9796ee76bba32254ff6af3550c9d07a170"
+  },
   "components.json": {
     "bytes": 4514,
     "sha256": "22c12a9b07485c34905844bdafddbcab2e0c9dedfcc2af37a7682f3da2b4405d"
@@ -49,12 +53,12 @@
     "sha256": "86e18ee4b50f3a329b9e9bb7404aefeb993cf044ac946331c7b2580f339a89e0"
   },
   "README.md": {
-    "bytes": 6632,
-    "sha256": "9a54ff371749b377959d4fa9737bc577cd9cdad51e094be85f5849f275169625"
+    "bytes": 8019,
+    "sha256": "91abacb5653963172d4e8dcfb169c097872b50c63ab401e2cfa119522b993138"
   },
   "requirements.md": {
-    "bytes": 22100,
-    "sha256": "804b7c1cfbf82a67a35eaf94bcf2b853308b8a41fb8fc7fe1d78a6809143155d"
+    "bytes": 22674,
+    "sha256": "5360ed8cb811e7294db36c6ef826c1755b3b0e784375709b0bc3d144b88b4c85"
   },
   "screens/01-home.jpg": {
     "bytes": 66725,
@@ -155,6 +159,10 @@
   "screens/25-final-release-account.png": {
     "bytes": 73017,
     "sha256": "2744568e9df671b24a0b2e8b653429a8016927e2606442c56abfed2005eb1993"
+  },
+  "srs-alignment.md": {
+    "bytes": 8221,
+    "sha256": "541b7b6d7b8c2b127cc2e93b5f30ce116762ee5231c15ae239a4f261fdc43095"
   },
   "transactions.json": {
     "bytes": 1531,

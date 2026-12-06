@@ -23,5 +23,6 @@ try {
  & $Python -X utf8 tests/api/check_backup.py;Assert-Exit 'Backup restore'
  & $Python -X utf8 tests/api/check_rate_limit.py;Assert-Exit 'Auth rate limit'
  & $Python -X utf8 tests/api/summarize_coverage.py;Assert-Exit 'Coverage summary'
+ & $Python -X utf8 tests/api/summarize_business_coverage.py;Assert-Exit 'Domain coverage summary'
 } finally {& (Join-Path $PSScriptRoot 'Stop-Lab6.ps1')}
 Write-Output 'Automated Lab6 checks finished. Browser scenarios are documented separately in docs/lab6.'
