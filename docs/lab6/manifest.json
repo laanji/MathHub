@@ -40,6 +40,50 @@
     "bytes": 1490,
     "sha256": "e83f678777a9baee6a4385e52e65ae080ae3c581e460b8810cb3d853f4b856d0"
   },
+  "nfr/account-fcp.png": {
+    "bytes": 361545,
+    "sha256": "0649180cfecf710d660f92a679b8633c41189c0ce5f0b6bca874ef71f4ca591a"
+  },
+  "nfr/browser.json": {
+    "bytes": 6549,
+    "sha256": "0ad7e7d8c3857a1f9707cd1eff36b9a475d5ad74d91a8f5c8a4a006d0b336832"
+  },
+  "nfr/catalog-generator-before.json": {
+    "bytes": 7605,
+    "sha256": "551e9d255f603a74c466bd423f75ee2937d885c92e0bbd12620589d3da27336c"
+  },
+  "nfr/catalog.json": {
+    "bytes": 7524,
+    "sha256": "54f53e5335afb4b0cc990b12ab2ca28ecf56f7ce8b73bea5fc699d2b1fd93c2b"
+  },
+  "nfr/daily.json": {
+    "bytes": 5402,
+    "sha256": "b444aafa19e0ccc343182db2da95014793e1b7e37ca0d3578aa43feffea55278"
+  },
+  "nfr/environment.json": {
+    "bytes": 17423,
+    "sha256": "f0cae6a59ecc063bc7a90656124573b834113cb7f2eaa1e0b4f46f357b5f1e5f"
+  },
+  "nfr/high.json": {
+    "bytes": 6392,
+    "sha256": "0373dcf4a94675d6327a2b47be510cad39a87768b71f4360ebb13db5451f6eb2"
+  },
+  "nfr/low.json": {
+    "bytes": 6308,
+    "sha256": "2f08b2a50003540b976dc04e1f0a635a88a51f167bc8e09096d2a4201d09e6c0"
+  },
+  "nfr/README.md": {
+    "bytes": 14784,
+    "sha256": "4054163f093ad2e9439bd9eb3dceb5a2e9fa1601f6d1d01b95fe1e88d53cb854"
+  },
+  "nfr/results-chart.png": {
+    "bytes": 66850,
+    "sha256": "727ab8b9a126b37c9e0b57c196e7fe0ae0a7ac0dd816b0839ba9f9e971aee26b"
+  },
+  "nfr/summary.json": {
+    "bytes": 3629,
+    "sha256": "dda21cbe57243e9fee8fb45d4b13610ba5da79119f3199db0ec189fc3f1965d3"
+  },
   "performance-before-pool-fix.json": {
     "bytes": 2385,
     "sha256": "bd393974d4b5bce931b23a96a59d4eab3b665554888af55b8de9ba882878b34c"
@@ -53,12 +97,12 @@
     "sha256": "86e18ee4b50f3a329b9e9bb7404aefeb993cf044ac946331c7b2580f339a89e0"
   },
   "README.md": {
-    "bytes": 8019,
-    "sha256": "91abacb5653963172d4e8dcfb169c097872b50c63ab401e2cfa119522b993138"
+    "bytes": 9036,
+    "sha256": "ba7e22f273cafa9db3ba5ad8e169d7ab0f96a90e8bc4bced307d8a80b232c1a0"
   },
   "requirements.md": {
-    "bytes": 22674,
-    "sha256": "5360ed8cb811e7294db36c6ef826c1755b3b0e784375709b0bc3d144b88b4c85"
+    "bytes": 22905,
+    "sha256": "819cc42d279b5ff5903e074c7fc74476255b1c6a551a4affb7ef756bf503af6f"
   },
   "screens/01-home.jpg": {
     "bytes": 66725,
@@ -161,8 +205,8 @@
     "sha256": "2744568e9df671b24a0b2e8b653429a8016927e2606442c56abfed2005eb1993"
   },
   "srs-alignment.md": {
-    "bytes": 8221,
-    "sha256": "541b7b6d7b8c2b127cc2e93b5f30ce116762ee5231c15ae239a4f261fdc43095"
+    "bytes": 8164,
+    "sha256": "59cba9614782d09218c64717e7b9caf734652f442fb4e72d95e1195eb239186c"
   },
   "transactions.json": {
     "bytes": 1531,

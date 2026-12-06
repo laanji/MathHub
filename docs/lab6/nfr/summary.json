@@ -1,0 +1,124 @@
+{
+  "checkedAt": "2026-12-06T19:07:51.124440+00:00",
+  "productionCodeBase": "c51bb5db1d68adb7b0a7e8715aad1ad363ef9ed3",
+  "scope": "Added acceptance/performance measurement only; no production code changes in this revision. Historical results remain in parent docs/lab6 files.",
+  "catalog": {
+    "teachers": {
+      "count": 1001,
+      "min": 0.7662,
+      "med": 2.4768,
+      "p(90)": 3.7064,
+      "p(95)": 4.4932,
+      "p(99)": 8.9777,
+      "max": 14.1939
+    },
+    "courses": {
+      "min": 0.8537,
+      "med": 2.8035,
+      "p(90)": 3.8640399999999997,
+      "p(95)": 4.366624999999998,
+      "p(99)": 7.901689,
+      "max": 15.6011,
+      "count": 1000
+    },
+    "schedule": {
+      "p(90)": 11.00996,
+      "p(95)": 12.95631,
+      "p(99)": 24.950648999999995,
+      "max": 63.4045,
+      "count": 1000,
+      "min": 4.5174,
+      "med": 7.89775
+    }
+  },
+  "catalogDroppedIterations": 0,
+  "diagnostics": {
+    "lowSessions": 20,
+    "lowConcurrentVUs": 1,
+    "highSessions": 200,
+    "highConcurrentVUs": 200,
+    "lowFinal": {
+      "med": 14.83455,
+      "p(90)": 17.362000000000002,
+      "p(95)": 20.293830000000014,
+      "p(99)": 34.118685999999975,
+      "max": 37.5749,
+      "count": 20,
+      "min": 12.2575
+    },
+    "highFinal": {
+      "count": 200,
+      "min": 77.3302,
+      "med": 665.52835,
+      "p(90)": 773.28544,
+      "p(95)": 784.8658749999994,
+      "p(99)": 843.7010649999999,
+      "max": 862.6503
+    },
+    "lowAnswers": {
+      "count": 300,
+      "min": 6.2265,
+      "med": 10.467500000000001,
+      "p(90)": 15.06755,
+      "p(95)": 17.14411,
+      "p(99)": 21.771976999999996,
+      "max": 37.5749
+    },
+    "highAnswers": {
+      "min": 77.3302,
+      "med": 484.8892,
+      "p(90)": 574.7150599999999,
+      "p(95)": 649.7224499999999,
+      "p(99)": 766.7501309999991,
+      "max": 917.8611,
+      "count": 3000
+    },
+    "databaseCompleted": 200,
+    "finalP95GrowthRatio": 38.675098539802434
+  },
+  "daily": {
+    "p(95)": 70.65648499999998,
+    "p(99)": 76.67885700000001,
+    "max": 77.5972,
+    "count": 30,
+    "min": 7.0571,
+    "med": 31.39535,
+    "p(90)": 43.87140000000004
+  },
+  "dailyDatabaseResults": 30,
+  "browser": {
+    "fcp": {
+      "max": 1648,
+      "count": 10,
+      "min": 1196,
+      "med": 1394,
+      "p(95)": 1588.6
+    },
+    "domGreetingReady": {
+      "max": 1659.5,
+      "count": 10,
+      "min": 747,
+      "med": 908.3000000000466,
+      "p(95)": 1402.3700000000413
+    },
+    "network": {
+      "downloadMbps": 10,
+      "uploadMbps": 10,
+      "latencyMs": 20
+    },
+    "samples": 10,
+    "note": "DOM greeting readiness is not Time to Interactive. FCP is captured separately after a real paint entry exists."
+  },
+  "initialGeneratorRun": {
+    "droppedIterations": 3,
+    "measuredRequests": 2998,
+    "nfrErrors": 0,
+    "correction": "Warm-up outside measured phase; preallocate 60 VUs; repeat without dropped iterations. This is a generator-method correction, not an application defect."
+  },
+  "interpretation": {
+    "NFR-01": "Confirmed locally on all three specified routes with k6 at 50 arrivals/s each.",
+    "NFR-02": "Confirmed for implemented entry and daily tests; Exit test absent and outside this revision.",
+    "NFR-03": "FCP confirmed in 10 cold-cache authenticated Chromium samples at 10 Mbps/20 ms. Other browser/TTI claims are not made.",
+    "NFR-06": "200/200 concurrent diagnostics complete with no HTTP failures and max final response <=1500 ms. Literal no-latency-degradation claim is NOT established: latency grows versus low-load baseline. Baseline and load use same source/build/environment."
+  }
+}
