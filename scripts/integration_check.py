@@ -7,13 +7,20 @@ import argparse, json, time, uuid, ssl, urllib.request, urllib.error, urllib.par
 from pathlib import Path
 from datetime import datetime, timezone, timedelta
 
-parser=argparse.ArgumentParser(); parser.add_argument('--root',default='.');parser.add_argument('--url',default='https://localhost:5081');parser.add_argument('--output',default='.local/lab5-check.json');args=parser.parse_args()
+parser=argparse.ArgumentParser(); parser.add_argument('--root',default='.');parser.add_argument('--url',default='https://localhost:5081');parser.add_argument('--output',default='.local/lab5-check.json');parser.add_argument('--mail-dir',default='.local/mail');parser.add_argument('--operator-config',default='.local/appsettings.local.json');parser.add_argument('--prefix',default='lab5');args=parser.parse_args()
 root=Path(args.root).resolve();base=args.url.rstrip('/')
 assert urllib.parse.urlparse(base).hostname in ('localhost','127.0.0.1'),'Use a local test instance only'
-cfg=json.loads((root/'.local/appsettings.local.json').read_text(encoding='utf-8-sig'))
+cfg=json.loads((root/args.operator_config).read_text(encoding='utf-8-sig'))
 # Windows trusts the local ASP.NET development certificate through the OS store.
-context=ssl.create_default_context()
-prefix='lab5.'+datetime.now(timezone.utc).strftime('%Y%m%d%H%M%S');password='MathHubCheck2026!';checks=[]
+def local_tls_context():
+ if __import__('os').name!='nt':return ssl.create_default_context()
+ address=urllib.parse.urlparse(base)
+ served=ssl.PEM_cert_to_DER_cert(ssl.get_server_certificate((address.hostname,address.port or 443),timeout=10))
+ trusted=any(kind=='x509_asn' and cert==served and (usage is True or '1.3.6.1.5.5.7.3.1' in usage) for cert,kind,usage in ssl.enum_certificates('ROOT'))
+ if not trusted:return ssl.create_default_context()
+ result=ssl.SSLContext(ssl.PROTOCOL_TLS_CLIENT);result.load_verify_locations(cadata=ssl.DER_cert_to_PEM_cert(served));return result
+context=local_tls_context()
+prefix=args.prefix+'.'+datetime.now(timezone.utc).strftime('%Y%m%d%H%M%S');password='MathHubCheck2026!';checks=[]
 def check(name,condition=True):
  assert condition,name
  checks.append(name);print('PASS '+name,flush=True)
@@ -36,7 +43,7 @@ class Client:
  def login(self,email,pw=password):
   self.token=self.call('/auth/login','POST',{'email':email,'password':pw})['accessToken'];self.id=self.call('/auth/me')['id'];return self
 def mail(email,purpose):
- for f in sorted((root/'.local/mail').glob('action-*.json'),key=lambda p:p.stat().st_mtime,reverse=True):
+ for f in sorted((root/args.mail_dir).glob('action-*.json'),key=lambda p:p.stat().st_mtime,reverse=True):
   d=json.loads(f.read_text(encoding='utf-8-sig'))
   if d.get('to')==email and d.get('purpose')==purpose:
    raw_link=f.read_text(encoding='utf-8-sig').split('"link": "',1)[1].split('"',1)[0]

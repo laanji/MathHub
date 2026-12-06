@@ -1,0 +1,1 @@
+<RunSettings><DataCollectionRunSettings><DataCollectors><DataCollector friendlyName="XPlat Code Coverage"><Configuration><Format>cobertura</Format><ExcludeByFile>**/*Designer.cs,**/*ModelSnapshot.cs</ExcludeByFile><Exclude>[xunit.*]*,[*.Tests]*</Exclude></Configuration></DataCollector></DataCollectors></DataCollectionRunSettings></RunSettings>

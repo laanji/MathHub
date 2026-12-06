@@ -1,0 +1,399 @@
+{
+  "checkedAt": "2026-12-05T08:34:24.276Z",
+  "checks": [
+    {
+      "id": "SYS-01",
+      "name": "Неправильний пароль показує зрозумілу відмову",
+      "status": "passed"
+    },
+    {
+      "id": "SYS-02",
+      "name": "Вхід учня та збережений результат діагностики",
+      "status": "passed"
+    },
+    {
+      "id": "SYS-03",
+      "name": "Збереження ПІБ, звернення до імені й відновлення сесії після reload",
+      "status": "passed"
+    },
+    {
+      "id": "SYS-04",
+      "name": "Розклад і оцінка видимі, повторна здача ДЗ створює окремий запис",
+      "status": "passed"
+    },
+    {
+      "id": "SYS-05",
+      "name": "Відхилена оплата не змінює баланс, успішна додає 200 грн і рядок журналу",
+      "status": "passed"
+    },
+    {
+      "id": "SYS-06",
+      "name": "Рейтинг і меню присутні на головній; щоденна спроба збережена",
+      "status": "passed"
+    },
+    {
+      "id": "SYS-07",
+      "name": "Прогрес показує теми, історію рейтингу та серію",
+      "status": "passed"
+    },
+    {
+      "id": "SYS-08",
+      "name": "Викладач бачить свої групи та зберігає оцінку 97 і коментар",
+      "status": "passed"
+    },
+    {
+      "id": "SYS-09",
+      "name": "Батьки бачать підтверджену дитину та її баланс 500 грн",
+      "status": "passed"
+    },
+    {
+      "id": "SYS-10",
+      "name": "Підтримка відповідає й змінює статус; XSS-рядок відображено текстом без alert",
+      "status": "passed"
+    },
+    {
+      "id": "SYS-11",
+      "name": "Адміністратор бачить готову групу, викладача та збережені дії аудиту",
+      "status": "passed"
+    },
+    {
+      "id": "SYS-12",
+      "name": "Гість проходить усі п’ять задач і отримує 5/5 без збереження рейтингу",
+      "status": "passed"
+    },
+    {
+      "id": "SYS-13",
+      "name": "Діагностика після reload відновлює друге завдання",
+      "status": "passed"
+    },
+    {
+      "id": "SYS-14",
+      "name": "Повна діагностика дитини: 15 відповідей через UI, результат збережено",
+      "status": "passed",
+      "answers": 15
+    },
+    {
+      "id": "SYS-15",
+      "name": "Щоденна відповідь дитини збережена, серія 1 день, рейтинг залишається 28",
+      "status": "passed"
+    },
+    {
+      "id": "SYS-16",
+      "name": "Батьківський кабінет відображає новий рейтинг дитини 28",
+      "status": "passed"
+    },
+    {
+      "id": "SYS-17",
+      "name": "Учень бачить нову оцінку 97/100 і коментар викладача",
+      "status": "passed"
+    },
+    {
+      "id": "SYS-18",
+      "name": "8 сторінок × 5 ширин 360–1920 px: без горизонтального переповнення, один H1",
+      "status": "passed",
+      "combinations": 40
+    },
+    {
+      "id": "SYS-19",
+      "name": "Мобільне меню відкривається, Tab переводить фокус, Enter відкриває курси",
+      "status": "passed"
+    },
+    {
+      "id": "SYS-20",
+      "name": "Дві вкладки після одночасного reload залишаються авторизованими",
+      "status": "passed"
+    }
+  ],
+  "responsive": [
+    {
+      "page": "home",
+      "documentWidth": 345,
+      "headings": 1,
+      "width": 360,
+      "passed": true
+    },
+    {
+      "page": "account",
+      "documentWidth": 345,
+      "headings": 1,
+      "width": 360,
+      "passed": true
+    },
+    {
+      "page": "learning",
+      "documentWidth": 345,
+      "headings": 1,
+      "width": 360,
+      "passed": true
+    },
+    {
+      "page": "progress",
+      "documentWidth": 345,
+      "headings": 1,
+      "width": 360,
+      "passed": true
+    },
+    {
+      "page": "wallet",
+      "documentWidth": 345,
+      "headings": 1,
+      "width": 360,
+      "passed": true
+    },
+    {
+      "page": "courses",
+      "documentWidth": 345,
+      "headings": 1,
+      "width": 360,
+      "passed": true
+    },
+    {
+      "page": "teachers",
+      "documentWidth": 345,
+      "headings": 1,
+      "width": 360,
+      "passed": true
+    },
+    {
+      "page": "support",
+      "documentWidth": 345,
+      "headings": 1,
+      "width": 360,
+      "passed": true
+    },
+    {
+      "page": "home",
+      "documentWidth": 375,
+      "headings": 1,
+      "width": 390,
+      "passed": true
+    },
+    {
+      "page": "account",
+      "documentWidth": 375,
+      "headings": 1,
+      "width": 390,
+      "passed": true
+    },
+    {
+      "page": "learning",
+      "documentWidth": 375,
+      "headings": 1,
+      "width": 390,
+      "passed": true
+    },
+    {
+      "page": "progress",
+      "documentWidth": 375,
+      "headings": 1,
+      "width": 390,
+      "passed": true
+    },
+    {
+      "page": "wallet",
+      "documentWidth": 375,
+      "headings": 1,
+      "width": 390,
+      "passed": true
+    },
+    {
+      "page": "courses",
+      "documentWidth": 375,
+      "headings": 1,
+      "width": 390,
+      "passed": true
+    },
+    {
+      "page": "teachers",
+      "documentWidth": 375,
+      "headings": 1,
+      "width": 390,
+      "passed": true
+    },
+    {
+      "page": "support",
+      "documentWidth": 375,
+      "headings": 1,
+      "width": 390,
+      "passed": true
+    },
+    {
+      "page": "home",
+      "documentWidth": 753,
+      "headings": 1,
+      "width": 768,
+      "passed": true
+    },
+    {
+      "page": "account",
+      "documentWidth": 753,
+      "headings": 1,
+      "width": 768,
+      "passed": true
+    },
+    {
+      "page": "learning",
+      "documentWidth": 753,
+      "headings": 1,
+      "width": 768,
+      "passed": true
+    },
+    {
+      "page": "progress",
+      "documentWidth": 753,
+      "headings": 1,
+      "width": 768,
+      "passed": true
+    },
+    {
+      "page": "wallet",
+      "documentWidth": 753,
+      "headings": 1,
+      "width": 768,
+      "passed": true
+    },
+    {
+      "page": "courses",
+      "documentWidth": 753,
+      "headings": 1,
+      "width": 768,
+      "passed": true
+    },
+    {
+      "page": "teachers",
+      "documentWidth": 753,
+      "headings": 1,
+      "width": 768,
+      "passed": true
+    },
+    {
+      "page": "support",
+      "documentWidth": 753,
+      "headings": 1,
+      "width": 768,
+      "passed": true
+    },
+    {
+      "page": "home",
+      "documentWidth": 1351,
+      "headings": 1,
+      "width": 1366,
+      "passed": true
+    },
+    {
+      "page": "account",
+      "documentWidth": 1351,
+      "headings": 1,
+      "width": 1366,
+      "passed": true
+    },
+    {
+      "page": "learning",
+      "documentWidth": 1351,
+      "headings": 1,
+      "width": 1366,
+      "passed": true
+    },
+    {
+      "page": "progress",
+      "documentWidth": 1351,
+      "headings": 1,
+      "width": 1366,
+      "passed": true
+    },
+    {
+      "page": "wallet",
+      "documentWidth": 1351,
+      "headings": 1,
+      "width": 1366,
+      "passed": true
+    },
+    {
+      "page": "courses",
+      "documentWidth": 1351,
+      "headings": 1,
+      "width": 1366,
+      "passed": true
+    },
+    {
+      "page": "teachers",
+      "documentWidth": 1366,
+      "headings": 1,
+      "width": 1366,
+      "passed": true
+    },
+    {
+      "page": "support",
+      "documentWidth": 1351,
+      "headings": 1,
+      "width": 1366,
+      "passed": true
+    },
+    {
+      "page": "home",
+      "documentWidth": 1905,
+      "headings": 1,
+      "width": 1920,
+      "passed": true
+    },
+    {
+      "page": "account",
+      "documentWidth": 1905,
+      "headings": 1,
+      "width": 1920,
+      "passed": true
+    },
+    {
+      "page": "learning",
+      "documentWidth": 1905,
+      "headings": 1,
+      "width": 1920,
+      "passed": true
+    },
+    {
+      "page": "progress",
+      "documentWidth": 1905,
+      "headings": 1,
+      "width": 1920,
+      "passed": true
+    },
+    {
+      "page": "wallet",
+      "documentWidth": 1905,
+      "headings": 1,
+      "width": 1920,
+      "passed": true
+    },
+    {
+      "page": "courses",
+      "documentWidth": 1905,
+      "headings": 1,
+      "width": 1920,
+      "passed": true
+    },
+    {
+      "page": "teachers",
+      "documentWidth": 1920,
+      "headings": 1,
+      "width": 1920,
+      "passed": true
+    },
+    {
+      "page": "support",
+      "documentWidth": 1905,
+      "headings": 1,
+      "width": 1920,
+      "passed": true
+    }
+  ],
+  "readyWallMs": [
+    489,
+    555,
+    489,
+    532,
+    460
+  ],
+  "readyMeasurement": "reload to visible authenticated H1, includes automation overhead; not FCP; local network; instrumented Debug build",
+  "fcp": null,
+  "consoleErrors": []
+}

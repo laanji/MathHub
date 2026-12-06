@@ -23,3 +23,7 @@ work/
 *.key
 *.dump
 *.pgpass
+
+# Python test caches
+__pycache__/
+*.py[cod]

@@ -1,0 +1,174 @@
+{
+  "unit": {
+    "covered": 204,
+    "valid": 2346,
+    "percent": 8.7
+  },
+  "api": {
+    "covered": 1178,
+    "valid": 2626,
+    "percent": 44.86
+  },
+  "combinedLines": {
+    "covered": 1256,
+    "valid": 2754,
+    "percent": 45.61
+  },
+  "unitModules": {
+    "MathHub.Infrastructure": {
+      "covered": 29,
+      "valid": 2146,
+      "percent": 1.35
+    },
+    "MathHub.SharedKernel": {
+      "covered": 5,
+      "valid": 6,
+      "percent": 83.33
+    },
+    "Modules/Assessment": {
+      "covered": 81,
+      "valid": 91,
+      "percent": 89.01
+    },
+    "Modules/Billing": {
+      "covered": 1,
+      "valid": 2,
+      "percent": 50.0
+    },
+    "Modules/Gamification": {
+      "covered": 5,
+      "valid": 5,
+      "percent": 100.0
+    },
+    "Modules/Groups": {
+      "covered": 69,
+      "valid": 74,
+      "percent": 93.24
+    },
+    "Modules/Identity": {
+      "covered": 11,
+      "valid": 17,
+      "percent": 64.71
+    },
+    "Modules/Learning": {
+      "covered": 3,
+      "valid": 4,
+      "percent": 75.0
+    },
+    "Modules/Notifications": {
+      "covered": 0,
+      "valid": 1,
+      "percent": 0.0
+    }
+  },
+  "apiModules": {
+    "MathHub.Api": {
+      "covered": 345,
+      "valid": 408,
+      "percent": 84.56
+    },
+    "MathHub.Infrastructure": {
+      "covered": 721,
+      "valid": 2042,
+      "percent": 35.31
+    },
+    "MathHub.SharedKernel": {
+      "covered": 4,
+      "valid": 6,
+      "percent": 66.67
+    },
+    "Modules/Assessment": {
+      "covered": 51,
+      "valid": 83,
+      "percent": 61.45
+    },
+    "Modules/Billing": {
+      "covered": 1,
+      "valid": 2,
+      "percent": 50.0
+    },
+    "Modules/Gamification": {
+      "covered": 5,
+      "valid": 5,
+      "percent": 100.0
+    },
+    "Modules/Groups": {
+      "covered": 44,
+      "valid": 63,
+      "percent": 69.84
+    },
+    "Modules/Identity": {
+      "covered": 5,
+      "valid": 13,
+      "percent": 38.46
+    },
+    "Modules/Learning": {
+      "covered": 2,
+      "valid": 4,
+      "percent": 50.0
+    }
+  },
+  "combinedModules": {
+    "MathHub.Api": {
+      "covered": 345,
+      "valid": 408,
+      "percent": 84.56
+    },
+    "MathHub.Infrastructure": {
+      "covered": 721,
+      "valid": 2146,
+      "percent": 33.6
+    },
+    "MathHub.SharedKernel": {
+      "covered": 6,
+      "valid": 6,
+      "percent": 100.0
+    },
+    "Modules/Assessment": {
+      "covered": 86,
+      "valid": 91,
+      "percent": 94.51
+    },
+    "Modules/Billing": {
+      "covered": 1,
+      "valid": 2,
+      "percent": 50.0
+    },
+    "Modules/Gamification": {
+      "covered": 5,
+      "valid": 5,
+      "percent": 100.0
+    },
+    "Modules/Groups": {
+      "covered": 73,
+      "valid": 74,
+      "percent": 98.65
+    },
+    "Modules/Identity": {
+      "covered": 16,
+      "valid": 17,
+      "percent": 94.12
+    },
+    "Modules/Learning": {
+      "covered": 3,
+      "valid": 4,
+      "percent": 75.0
+    },
+    "Modules/Notifications": {
+      "covered": 0,
+      "valid": 1,
+      "percent": 0.0
+    }
+  },
+  "unitBranches": {
+    "branches-covered": "248",
+    "branches-valid": "832",
+    "branch-rate": "0.298"
+  },
+  "apiBranches": {
+    "branches-covered": "895",
+    "branches-valid": "1509",
+    "branch-rate": "0.5931080185553347"
+  },
+  "method": "Union by repository-relative source file and line. Generated EF Designer/ModelSnapshot and bin/obj excluded; handwritten migrations retained. Branches from different collectors are not merged."
+}

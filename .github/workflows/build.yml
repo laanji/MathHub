@@ -10,6 +10,14 @@ jobs:
           dotnet-version: '10.0.x'
       - run: dotnet restore MathHub.sln --locked-mode
       - run: dotnet build MathHub.sln --configuration Release --no-restore
+      - name: Unit tests and coverage
+        run: dotnet test tests/MathHub.Tests/MathHub.Tests.csproj -c Release --no-build --collect:"XPlat Code Coverage" --settings tests/coverage.runsettings --results-directory TestResults --logger "trx;LogFileName=unit.trx"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: unit-test-results
+          path: TestResults/
+          retention-days: 14
   frontend:
     runs-on: ubuntu-latest
     steps:

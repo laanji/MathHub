@@ -1,0 +1,23 @@
+{
+  "sourceSha256": "07327e850ff33472eb06ee612a852feeafcc3380002247feae154999253d9747",
+  "purpose": "Expected regression failure before D-01 fix, not a failure of the final suite",
+  "counters": {
+    "total": "1",
+    "executed": "1",
+    "passed": "0",
+    "failed": "1",
+    "error": "0",
+    "timeout": "0",
+    "aborted": "0",
+    "inconclusive": "0",
+    "passedButRunAborted": "0",
+    "notRunnable": "0",
+    "notExecuted": "0",
+    "disconnected": "0",
+    "warning": "0",
+    "completed": "0",
+    "inProgress": "0",
+    "pending": "0"
+  },
+  "failure": "Assert.Throws() Failure: No exception was thrown\r\nExpected: typeof(MathHub.SharedKernel.Application.RequestRejectedException)"
+}

@@ -13,7 +13,7 @@ public sealed class BackupWorker(IConfiguration config, IHostEnvironment env, IL
         var root = new DirectoryInfo(env.ContentRootPath); while(root.Parent != null && !File.Exists(Path.Combine(root.FullName,"MathHub.sln"))) root=root.Parent;
         var local=Path.Combine(root.FullName,".local"); var bin=Path.Combine(local,"postgresql","pgsql","bin","pg_dump.exe");
         if (!File.Exists(bin)) return;
-        var directory=Path.Combine(local,"backups"); Directory.CreateDirectory(directory);
+        var directory=Path.Combine(LocalStorage.Root(env,config),"backups"); Directory.CreateDirectory(directory);
         using var timer = new PeriodicTimer(TimeSpan.FromHours(1));
         do {
             try {

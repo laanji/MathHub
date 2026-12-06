@@ -1,0 +1,19 @@
+{
+  "checkedAt": "2026-12-06T11:00:48.926Z",
+  "build": "Release without coverage",
+  "checks": [
+    {
+      "name": "Real student login after session JOIN fix",
+      "status": "passed"
+    },
+    {
+      "name": "Profile given name and persisted update",
+      "status": "passed"
+    },
+    {
+      "name": "Refresh cookie restores session on reload",
+      "status": "passed"
+    }
+  ],
+  "consoleErrors": []
+}

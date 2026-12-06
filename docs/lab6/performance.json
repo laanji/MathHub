@@ -1,0 +1,69 @@
+{
+  "checkedAt": "2026-12-06T11:12:18.435644+00:00",
+  "environment": {
+    "build": "Release",
+    "instrumented": false,
+    "https": true,
+    "database": "isolated PostgreSQL 16",
+    "sameMachineGenerator": true,
+    "logicalProcessors": 8
+  },
+  "diagnostics": {
+    "sessions": 200,
+    "completed": 200,
+    "durationSeconds": 18.37,
+    "requestLatency": {
+      "count": 3200,
+      "minMs": 634.79,
+      "medianMs": 1038.37,
+      "p95Ms": 2151.06,
+      "p99Ms": 2474.87,
+      "maxMs": 2639.36
+    },
+    "finalAnswerLatency": {
+      "count": 200,
+      "minMs": 634.79,
+      "medianMs": 1205.12,
+      "p95Ms": 1327.39,
+      "p99Ms": 1377.98,
+      "maxMs": 1409.28
+    },
+    "answers": 3000,
+    "errors": []
+  },
+  "get50rps": {
+    "targetRps": 50,
+    "scheduledSeconds": 20,
+    "requests": 1000,
+    "durationSeconds": 19.99,
+    "actualRps": 50.02,
+    "statuses": {
+      "200": 1000
+    },
+    "latency": {
+      "count": 1000,
+      "minMs": 7.55,
+      "medianMs": 24.51,
+      "p95Ms": 66.1,
+      "p99Ms": 133.04,
+      "maxMs": 195.85
+    },
+    "arrivalToEnd": {
+      "count": 1000,
+      "minMs": 8.02,
+      "medianMs": 25.43,
+      "p95Ms": 79.22,
+      "p99Ms": 171.0,
+      "maxMs": 229.58
+    }
+  },
+  "resources": {
+    "apiPid": 27472,
+    "samples": 77,
+    "peakWorkingSetMiB": 251.54,
+    "peakPrivateMiB": 163.9,
+    "cpuSeconds": 59.36,
+    "meanCpuPercentOfMachine": 19.08
+  },
+  "databaseCompleted": 200
+}

@@ -18,6 +18,8 @@ public static class FileValidation
                 if(zip.GetEntry("[Content_Types].xml") is null || zip.GetEntry("word/document.xml") is not {} document) throw Error("Це не документ DOCX.");
                 using var content=document.Open(); using var reader=XmlReader.Create(content,new XmlReaderSettings{DtdProcessing=DtdProcessing.Prohibit,XmlResolver=null,MaxCharactersInDocument=40*1024*1024});
                 reader.MoveToContent();if(reader.LocalName!="document" || reader.NamespaceURI!="http://schemas.openxmlformats.org/wordprocessingml/2006/main") throw Error("DOCX не містить коректного документа.");
+                // Validate the entire XML, not only the opening element.
+                while (reader.Read()) { }
                 return "application/vnd.openxmlformats-officedocument.wordprocessingml.document";
             } catch(InvalidDataException){throw Error("DOCX пошкоджено.");} catch(XmlException){throw Error("DOCX містить некоректний XML.");}
         }

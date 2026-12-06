@@ -1,0 +1,126 @@
+{
+  "checkedAt": "2026-12-05T08:48:55.919539+00:00",
+  "environment": {
+    "build": "Release",
+    "instrumented": false,
+    "https": true,
+    "database": "isolated PostgreSQL 16",
+    "sameMachineGenerator": true,
+    "logicalProcessors": 8
+  },
+  "diagnostics": {
+    "sessions": 200,
+    "completed": 186,
+    "durationSeconds": 53.49,
+    "requestLatency": {
+      "count": 3034,
+      "minMs": 79.14,
+      "medianMs": 1845.87,
+      "p95Ms": 8548.02,
+      "p99Ms": 16176.82,
+      "maxMs": 26674.67
+    },
+    "finalAnswerLatency": {
+      "count": 186,
+      "minMs": 79.14,
+      "medianMs": 1005.78,
+      "p95Ms": 5167.82,
+      "p99Ms": 8452.26,
+      "maxMs": 8854.41
+    },
+    "answers": 2790,
+    "errors": [
+      {
+        "status": 500,
+        "stage": "answer"
+      },
+      {
+        "status": 500,
+        "stage": "start"
+      },
+      {
+        "status": 500,
+        "stage": "answer"
+      },
+      {
+        "status": 500,
+        "stage": "answer"
+      },
+      {
+        "status": 500,
+        "stage": "start"
+      },
+      {
+        "status": 500,
+        "stage": "start"
+      },
+      {
+        "status": 500,
+        "stage": "start"
+      },
+      {
+        "status": 500,
+        "stage": "answer"
+      },
+      {
+        "status": 500,
+        "stage": "answer"
+      },
+      {
+        "status": 500,
+        "stage": "start"
+      },
+      {
+        "status": 500,
+        "stage": "answer"
+      },
+      {
+        "status": 500,
+        "stage": "start"
+      },
+      {
+        "status": 500,
+        "stage": "answer"
+      },
+      {
+        "status": 500,
+        "stage": "answer"
+      }
+    ]
+  },
+  "get50rps": {
+    "targetRps": 50,
+    "scheduledSeconds": 20,
+    "requests": 1000,
+    "durationSeconds": 20.05,
+    "actualRps": 49.88,
+    "statuses": {
+      "200": 1000
+    },
+    "latency": {
+      "count": 1000,
+      "minMs": 14.52,
+      "medianMs": 35.03,
+      "p95Ms": 106.27,
+      "p99Ms": 189.58,
+      "maxMs": 279.06
+    },
+    "arrivalToEnd": {
+      "count": 1000,
+      "minMs": 15.76,
+      "medianMs": 39.84,
+      "p95Ms": 174.02,
+      "p99Ms": 267.92,
+      "maxMs": 453.66
+    }
+  },
+  "resources": {
+    "apiPid": 19452,
+    "samples": 144,
+    "peakWorkingSetMiB": 293.26,
+    "peakPrivateMiB": 195.14,
+    "cpuSeconds": 71.02,
+    "meanCpuPercentOfMachine": 11.87
+  },
+  "databaseCompleted": 186
+}

@@ -8,10 +8,11 @@ using MathHub.Infrastructure.Security;
 using MathHub.SharedKernel.Application;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Hosting;
+using Microsoft.Extensions.Configuration;
 using static MathHub.Infrastructure.Integration.IntegrationService;
 
 namespace MathHub.Infrastructure.Integration;
-public sealed class AccountService(MathHubDbContext db, IntegrationService rules, IHostEnvironment env)
+public sealed class AccountService(MathHubDbContext db, IntegrationService rules, IHostEnvironment env, IConfiguration config)
 {
     public static void Password(string value)
     {
@@ -19,7 +20,7 @@ public sealed class AccountService(MathHubDbContext db, IntegrationService rules
     }
     public string MailDirectory
     {
-        get { var root = new DirectoryInfo(env.ContentRootPath); while (root.Parent != null && !File.Exists(Path.Combine(root.FullName, "MathHub.sln"))) root = root.Parent; return Path.Combine(root.FullName, ".local", "mail"); }
+        get => Path.Combine(LocalStorage.Root(env, config), "mail");
     }
     public async Task Issue(Guid userId, string purpose, CancellationToken ct)
     {
@@ -29,7 +30,8 @@ public sealed class AccountService(MathHubDbContext db, IntegrationService rules
         var row = new AccountTokenRow { UserId = userId, Purpose = purpose, TokenHash = IdentityService.Hash(token), ExpiresAt = rules.Now.AddHours(1) }; db.AccountTokens.Add(row); await db.SaveChangesAsync(ct);
         Directory.CreateDirectory(MailDirectory);
         // Local mail is a file adapter, never an HTML response. Keep copied URLs usable.
-        var link = $"https://localhost:5081/#/access?token={token}&purpose={purpose}";
+        var origin = config["Site:PublicOrigin"]?.TrimEnd('/') ?? "https://localhost:5081";
+        var link = $"{origin}/access?token={token}&purpose={Uri.EscapeDataString(purpose)}";
         await File.WriteAllTextAsync(Path.Combine(MailDirectory, $"action-{row.Id:N}.json"), JsonSerializer.Serialize(new { to = user.Email, purpose, link, createdAt = rules.Now, expiresAt = row.ExpiresAt }, new JsonSerializerOptions { WriteIndented = true, Encoder = JavaScriptEncoder.UnsafeRelaxedJsonEscaping }), ct);
     }
     public async Task RequestReset(string email, CancellationToken ct)

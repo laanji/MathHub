@@ -26,6 +26,12 @@ var root = new DirectoryInfo(builder.Environment.ContentRootPath);
 while (root.Parent is not null && !File.Exists(Path.Combine(root.FullName, "MathHub.sln"))) root = root.Parent;
 builder.Configuration.AddJsonFile(Path.Combine(root.FullName, ".local", "appsettings.local.json"), optional: true, reloadOnChange: false).AddEnvironmentVariables();
 var connection = builder.Configuration.GetConnectionString("MathHub") ?? throw new InvalidOperationException("Run scripts/Initialize-Local.ps1 first: PostgreSQL connection is missing.");
+// Bound each API instance so multiple local instances cannot exhaust PostgreSQL.
+var poolLimit = builder.Configuration.GetValue<int?>("Database:MaxPoolSize") ?? 32;
+if (poolLimit is < 1 or > 80) throw new InvalidOperationException("Database:MaxPoolSize must be between 1 and 80.");
+var connectionOptions = new Npgsql.NpgsqlConnectionStringBuilder(connection);
+connectionOptions.MaxPoolSize = Math.Min(connectionOptions.MaxPoolSize, poolLimit);
+connection = connectionOptions.ConnectionString;
 var jwt = builder.Configuration.GetSection("Jwt").Get<JwtSettings>() ?? throw new InvalidOperationException("JWT settings are missing.");
 if (Encoding.UTF8.GetByteCount(jwt.Key) < 32) throw new InvalidOperationException("JWT key must contain at least 32 bytes.");
 builder.Services.AddSingleton(jwt);
@@ -33,7 +39,7 @@ builder.Services.AddDbContext<MathHubDbContext>(o => o.UseNpgsql(connection));
 builder.Services.ConfigureHttpJsonOptions(o => o.SerializerOptions.UnmappedMemberHandling = System.Text.Json.Serialization.JsonUnmappedMemberHandling.Disallow);
 builder.Services.AddProblemDetails(); builder.Services.AddExceptionHandler<BusinessRuleExceptionHandler>();
 builder.Services.AddSingleton<IClock, SystemClock>(); builder.Services.AddSingleton<IScoringEngine, EloScoringEngine>();
-builder.Services.AddSingleton(new LocalMailStore(Path.Combine(root.FullName, ".local", "mail")));
+builder.Services.AddSingleton(new LocalMailStore(Path.Combine(LocalStorage.Root(builder.Environment, builder.Configuration), "mail")));
 builder.Services.AddScoped<IIdentityService, IdentityService>(); builder.Services.AddScoped<IAssessmentService, AssessmentService>();
 builder.Services.AddScoped<EfGroupRepository>(); builder.Services.AddScoped<IGroupRepository>(s => s.GetRequiredService<EfGroupRepository>());
 builder.Services.AddScoped<IGroupMatchingStrategy, DeltaMatchingStrategy>(); builder.Services.AddScoped<IEnrollmentService, EnrollmentService>();
@@ -48,7 +54,11 @@ builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme).AddJw
     {
         if (!Guid.TryParse(context.Principal?.FindFirstValue("sid"), out var sid) || !Guid.TryParse(context.Principal?.FindFirstValue("sub"), out var uid)) { context.Fail("Invalid session."); return; }
         var db = context.HttpContext.RequestServices.GetRequiredService<MathHubDbContext>(); var now = DateTimeOffset.UtcNow;
-        if (!await db.AuthSessions.AnyAsync(s => s.Id == sid && s.UserId == uid && !s.Revoked && s.ExpiresAt > now, context.HttpContext.RequestAborted) || !await db.Accounts.AnyAsync(u => u.Id == uid && u.IsActive, context.HttpContext.RequestAborted)) context.Fail("Session revoked.");
+        var active = await (from session in db.AuthSessions
+                            join account in db.Accounts on session.UserId equals account.Id
+                            where session.Id == sid && session.UserId == uid && !session.Revoked && session.ExpiresAt > now && account.IsActive
+                            select session.Id).AnyAsync(context.HttpContext.RequestAborted);
+        if (!active) context.Fail("Session revoked.");
     }
     };
 });
