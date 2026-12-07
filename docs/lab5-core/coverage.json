@@ -1,0 +1,88 @@
+{
+  "checkedAt": "2026-12-06T20:42:42.518168+00:00",
+  "scope": "All Assessment/Domain and Groups/Domain files plus group matching strategy; same declared directory scope as prior NFR-16, including newly added files. Broad unit dependencies reported separately.",
+  "coverageSourceSha256": "9c444fd8ffe237786f4c6df0a9402ad7cf07c427c0124eb8a1bdeae8ccd97915",
+  "thresholdPercent": 70,
+  "domain": {
+    "covered": 185,
+    "valid": 204,
+    "percent": 90.69
+  },
+  "broad": {
+    "covered": 262,
+    "valid": 2745,
+    "percent": 9.54
+  },
+  "files": {
+    "src/Modules/Assessment/Domain/AdaptiveQuestionSelector.cs": {
+      "covered": 14,
+      "valid": 15,
+      "sourceSha256": "a0c431590fca9b07ee8772389183cd71c9cd2da9216b224890a68843d9ac5ebb"
+    },
+    "src/Modules/Assessment/Domain/AssessmentCurriculum.cs": {
+      "covered": 0,
+      "valid": 10,
+      "sourceSha256": "73c6d80b95a639b681183d9a8d4b0bf99e56face56c8df7e6d22b6cc9feb459d"
+    },
+    "src/Modules/Assessment/Domain/EloScoringEngine.cs": {
+      "covered": 5,
+      "valid": 5,
+      "sourceSha256": "b1fd6e082a6444c3d3e6655e794668705b9fcd0386c6ba4eb37e8f14eb27214e"
+    },
+    "src/Modules/Assessment/Domain/IScoringEngine.cs": {
+      "covered": 0,
+      "valid": 0,
+      "sourceSha256": "816f2829700181ec4b3a309fbedc8bff245fdb982acf8a3aad6e32eb7fcdcfc4"
+    },
+    "src/Modules/Assessment/Domain/MathScore.cs": {
+      "covered": 7,
+      "valid": 7,
+      "sourceSha256": "792a4d78ef8b834a88760877cc23a10000cfe6235a040c999aca60c7b14aea2b"
+    },
+    "src/Modules/Assessment/Domain/Question.cs": {
+      "covered": 16,
+      "valid": 19,
+      "sourceSha256": "046b07c317c81d55dfbd8c7bd3b0c7e0cd7bd88e35ebc7dd5e4c4f1737cfe2b9"
+    },
+    "src/Modules/Assessment/Domain/QuestionAnswerRules.cs": {
+      "covered": 13,
+      "valid": 16,
+      "sourceSha256": "056b0e313023c4ae601046f5eac28677e0aff779257840a68433b5ea982bf987"
+    },
+    "src/Modules/Assessment/Domain/RankResolver.cs": {
+      "covered": 13,
+      "valid": 13,
+      "sourceSha256": "b6c24d0fae6aa04a2a613ad186b216366055c0fba626f479a36bd55920d2c097"
+    },
+    "src/Modules/Assessment/Domain/TestSession.cs": {
+      "covered": 35,
+      "valid": 36,
+      "sourceSha256": "7f48b01cc49e6bc3f1eeeb64974b0269dea48d596da6205a694a390a5b58781c"
+    },
+    "src/Modules/Groups/Domain/AgeCohortPolicy.cs": {
+      "covered": 13,
+      "valid": 13,
+      "sourceSha256": "4da1df0312d619620a0659a97f6b96d251a0c380bf7807874cab0dce0ea750ef"
+    },
+    "src/Modules/Groups/Domain/CohortGroup.cs": {
+      "covered": 37,
+      "valid": 38,
+      "sourceSha256": "82ac41e2dc37c73454e38a859d459ce3ea20f9102fc23511a6beac479f799448"
+    },
+    "src/Modules/Groups/Domain/Course.cs": {
+      "covered": 13,
+      "valid": 13,
+      "sourceSha256": "2af8152d4aa3f7ae7b5a4724987e81016af77f5b733347accaaad940f852f22f"
+    },
+    "src/Modules/Groups/Domain/Enrollment.cs": {
+      "covered": 14,
+      "valid": 14,
+      "sourceSha256": "6f1bfd2d2792b52986d3635131c5465e56611be00f8c50ee863491be730c9487"
+    },
+    "src/Modules/Groups/Application/IGroupMatchingStrategy.cs": {
+      "covered": 5,
+      "valid": 5,
+      "sourceSha256": "ac7f1ad56d370984756cbf85f2bf099e1edf4c1a70bbeb05ffb3c33f739a7fd3"
+    }
+  }
+}

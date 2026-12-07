@@ -7,7 +7,7 @@ using MathHub.Modules.Billing.Application;
 using MathHub.Modules.Groups.Application;
 using MathHub.SharedKernel.Application;
 namespace MathHub.Infrastructure.Groups;
-public sealed class EnrollmentService(MathHubDbContext db, EfGroupRepository repository, IGroupMatchingStrategy matcher, IPaymentGateway gateway, IClock clock, IntegrationService rules) : IEnrollmentService
+public sealed class EnrollmentService(MathHubDbContext db, EfGroupRepository repository, IGroupMatchingStrategy matcher, IPaymentGateway gateway, IClock clock, IntegrationService rules, CohortSettingsService cohorts) : IEnrollmentService
 {
     private static RequestRejectedException Fail(ErrorKind kind, string code, string message) => new(kind, code, message);
     public async Task<IReadOnlyList<CourseView>> GetCoursesAsync(CancellationToken ct)
@@ -39,13 +39,13 @@ public sealed class EnrollmentService(MathHubDbContext db, EfGroupRepository rep
         // Same student lock is used by every enrollment mutation, including expiry and confirmation.
         await db.Enrollments.Where(e => e.StudentId == studentId && e.Status == "Reserved" && e.ReservedUntil <= clock.UtcNow).ExecuteUpdateAsync(e => e.SetProperty(x => x.Status, "Expired"), ct);
         if (await repository.HasActiveCourseEnrollmentAsync(studentId, course.Id, ct)) throw Fail(ErrorKind.Conflict, "course.duplicate", "У вас уже є активний запис або резерв на цей курс.");
-        var age = IdentityService.Age(user.BirthDate, clock.UtcNow); var cohort = age < 9 ? "5–8" : age < 13 ? "9–12" : age < 16 ? "13–15" : age < 18 ? "16–17" : "18+";
-        var candidates = await db.Groups.Where(g => g.CourseId == course.Id && g.AgeCohort == cohort && g.Slot == command.Slot && !g.Archived && (g.DeltaLimit == 5 || user.ExtendedGroupConsent)).ToListAsync(ct);
+        var definition = await cohorts.ResolveAsync(IdentityService.Age(user.BirthDate, clock.UtcNow),ct); var cohort = definition.Name;
+        var candidates = await db.Groups.Where(g => g.CourseId == course.Id && g.CohortDefinitionId == definition.Id && g.AgeCohort == cohort && g.Slot == command.Slot && !g.Archived && (g.DeltaLimit == 5 || user.ExtendedGroupConsent)).ToListAsync(ct);
         var domains = new List<MathHub.Modules.Groups.Domain.CohortGroup>(); foreach (var row in candidates) domains.Add(await repository.LoadAsync(row, ct));
         var selected = matcher.Select(domains, new(course.Id, cohort, score), clock.UtcNow);
         if (selected is null)
         {
-            var row = new GroupRow { CourseId = course.Id, AgeCohort = cohort, Slot = command.Slot, CreatedAt = clock.UtcNow }; db.Groups.Add(row); await db.SaveChangesAsync(ct);
+            var row = new GroupRow { CourseId = course.Id, CohortDefinitionId = definition.Id, AgeCohort = cohort, Slot = command.Slot, CreatedAt = clock.UtcNow }; db.Groups.Add(row); await db.SaveChangesAsync(ct);
             selected = await repository.GetForUpdateAsync(row.Id, ct);
         }
         else selected = await repository.GetForUpdateAsync(selected.Id, ct);

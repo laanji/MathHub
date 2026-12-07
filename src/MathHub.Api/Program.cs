@@ -24,7 +24,23 @@ var builder = WebApplication.CreateBuilder(args);
 builder.WebHost.ConfigureKestrel(o => { o.AddServerHeader = false; o.Limits.MaxRequestBodySize = 16 * 1024 * 1024; });
 var root = new DirectoryInfo(builder.Environment.ContentRootPath);
 while (root.Parent is not null && !File.Exists(Path.Combine(root.FullName, "MathHub.sln"))) root = root.Parent;
-builder.Configuration.AddJsonFile(Path.Combine(root.FullName, ".local", "appsettings.local.json"), optional: true, reloadOnChange: false).AddEnvironmentVariables();
+builder.Configuration.AddJsonFile(Path.Combine(root.FullName, ".local", "appsettings.local.json"), optional: true, reloadOnChange: false).AddJsonFile(Path.Combine(root.FullName, ".local", "mailsettings.local.json"), optional: true, reloadOnChange: false).AddEnvironmentVariables();
+var mailSettings=builder.Configuration.GetSection("Mail").Get<MailSettings>() ?? new MailSettings();
+mailSettings.Validate(builder.Environment.IsDevelopment());
+if(args.Length==2 && args[0]=="--mail-check")
+{
+    try
+    {
+        if(mailSettings.Mode!="Smtp") throw new InvalidOperationException("Configure SMTP first.");
+        await new SmtpDelivery(mailSettings).SendAsync(Guid.NewGuid(),args[1],"MathHub: перевірка пошти","SMTP налаштовано. MathHub може надсилати підтвердження реєстрації та відновлення пароля.",CancellationToken.None);
+        Console.WriteLine("SMTP accepted the test message. Check the recipient inbox.");
+    }
+    catch(Exception){Console.Error.WriteLine("SMTP check failed. Verify app password, TLS and network; credentials were not logged.");Environment.ExitCode=1;}
+    return;
+}
+builder.Services.AddSingleton(mailSettings);
+builder.Services.AddScoped<MailDelivery>();builder.Services.AddScoped<ISmtpDelivery,SmtpDelivery>();
+builder.Services.AddScoped<CohortSettingsService>();
 var connection = builder.Configuration.GetConnectionString("MathHub") ?? throw new InvalidOperationException("Run scripts/Initialize-Local.ps1 first: PostgreSQL connection is missing.");
 // Bound each API instance so multiple local instances cannot exhaust PostgreSQL.
 var poolLimit = builder.Configuration.GetValue<int?>("Database:MaxPoolSize") ?? 32;
@@ -80,6 +96,7 @@ builder.Services.AddScoped<LearningService>();
 builder.Services.AddScoped<PlatformService>();
 builder.Services.AddScoped<AccountService>();
 builder.Services.AddHostedService<NotificationWorker>();
+builder.Services.AddHostedService<MailOutboxWorker>();
 builder.Services.AddHostedService<BackupWorker>();
 builder.Logging.AddJsonConsole();
 var app = builder.Build();
@@ -92,9 +109,9 @@ if (Directory.Exists(webPath))
     app.UseStaticFiles(new StaticFileOptions { FileProvider = files });
 }
 app.MapGet("/health", async (MathHubDbContext db, CancellationToken ct) => await db.Database.CanConnectAsync(ct) ? Results.Ok(new { status = "healthy", database = "PostgreSQL" }) : Results.StatusCode(503));
-app.MapAssessmentPreview(); app.MapMvp(); app.MapCatalog(); app.MapIntegration(); app.MapSitePages(webPath);
-app.MapGet("/api/config", () => new { developmentMailbox = app.Environment.IsDevelopment(), paymentsMode = "mock" });
-if (app.Environment.IsDevelopment()) app.MapDevelopmentMailbox();
+app.MapCoreCompletion(); app.MapAssessmentPreview(); app.MapMvp(); app.MapCatalog(); app.MapIntegration(); app.MapSitePages(webPath);
+app.MapGet("/api/config", () => new { developmentMailbox = app.Environment.IsDevelopment() && mailSettings.Mode == "File", paymentsMode = "mock" });
+if (app.Environment.IsDevelopment() && mailSettings.Mode == "File") app.MapDevelopmentMailbox();
 await using (var scope = app.Services.CreateAsyncScope())
 {
     var db = scope.ServiceProvider.GetRequiredService<MathHubDbContext>(); await db.Database.MigrateAsync(); await SeedData.InitializeAsync(db);

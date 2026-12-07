@@ -17,7 +17,7 @@ public sealed class AssessmentService(MathHubDbContext db, IScoringEngine engine
         var active = await db.Tests.SingleOrDefaultAsync(t => t.StudentId == studentId && t.Status == "InProgress", ct);
         if (active is not null) return await ViewAsync(active, ct);
         if (user.LastTestAt > clock.UtcNow.AddDays(-30)) throw Fail(ErrorKind.Conflict, "test.retake", "Повторна діагностика доступна через 30 днів після попередньої.");
-        var test = new TestRow { StudentId = studentId, Context = context, Theta = info.InitialTheta, StartedAt = clock.UtcNow };
+        var test = new TestRow { StudentId = studentId, Context = context, Theta = info.InitialTheta, StartedAt = clock.UtcNow, QuestionStartedAt = clock.UtcNow };
         var question = await NextAsync(test, ct) ?? throw Fail(ErrorKind.Conflict, "test.bank", "Для цього контексту немає завдань.");
         test.CurrentQuestionId = question.Id; db.Tests.Add(test); await db.SaveChangesAsync(ct); await tx.CommitAsync(ct); return await ViewAsync(test, ct);
     }
@@ -47,10 +47,10 @@ public sealed class AssessmentService(MathHubDbContext db, IScoringEngine engine
             throw Fail(ErrorKind.Conflict, "test.version", "Стан тесту змінився. Оновіть поточне завдання.");
         var q = await db.Questions.SingleAsync(q => q.Id == command.QuestionId, ct);
         var options = JsonSerializer.Deserialize<string[]>(q.OptionsJson)!;
-        if (!options.Contains(command.Answer.Trim())) throw Fail(ErrorKind.Validation, "answer.option", "Відповідь відсутня серед запропонованих варіантів.");
+        var correct = QuestionAnswerRules.Evaluate(q.AnswerType,q.CorrectAnswer,command.Answer,options,q.NumericTolerance);
         var answers = await db.Answers.Where(a => a.TestId == testId).OrderBy(a => a.Number).ToListAsync(ct);
         var domain = TestSession.Restore(test.Id, studentId, test.Theta, TestStatus.InProgress, answers.Select(a => new TestAnswer(a.QuestionId, a.QuestionVersion, a.DifficultySnapshot, a.Correct, a.ThetaAfter, a.RequestId)));
-        var answer = domain.Submit(q.Id, q.Version, q.Difficulty, command.Answer.Trim() == q.CorrectAnswer, command.RequestId, test.Version, engine);
+        var answer = domain.Submit(q.Id, q.Version, q.Difficulty, correct, command.RequestId, test.Version, engine);
         var row = new AnswerRow { TestId = testId, QuestionId = q.Id, RequestId = command.RequestId, QuestionVersion = q.Version, DifficultySnapshot = q.Difficulty, RawAnswer = command.Answer.Trim(), Correct = answer.Correct, ThetaAfter = answer.ThetaAfter, Number = domain.Version };
         db.Answers.Add(row); test.Theta = domain.Theta; test.Version = domain.Version; test.Status = domain.Status.ToString();
         await db.SaveChangesAsync(ct);
@@ -61,6 +61,12 @@ public sealed class AssessmentService(MathHubDbContext db, IScoringEngine engine
         }
         if (domain.Status == TestStatus.Completed)
         {
+            var covered = await (from a in db.Answers join question in db.Questions on a.QuestionId equals question.Id where a.TestId == test.Id select question.Topic).Distinct().ToListAsync(ct);
+            if(!AdaptiveQuestionSelector.CoversKeyTopics(covered,AssessmentCurriculum.Topics(test.Context)))
+            { test.Status=TestStatus.InsufficientData.ToString();test.CurrentQuestionId=null; }
+        }
+        if (test.Status == TestStatus.Completed.ToString())
+        {
             test.CompletedAt = clock.UtcNow; test.Score = domain.Result!.Value.Value; test.CurrentQuestionId = null;
             var user = await db.Accounts.SingleAsync(u => u.Id == studentId, ct); user.MathScore = test.Score; user.LastTestAt = clock.UtcNow; user.WaitingSince = clock.UtcNow;
             await rules.Notify(studentId,$"test:{test.Id}","Діагностику завершено",$"Ваш MathScore: {test.Score}. Деталі за темами доступні в розділі Прогрес.",ct);
@@ -69,14 +75,18 @@ public sealed class AssessmentService(MathHubDbContext db, IScoringEngine engine
     }
     private async Task<QuestionRow?> NextAsync(TestRow test, CancellationToken ct)
     {
-        var excluded = await db.Answers.Where(a => a.TestId == test.Id).Select(a => a.QuestionId).ToListAsync(ct);
-        return await db.Questions.Where(q => q.Context == test.Context && q.Active && !excluded.Contains(q.Id)).OrderBy(q => Math.Abs(q.Difficulty - test.Theta)).ThenBy(q => q.Id).FirstOrDefaultAsync(ct);
+        var history = await (from a in db.Answers join q in db.Questions on a.QuestionId equals q.Id where a.TestId == test.Id select new SeenQuestion(q.Id,q.Topic)).ToListAsync(ct);
+        var minimum=Math.Max(0,test.Theta-5);var maximum=Math.Min(100,test.Theta+5);
+        var candidates=await db.Questions.AsNoTracking().Where(q=>q.Context==test.Context && q.Active && q.Difficulty>=minimum && q.Difficulty<=maximum)
+            .Select(q=>new AdaptiveCandidate(q.Id,q.Topic,q.Difficulty)).ToListAsync(ct);
+        var selected=AdaptiveQuestionSelector.Select(candidates,test.Theta,history,AssessmentCurriculum.Topics(test.Context));
+        return selected is null ? null : await db.Questions.AsNoTracking().SingleAsync(q=>q.Id==selected.Id,ct);
     }
     private async Task<TestView> ViewAsync(TestRow test, CancellationToken ct)
     {
         QuestionView? question = null; ResultView? result = null;
         if (test.Status == "InProgress" && test.CurrentQuestionId is Guid questionId)
-        { var q = await db.Questions.AsNoTracking().SingleAsync(q => q.Id == questionId, ct); question = new(q.Id, q.Text, q.Topic, JsonSerializer.Deserialize<string[]>(q.OptionsJson)!.OrderBy(o => MathHub.Infrastructure.Security.IdentityService.Hash($"{test.Id}:{q.Id}:{o}")).ToArray(), test.QuestionStartedAt); }
+        { var q = await db.Questions.AsNoTracking().SingleAsync(q => q.Id == questionId, ct); question = new(q.Id, q.Text, q.Topic, JsonSerializer.Deserialize<string[]>(q.OptionsJson)!.OrderBy(o => MathHub.Infrastructure.Security.IdentityService.Hash($"{test.Id}:{q.Id}:{o}")).ToArray(), test.QuestionStartedAt, q.AnswerType); }
         if (test.Status == "Completed" && test.Score is int score)
         { var rank = RankResolver.Resolve(new(score)); var correct = await db.Answers.CountAsync(a => a.TestId == test.Id && a.Correct, ct); result = new(score, rank.Name, rank.SubRank, correct, test.Version, test.CompletedAt!.Value); }
         return new(test.Id, test.Context, test.Status, test.Version, 15, 20, question, result);

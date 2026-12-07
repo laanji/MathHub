@@ -1,3 +1,4 @@
+import { CohortSettings } from "./CohortSettings";
 import { contextLabels } from "../../lib/labels";
 import { useState } from "react";
 import { api } from "../../lib/api";
@@ -408,11 +409,12 @@ export function ManagementPage() {
         змін — у <a href="/audit">журналі дій</a>.
       </p>
       <Messages {...r} />
-      <div className="tabs">
+      <div className="tabs management-tabs">
         {[
           ["groups", "Групи"],
           ["teachers", "Викладачі"],
           ["courses", "Курси"],
+          ["settings", "Вікові когорти"],
         ].map(([id, label]) => (
           <button
             key={id}
@@ -425,6 +427,7 @@ export function ManagementPage() {
       </div>
       {r.data && (
         <>
+          {section === "settings" && <CohortSettings />}
           {section === "groups" && (
             <>
               <h2>Групи й призначення викладачів</h2>

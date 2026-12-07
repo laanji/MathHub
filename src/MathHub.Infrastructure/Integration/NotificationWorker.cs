@@ -16,7 +16,7 @@ public sealed class NotificationWorker(IServiceScopeFactory scopes, ILogger<Noti
         {
             try
             {
-                using var scope = scopes.CreateScope(); var db = scope.ServiceProvider.GetRequiredService<MathHubDbContext>(); var rules = scope.ServiceProvider.GetRequiredService<IntegrationService>(); var accounts = scope.ServiceProvider.GetRequiredService<AccountService>();
+                using var scope = scopes.CreateScope(); var db = scope.ServiceProvider.GetRequiredService<MathHubDbContext>(); var rules = scope.ServiceProvider.GetRequiredService<IntegrationService>(); var mail = scope.ServiceProvider.GetRequiredService<MailDelivery>();
                 await using var tx = await db.Database.BeginTransactionAsync(stoppingToken);
                 await db.Database.ExecuteSqlRawAsync("SELECT pg_advisory_xact_lock(610052)", stoppingToken);
                 var upcoming = await db.Lessons.Where(x => x.Status == "Scheduled" && x.StartsAt > rules.Now && x.StartsAt <= rules.Now.AddHours(24)).ToListAsync(stoppingToken);
@@ -28,12 +28,12 @@ public sealed class NotificationWorker(IServiceScopeFactory scopes, ILogger<Noti
                     }
                 await db.SaveChangesAsync(stoppingToken);
                 var pending = await db.Notices.Where(x => !x.EmailDelivered).Take(100).ToListAsync(stoppingToken);
-                Directory.CreateDirectory(accounts.MailDirectory);
                 foreach (var row in pending)
                 {
                     var to = await db.Accounts.Where(x => x.Id == row.UserId).Select(x => x.Email).SingleAsync(stoppingToken);
-                    await File.WriteAllTextAsync(Path.Combine(accounts.MailDirectory, $"notice-{row.Id:N}.json"), JsonSerializer.Serialize(new { to, row.Title, row.Body, row.CreatedAt }, new JsonSerializerOptions { WriteIndented = true }), stoppingToken);
-                    row.EmailDelivered = true;
+                    await mail.QueueAsync(row.Id,row.UserId,"Notice",to,"MathHub: "+row.Title,row.Body,
+                        $"notice-{row.Id:N}.json",new {to,row.Title,row.Body,row.CreatedAt},null,stoppingToken);
+                    if(!mail.UsesSmtp) row.EmailDelivered = true;
                 }
                 await db.SaveChangesAsync(stoppingToken); await tx.CommitAsync(stoppingToken);
             }

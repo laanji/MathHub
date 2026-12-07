@@ -1,0 +1,93 @@
+.cohort-row {
+  display: grid;
+  grid-template-columns:
+    minmax(150px, 2fr) minmax(90px, 1fr) minmax(90px, 1fr)
+    auto;
+  gap: 16px;
+  align-items: end;
+  border: 1px solid var(--border, #dedbe5);
+  border-radius: 16px;
+  padding: 18px;
+  margin: 16px 0;
+}
+.cohort-row legend {
+  padding: 0 8px;
+  font-weight: 700;
+}
+.cohort-row label {
+  margin: 0;
+}
+.topic-coverage {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 16px 0;
+}
+.topic-coverage span {
+  background: #eef2ff;
+  color: #3730a3;
+  border-radius: 10px;
+  padding: 8px 12px;
+  font-size: 14px;
+}
+.numeric-answer input {
+  max-width: 440px;
+  font-size: 22px;
+}
+.numeric-answer span {
+  display: block;
+  font-size: 15px;
+  line-height: 1.6;
+  margin: 8px 0 20px;
+}
+.cohort-settings {
+  max-width: 1100px;
+}
+.bank-list article {
+  overflow-wrap: anywhere;
+}
+@media (max-width: 700px) {
+  .cohort-row {
+    grid-template-columns: 1fr 1fr;
+  }
+  .cohort-row label:first-of-type {
+    grid-column: 1/-1;
+  }
+  .cohort-row button {
+    grid-column: 1/-1;
+  }
+  .numeric-answer input {
+    width: 100%;
+  }
+}
+.cohort-row {
+  min-inline-size: 0;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+.cohort-row > label {
+  min-width: 0;
+}
+.cohort-row input {
+  min-width: 0;
+  width: 100%;
+  box-sizing: border-box;
+}
+@media (max-width: 700px) {
+  .cohort-row {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+}
+.management-tabs {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+.management-tabs button {
+  min-width: 0;
+  white-space: normal;
+}
+@media (max-width: 600px) {
+  .management-tabs {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}

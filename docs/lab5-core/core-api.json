@@ -1,0 +1,166 @@
+{
+  "checkedAt": "2026-12-06T20:39:02.065669+00:00",
+  "databaseScope": "isolated Lab6 only",
+  "count": 6,
+  "passed": 6,
+  "records": [
+    {
+      "test": "__main__.CoreCompletion.test_01_all_contexts_strict_window_coverage_and_idempotence",
+      "status": "passed",
+      "ms": 59592.1
+    },
+    {
+      "test": "__main__.CoreCompletion.test_02_admin_only_policy_and_mail_status",
+      "status": "passed",
+      "ms": 265.6
+    },
+    {
+      "test": "__main__.CoreCompletion.test_03_question_validation_and_immutable_versions",
+      "status": "passed",
+      "ms": 314.85
+    },
+    {
+      "test": "__main__.CoreCompletion.test_04_policy_validation_concurrency_and_preserved_groups",
+      "status": "passed",
+      "ms": 900.4
+    },
+    {
+      "test": "__main__.CoreCompletion.test_05_exhausted_window_never_uses_distant_question",
+      "status": "passed",
+      "ms": 925.42
+    },
+    {
+      "test": "__main__.CoreCompletion.test_06_numeric_input_survives_question_archival",
+      "status": "passed",
+      "ms": 999.73
+    }
+  ],
+  "diagnosticRuns": [
+    {
+      "context": "starter",
+      "pattern": "correct",
+      "questions": 20,
+      "keyTopicsCovered": 5,
+      "score": 47
+    },
+    {
+      "context": "starter",
+      "pattern": "wrong",
+      "questions": 15,
+      "keyTopicsCovered": 5,
+      "score": 0
+    },
+    {
+      "context": "starter",
+      "pattern": "alternate",
+      "questions": 20,
+      "keyTopicsCovered": 5,
+      "score": 9
+    },
+    {
+      "context": "elementary",
+      "pattern": "correct",
+      "questions": 20,
+      "keyTopicsCovered": 5,
+      "score": 65
+    },
+    {
+      "context": "elementary",
+      "pattern": "wrong",
+      "questions": 15,
+      "keyTopicsCovered": 5,
+      "score": 0
+    },
+    {
+      "context": "elementary",
+      "pattern": "alternate",
+      "questions": 20,
+      "keyTopicsCovered": 5,
+      "score": 27
+    },
+    {
+      "context": "intermediate",
+      "pattern": "correct",
+      "questions": 20,
+      "keyTopicsCovered": 5,
+      "score": 85
+    },
+    {
+      "context": "intermediate",
+      "pattern": "wrong",
+      "questions": 20,
+      "keyTopicsCovered": 5,
+      "score": 5
+    },
+    {
+      "context": "intermediate",
+      "pattern": "alternate",
+      "questions": 20,
+      "keyTopicsCovered": 5,
+      "score": 47
+    },
+    {
+      "context": "advanced",
+      "pattern": "correct",
+      "questions": 19,
+      "keyTopicsCovered": 5,
+      "score": 100
+    },
+    {
+      "context": "advanced",
+      "pattern": "wrong",
+      "questions": 20,
+      "keyTopicsCovered": 5,
+      "score": 25
+    },
+    {
+      "context": "advanced",
+      "pattern": "alternate",
+      "questions": 20,
+      "keyTopicsCovered": 5,
+      "score": 67
+    },
+    {
+      "context": "proficient",
+      "pattern": "correct",
+      "questions": 15,
+      "keyTopicsCovered": 5,
+      "score": 100
+    },
+    {
+      "context": "proficient",
+      "pattern": "wrong",
+      "questions": 20,
+      "keyTopicsCovered": 5,
+      "score": 42
+    },
+    {
+      "context": "proficient",
+      "pattern": "alternate",
+      "questions": 20,
+      "keyTopicsCovered": 5,
+      "score": 84
+    },
+    {
+      "context": "master",
+      "pattern": "correct",
+      "questions": 15,
+      "keyTopicsCovered": 5,
+      "score": 100
+    },
+    {
+      "context": "master",
+      "pattern": "wrong",
+      "questions": 20,
+      "keyTopicsCovered": 5,
+      "score": 55
+    },
+    {
+      "context": "master",
+      "pattern": "alternate",
+      "questions": 20,
+      "keyTopicsCovered": 5,
+      "score": 97
+    }
+  ]
+}

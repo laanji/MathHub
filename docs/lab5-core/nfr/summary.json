@@ -1,0 +1,85 @@
+{
+  "checkedAt": "2026-12-06T20:31:03.647482+00:00",
+  "version": "lab5-core-completion / lab6-core-regression",
+  "scope": "New production code, Release, isolated local DB, same-computer generator. Historical c51 results remain in docs/lab6/nfr.",
+  "catalog": {
+    "teachers": {
+      "p(90)": 4.4233,
+      "p(95)": 5.364,
+      "p(99)": 11.6776,
+      "max": 111.3787,
+      "count": 1001,
+      "min": 1.0189,
+      "med": 2.8724
+    },
+    "courses": {
+      "p(95)": 4.7589,
+      "p(99)": 9.6794,
+      "max": 50.2726,
+      "count": 1001,
+      "min": 0.8295,
+      "med": 2.625,
+      "p(90)": 4.0108
+    },
+    "schedule": {
+      "min": 4.3853,
+      "med": 6.9398,
+      "p(90)": 10.7038,
+      "p(95)": 11.793,
+      "p(99)": 16.8621,
+      "max": 54.1731,
+      "count": 1001
+    }
+  },
+  "droppedIterations": 0,
+  "lowFinal": {
+    "max": 77.9425,
+    "count": 20,
+    "min": 9.5263,
+    "med": 14.78905,
+    "p(90)": 19.356940000000005,
+    "p(95)": 24.94646500000004,
+    "p(99)": 67.34329299999992
+  },
+  "highFinal": {
+    "p(99)": 700.4868439999999,
+    "max": 712.608,
+    "count": 200,
+    "min": 21.7043,
+    "med": 586.91275,
+    "p(90)": 651.47637,
+    "p(95)": 665.6766449999999
+  },
+  "highAnswers": 4000,
+  "databaseCompleted": 200,
+  "daily": {
+    "p(99)": 113.371889,
+    "max": 115.1977,
+    "count": 30,
+    "min": 20.0631,
+    "med": 96.65090000000001,
+    "p(90)": 108.11082999999999,
+    "p(95)": 108.901575
+  },
+  "fcp": {
+    "p(95)": 1831.1999999999996,
+    "max": 1968,
+    "count": 10,
+    "min": 884,
+    "med": 1474
+  },
+  "greetingReady": {
+    "med": 1047.4500000001863,
+    "p(95)": 1214.4899999998975,
+    "max": 1242.2999999998137,
+    "count": 10,
+    "min": 813.2000000001863
+  },
+  "network": {
+    "downloadMbps": 10,
+    "uploadMbps": 10,
+    "latencyMs": 20
+  },
+  "growthRatio": 26.68420736164418,
+  "interpretation": "NFR-01, implemented-test NFR-02 and numeric FCP NFR-03 pass locally. NFR-06 remains partial: 200 sessions finish without HTTP errors, but p95 grows versus the same-source low-load baseline. Exit/uptime/WCAG remain outside this proof."
+}

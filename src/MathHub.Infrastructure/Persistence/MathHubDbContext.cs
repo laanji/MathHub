@@ -30,8 +30,25 @@ public sealed class MathHubDbContext(DbContextOptions<MathHubDbContext> options)
     public DbSet<TicketMessageRow> TicketMessages => Set<TicketMessageRow>();
     public DbSet<AuditRow> Audit => Set<AuditRow>();
     public DbSet<AccountTokenRow> AccountTokens => Set<AccountTokenRow>();
+    public DbSet<CohortPolicyRow> CohortPolicies => Set<CohortPolicyRow>();
+    public DbSet<AgeCohortRow> AgeCohorts => Set<AgeCohortRow>();
+    public DbSet<MailOutboxRow> MailOutbox => Set<MailOutboxRow>();
     protected override void OnModelCreating(ModelBuilder b)
     {
+        b.Entity<CohortPolicyRow>().ToTable("cohort_policy", "groups");
+        b.Entity<CohortPolicyRow>().Property(x => x.Id).ValueGeneratedNever();
+        b.Entity<AgeCohortRow>().ToTable("age_cohorts", "groups", t => t.HasCheckConstraint("ck_cohort_ages", "min_age>=5 AND max_age<=100 AND min_age<=max_age"));
+        b.Entity<AgeCohortRow>().Property(x => x.Name).HasMaxLength(40);
+        b.Entity<AgeCohortRow>().HasIndex(x => new { x.Revision, x.MinAge }).IsUnique();
+        b.Entity<GroupRow>().HasOne<AgeCohortRow>().WithMany().HasForeignKey(x => x.CohortDefinitionId).OnDelete(DeleteBehavior.Restrict);
+        b.Entity<QuestionRow>().Property(x => x.Rank).HasMaxLength(20).HasDefaultValue("");
+        b.Entity<QuestionRow>().Property(x => x.AnswerType).HasMaxLength(20).HasDefaultValue("SingleChoice");
+        b.Entity<QuestionRow>().Property(x => x.NumericTolerance).HasPrecision(18,6).HasDefaultValue(0m);
+        b.Entity<MailOutboxRow>().ToTable("mail_outbox", "notifications");
+        b.Entity<MailOutboxRow>().Property(x => x.Recipient).HasMaxLength(254);
+        b.Entity<MailOutboxRow>().Property(x => x.Subject).HasMaxLength(300);
+        b.Entity<MailOutboxRow>().Property(x => x.Body).HasMaxLength(16000);
+        b.Entity<MailOutboxRow>().HasIndex(x => new { x.SentAt, x.Cancelled, x.NextAttemptAt });
         b.Entity<AccountRow>().ToTable("users", "identity", t => t.HasCheckConstraint("ck_users_score", "math_score BETWEEN 0 AND 100"));
         b.Entity<AccountRow>().HasIndex(x => x.Email).IsUnique();
         b.Entity<AccountRow>().Property(x => x.Email).HasMaxLength(254);

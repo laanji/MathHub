@@ -274,24 +274,47 @@ export function StudentDashboard({
                       {String(elapsed % 60).padStart(2, "0")}
                     </p>
                     <h2>{test.question.text}</h2>
-                    <fieldset disabled={busy} className="answers">
-                      <legend className="sr-only">Оберіть відповідь</legend>
-                      {test.question.options.map((o, i) => (
-                        <label className={answer === o ? "chosen" : ""} key={o}>
-                          <input
-                            type="radio"
-                            name="answer"
-                            value={o}
-                            checked={answer === o}
-                            onChange={() => setAnswer(o)}
-                          />
-                          <span className="answer-letter">
-                            {String.fromCharCode(65 + i)}
-                          </span>
-                          {o}
-                        </label>
-                      ))}
-                    </fieldset>
+                    {test.question.answerType === "Numeric" ? (
+                      <label className="numeric-answer">
+                        Ваша відповідь
+                        <input
+                          type="text"
+                          inputMode="decimal"
+                          maxLength={64}
+                          autoComplete="off"
+                          value={answer}
+                          disabled={busy}
+                          onChange={(e) => setAnswer(e.target.value)}
+                          aria-describedby="numeric-answer-hint"
+                        />
+                        <span id="numeric-answer-hint">
+                          Введіть число. Дробову частину можна відокремити комою
+                          або крапкою.
+                        </span>
+                      </label>
+                    ) : (
+                      <fieldset disabled={busy} className="answers">
+                        <legend className="sr-only">Оберіть відповідь</legend>
+                        {test.question.options.map((o, i) => (
+                          <label
+                            className={answer === o ? "chosen" : ""}
+                            key={o}
+                          >
+                            <input
+                              type="radio"
+                              name="answer"
+                              value={o}
+                              checked={answer === o}
+                              onChange={() => setAnswer(o)}
+                            />
+                            <span className="answer-letter">
+                              {String.fromCharCode(65 + i)}
+                            </span>
+                            {o}
+                          </label>
+                        ))}
+                      </fieldset>
+                    )}
                     <button
                       className="button primary"
                       disabled={!answer || busy}

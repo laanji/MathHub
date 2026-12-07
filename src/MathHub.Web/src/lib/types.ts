@@ -12,6 +12,7 @@ export interface Context {
   id: string;
   name: string;
   initialTheta: number;
+  topics: string[];
 }
 export interface Test {
   id: string;
@@ -24,6 +25,7 @@ export interface Test {
     id: string;
     text: string;
     topic: string;
+    answerType: "SingleChoice" | "Numeric";
     options: string[];
     startedAt: string;
   } | null;
@@ -70,6 +72,9 @@ export interface Question {
   context: string;
   text: string;
   topic: string;
+  rank: string;
+  answerType: "SingleChoice" | "Numeric";
+  numericTolerance: number;
   optionsJson: string;
   correctAnswer: string;
   explanation: string;

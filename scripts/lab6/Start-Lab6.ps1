@@ -1,4 +1,4 @@
-﻿param([switch]$Coverage)
+param([switch]$Coverage)
 $ErrorActionPreference='Stop'
 $projectRoot=Split-Path (Split-Path $PSScriptRoot -Parent) -Parent
 Set-Location -LiteralPath $projectRoot
@@ -43,6 +43,8 @@ $env:ConnectionStrings__MathHub=$config.ConnectionStrings.MathHub -replace '(?i)
 $env:Development__AdminEmail=$runtime.adminEmail;$env:Development__AdminPassword=$runtime.adminPassword
 $env:Jwt__Key=$runtime.jwtKey;$env:LocalStorage__Root=$runtime.storageRoot;$env:Site__PublicOrigin=$runtime.baseUrl
 $env:ASPNETCORE_ENVIRONMENT='Development'
+# Isolated tests never send mail through a real configured account.
+$env:Mail__Mode='File'
 $args=@((Join-Path $publish 'MathHub.Api.dll'),'--urls',$runtime.baseUrl,'--contentRoot',(Join-Path $projectRoot 'src/MathHub.Api'))
 $session=$null;$executable=$dotnet
 if($Coverage){

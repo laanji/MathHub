@@ -17,7 +17,7 @@ namespace MathHub.Infrastructure.Persistence.Migrations
         {
 #pragma warning disable 612, 618
             modelBuilder
-                .HasAnnotation("ProductVersion", "8.0.22")
+                .HasAnnotation("ProductVersion", "10.0.15")
                 .HasAnnotation("Relational:MaxIdentifierLength", 63);
 
             NpgsqlModelBuilderExtensions.UseIdentityByDefaultColumns(modelBuilder);
@@ -174,6 +174,42 @@ namespace MathHub.Infrastructure.Persistence.Migrations
                     b.ToTable("activities", "gamification");
                 });
 
+            modelBuilder.Entity("MathHub.Infrastructure.Persistence.AgeCohortRow", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uuid")
+                        .HasColumnName("id");
+
+                    b.Property<int>("MaxAge")
+                        .HasColumnType("integer")
+                        .HasColumnName("max_age");
+
+                    b.Property<int>("MinAge")
+                        .HasColumnType("integer")
+                        .HasColumnName("min_age");
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasMaxLength(40)
+                        .HasColumnType("character varying(40)")
+                        .HasColumnName("name");
+
+                    b.Property<int>("Revision")
+                        .HasColumnType("integer")
+                        .HasColumnName("revision");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("Revision", "MinAge")
+                        .IsUnique();
+
+                    b.ToTable("age_cohorts", "groups", t =>
+                        {
+                            t.HasCheckConstraint("ck_cohort_ages", "min_age>=5 AND max_age<=100 AND min_age<=max_age");
+                        });
+                });
+
             modelBuilder.Entity("MathHub.Infrastructure.Persistence.AnswerRow", b =>
                 {
                     b.Property<Guid>("Id")
@@ -322,6 +358,21 @@ namespace MathHub.Infrastructure.Persistence.Migrations
                     b.HasIndex("UserId");
 
                     b.ToTable("auth_sessions", "identity");
+                });
+
+            modelBuilder.Entity("MathHub.Infrastructure.Persistence.CohortPolicyRow", b =>
+                {
+                    b.Property<int>("Id")
+                        .HasColumnType("integer")
+                        .HasColumnName("id");
+
+                    b.Property<int>("Version")
+                        .HasColumnType("integer")
+                        .HasColumnName("version");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("cohort_policy", "groups");
                 });
 
             modelBuilder.Entity("MathHub.Infrastructure.Persistence.CourseRow", b =>
@@ -529,6 +580,10 @@ namespace MathHub.Infrastructure.Persistence.Migrations
                         .HasColumnType("boolean")
                         .HasColumnName("archived");
 
+                    b.Property<Guid?>("CohortDefinitionId")
+                        .HasColumnType("uuid")
+                        .HasColumnName("cohort_definition_id");
+
                     b.Property<Guid>("CourseId")
                         .HasColumnType("uuid")
                         .HasColumnName("course_id");
@@ -551,6 +606,8 @@ namespace MathHub.Infrastructure.Persistence.Migrations
                         .HasColumnName("teacher_id");
 
                     b.HasKey("Id");
+
+                    b.HasIndex("CohortDefinitionId");
 
                     b.HasIndex("TeacherId");
 
@@ -704,6 +761,75 @@ namespace MathHub.Infrastructure.Persistence.Migrations
                     b.HasIndex("TeacherId", "StartsAt");
 
                     b.ToTable("lessons", "learning");
+                });
+
+            modelBuilder.Entity("MathHub.Infrastructure.Persistence.MailOutboxRow", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uuid")
+                        .HasColumnName("id");
+
+                    b.Property<int>("Attempts")
+                        .HasColumnType("integer")
+                        .HasColumnName("attempts");
+
+                    b.Property<string>("Body")
+                        .IsRequired()
+                        .HasMaxLength(16000)
+                        .HasColumnType("character varying(16000)")
+                        .HasColumnName("body");
+
+                    b.Property<bool>("Cancelled")
+                        .HasColumnType("boolean")
+                        .HasColumnName("cancelled");
+
+                    b.Property<DateTimeOffset>("CreatedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("created_at");
+
+                    b.Property<DateTimeOffset?>("ExpiresAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("expires_at");
+
+                    b.Property<string>("LastFailure")
+                        .HasColumnType("text")
+                        .HasColumnName("last_failure");
+
+                    b.Property<DateTimeOffset>("NextAttemptAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("next_attempt_at");
+
+                    b.Property<string>("Purpose")
+                        .IsRequired()
+                        .HasColumnType("text")
+                        .HasColumnName("purpose");
+
+                    b.Property<string>("Recipient")
+                        .IsRequired()
+                        .HasMaxLength(254)
+                        .HasColumnType("character varying(254)")
+                        .HasColumnName("recipient");
+
+                    b.Property<DateTimeOffset?>("SentAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("sent_at");
+
+                    b.Property<string>("Subject")
+                        .IsRequired()
+                        .HasMaxLength(300)
+                        .HasColumnType("character varying(300)")
+                        .HasColumnName("subject");
+
+                    b.Property<Guid?>("UserId")
+                        .HasColumnType("uuid")
+                        .HasColumnName("user_id");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("SentAt", "Cancelled", "NextAttemptAt");
+
+                    b.ToTable("mail_outbox", "notifications");
                 });
 
             modelBuilder.Entity("MathHub.Infrastructure.Persistence.NoticeRow", b =>
@@ -864,6 +990,14 @@ namespace MathHub.Infrastructure.Persistence.Migrations
                         .HasColumnType("boolean")
                         .HasColumnName("active");
 
+                    b.Property<string>("AnswerType")
+                        .IsRequired()
+                        .ValueGeneratedOnAdd()
+                        .HasMaxLength(20)
+                        .HasColumnType("character varying(20)")
+                        .HasDefaultValue("SingleChoice")
+                        .HasColumnName("answer_type");
+
                     b.Property<string>("Context")
                         .IsRequired()
                         .HasColumnType("text")
@@ -883,10 +1017,25 @@ namespace MathHub.Infrastructure.Persistence.Migrations
                         .HasColumnType("text")
                         .HasColumnName("explanation");
 
+                    b.Property<decimal>("NumericTolerance")
+                        .ValueGeneratedOnAdd()
+                        .HasPrecision(18, 6)
+                        .HasColumnType("numeric(18,6)")
+                        .HasDefaultValue(0m)
+                        .HasColumnName("numeric_tolerance");
+
                     b.Property<string>("OptionsJson")
                         .IsRequired()
                         .HasColumnType("jsonb")
                         .HasColumnName("options_json");
+
+                    b.Property<string>("Rank")
+                        .IsRequired()
+                        .ValueGeneratedOnAdd()
+                        .HasMaxLength(20)
+                        .HasColumnType("character varying(20)")
+                        .HasDefaultValue("")
+                        .HasColumnName("rank");
 
                     b.Property<string>("Text")
                         .IsRequired()
@@ -1365,6 +1514,11 @@ namespace MathHub.Infrastructure.Persistence.Migrations
 
             modelBuilder.Entity("MathHub.Infrastructure.Persistence.GroupRow", b =>
                 {
+                    b.HasOne("MathHub.Infrastructure.Persistence.AgeCohortRow", null)
+                        .WithMany()
+                        .HasForeignKey("CohortDefinitionId")
+                        .OnDelete(DeleteBehavior.Restrict);
+
                     b.HasOne("MathHub.Infrastructure.Persistence.CourseRow", null)
                         .WithMany()
                         .HasForeignKey("CourseId")

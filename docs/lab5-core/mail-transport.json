@@ -1,0 +1,20 @@
+{
+  "checkedAt": "2026-12-06T20:39:45.636047+00:00",
+  "transport": "real MailKit SMTP against loopback capture; no external recipients",
+  "checksPassed": 12,
+  "checks": [
+    "Real MailKit SMTP protocol delivers UTF-8 test message to loopback capture",
+    "Required STARTTLS refuses a server without TLS; no DATA is transmitted",
+    "SMTP mode hides local mailbox UI",
+    "Registration mail persists, retries after 451, then marks sent and purges token body",
+    "Email verification sent over SMTP enables actual login",
+    "Concurrent password-reset requests serialize to one active token",
+    "SMTP reset is one-use, revokes old session and accepts new password",
+    "Expired mail is cancelled and token body purged without sending",
+    "Account-reset transaction removes selected queued mail and rollback preserves data",
+    "Child email and parent approval code delivered through SMTP enable child login",
+    "Notification worker delivers persisted notice by SMTP and marks email delivered",
+    "Administrator sees delivery counts without SMTP credentials"
+  ],
+  "externalGmailInbox": "Separately confirmed by user screenshot on 2026-12-06; not this harness"
+}

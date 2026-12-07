@@ -12,7 +12,7 @@ using Microsoft.Extensions.Configuration;
 using static MathHub.Infrastructure.Integration.IntegrationService;
 
 namespace MathHub.Infrastructure.Integration;
-public sealed class AccountService(MathHubDbContext db, IntegrationService rules, IHostEnvironment env, IConfiguration config)
+public sealed class AccountService(MathHubDbContext db, IntegrationService rules, IHostEnvironment env, IConfiguration config, MailDelivery mail)
 {
     public static void Password(string value)
     {
@@ -24,15 +24,20 @@ public sealed class AccountService(MathHubDbContext db, IntegrationService rules
     }
     public async Task Issue(Guid userId, string purpose, CancellationToken ct)
     {
-        var user = await db.Accounts.SingleAsync(x => x.Id == userId, ct);
+        await using var tx = db.Database.CurrentTransaction is null ? await db.Database.BeginTransactionAsync(ct) : null;
+        var user = await rules.LockUser(userId, ct);
         var token = Convert.ToHexString(RandomNumberGenerator.GetBytes(32));
         foreach (var old in await db.AccountTokens.Where(x => x.UserId == userId && x.Purpose == purpose && !x.Used).ToListAsync(ct)) old.Used = true;
         var row = new AccountTokenRow { UserId = userId, Purpose = purpose, TokenHash = IdentityService.Hash(token), ExpiresAt = rules.Now.AddHours(1) }; db.AccountTokens.Add(row); await db.SaveChangesAsync(ct);
-        Directory.CreateDirectory(MailDirectory);
-        // Local mail is a file adapter, never an HTML response. Keep copied URLs usable.
         var origin = config["Site:PublicOrigin"]?.TrimEnd('/') ?? "https://localhost:5081";
         var link = $"{origin}/access?token={token}&purpose={Uri.EscapeDataString(purpose)}";
-        await File.WriteAllTextAsync(Path.Combine(MailDirectory, $"action-{row.Id:N}.json"), JsonSerializer.Serialize(new { to = user.Email, purpose, link, createdAt = rules.Now, expiresAt = row.ExpiresAt }, new JsonSerializerOptions { WriteIndented = true, Encoder = JavaScriptEncoder.UnsafeRelaxedJsonEscaping }), ct);
+        await db.MailOutbox.Where(x=>x.UserId==userId && x.Purpose==purpose && x.SentAt==null && !x.Cancelled)
+            .ExecuteUpdateAsync(x=>x.SetProperty(m=>m.Cancelled,true).SetProperty(m=>m.Body,""),ct);
+        var subject=purpose switch { "Verify"=>"MathHub: підтвердіть реєстрацію", "Reset"=>"MathHub: відновлення пароля", _=>"MathHub: запрошення до школи" };
+        await mail.QueueAsync(row.Id,userId,purpose,user.Email,subject,
+            $"{subject}\n\nВідкрийте посилання: {link}\n\nПосилання одноразове, діє 1 годину. Якщо ви не робили цей запит, проігноруйте лист.",
+            $"action-{row.Id:N}.json",new { to=user.Email,purpose,link,createdAt=rules.Now,expiresAt=row.ExpiresAt },row.ExpiresAt,ct);
+        if(tx is not null) await tx.CommitAsync(ct);
     }
     public async Task RequestReset(string email, CancellationToken ct)
     {
@@ -43,9 +48,11 @@ public sealed class AccountService(MathHubDbContext db, IntegrationService rules
     {
         var hash = IdentityService.Hash(token ?? "");
         await using var tx = await db.Database.BeginTransactionAsync(ct);
-        var row = await db.AccountTokens.FromSqlInterpolated($"SELECT * FROM identity.account_tokens WHERE token_hash={hash} FOR UPDATE").SingleOrDefaultAsync(ct);
-        if (row == null) throw Error("Некоректне посилання. Скопіюйте повний рядок із найновішого TXT-листа без лапок або запитайте нове посилання.");
-        var user = await rules.LockUser(row.UserId, ct);
+        // Match token issuance lock order: account first, token second.
+        var owner = await db.AccountTokens.AsNoTracking().Where(x => x.TokenHash == hash).Select(x => (Guid?)x.UserId).SingleOrDefaultAsync(ct);
+        if (owner is null) throw Error("Некоректне посилання. Відкрийте найновіший лист або запитайте нове посилання.");
+        var user = await rules.LockUser(owner.Value, ct);
+        var row = await db.AccountTokens.FromSqlInterpolated($"SELECT * FROM identity.account_tokens WHERE token_hash={hash} FOR UPDATE").SingleAsync(ct);
         // Reopening a completed email verification is harmless; reset/invite stay one-use.
         if (row.Used && row.Purpose == "Verify" && user.EmailConfirmed) return;
         if (row.Used) throw Error("Це посилання вже використане або замінене новим. Увійдіть зі встановленим паролем або запитайте нове посилання.");

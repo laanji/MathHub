@@ -1,6 +1,6 @@
 namespace MathHub.Modules.Assessment.Application;
-public sealed record ContextView(string Id, string Name, double InitialTheta);
-public sealed record QuestionView(Guid Id, string Text, string Topic, string[] Options, DateTimeOffset StartedAt);
+public sealed record ContextView(string Id, string Name, double InitialTheta, IReadOnlyList<string>? Topics = null);
+public sealed record QuestionView(Guid Id, string Text, string Topic, string[] Options, DateTimeOffset StartedAt, string AnswerType = "SingleChoice");
 public sealed record AnswerCommand(Guid QuestionId, string Answer, Guid RequestId, int Version);
 public sealed record ResultView(int MathScore, string Rank, string SubRank, int Correct, int Total, DateTimeOffset CompletedAt);
 public sealed record TestView(Guid Id, string Context, string Status, int Version, int MinimumQuestions, int MaximumQuestions, QuestionView? Question, ResultView? Result);

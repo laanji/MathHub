@@ -31,11 +31,11 @@ public static class IntegrationEndpoints
     public static void MapIntegration(this WebApplication app)
     {
         app.MapGet("/api/practice", async (MathHubDbContext db, CancellationToken ct) => {
-            var questions = await db.Questions.AsNoTracking().Where(x=>x.Active && x.Context=="intermediate").OrderBy(x=>x.Id).Take(5).ToListAsync(ct);
+            var questions = await db.Questions.AsNoTracking().Where(x=>x.Active && x.AnswerType=="SingleChoice" && x.Context=="intermediate").OrderBy(x=>x.Id).Take(5).ToListAsync(ct);
             return questions.Select(q=>new {q.Id,q.Text,q.Topic,options=JsonSerializer.Deserialize<string[]>(q.OptionsJson)});
         });
         app.MapPost("/api/practice", async (PracticeCommand r, MathHubDbContext db, CancellationToken ct) => {
-            var questions = await db.Questions.AsNoTracking().Where(x=>x.Active && x.Context=="intermediate").OrderBy(x=>x.Id).Take(5).ToListAsync(ct);
+            var questions = await db.Questions.AsNoTracking().Where(x=>x.Active && x.AnswerType=="SingleChoice" && x.Context=="intermediate").OrderBy(x=>x.Id).Take(5).ToListAsync(ct);
             if(r.Answers is null || r.Answers.Count!=5 || questions.Any(q=>!r.Answers.ContainsKey(q.Id))) throw Error("Дайте відповідь на всі 5 завдань.");
             return new {correct=questions.Count(q=>r.Answers[q.Id]==q.CorrectAnswer),total=5};
         });
@@ -43,9 +43,9 @@ public static class IntegrationEndpoints
         auth.MapPost("/resend", async (EmailCommand r, MathHubDbContext db, AccountService s, CancellationToken ct) => {
             var user=await db.Accounts.SingleOrDefaultAsync(u=>u.Email==(r.Email??"").Trim().ToLowerInvariant() && !u.EmailConfirmed,ct);
             if(user!=null) await s.Issue(user.Id,"Verify",ct);
-            return Results.Ok(new {message="Якщо email очікує підтвердження, нове посилання записано у локальну пошту."});
+            return Results.Ok(new {message="Якщо email очікує підтвердження, ми надіслали нове посилання."});
         }).RequireRateLimiting("auth");
-        auth.MapPost("/forgot", async (EmailCommand r, AccountService s, CancellationToken ct) => { await s.RequestReset(r.Email, ct); return Results.Ok(new { message = "Якщо активний акаунт існує, одноразове посилання надіслано. У локальній версії лист знаходиться у .local/mail." }); }).RequireRateLimiting("auth");
+        auth.MapPost("/forgot", async (EmailCommand r, AccountService s, CancellationToken ct) => { await s.RequestReset(r.Email, ct); return Results.Ok(new { message = "Якщо активний акаунт існує, одноразове посилання надіслано." }); }).RequireRateLimiting("auth");
         auth.MapPost("/access", async (AccessCommand r, AccountService s, CancellationToken ct) => { await s.Consume(r.Token, r.Password, ct); return Results.NoContent(); }).RequireRateLimiting("auth");
         auth.MapPut("/profile", async (ProfileCommand r, HttpContext c, MathHubDbContext db, CancellationToken ct) => { var u = await db.Accounts.SingleAsync(x => x.Id == User(c), ct); u.DisplayName = Text(r.DisplayName, 100, "ПІБ"); await db.SaveChangesAsync(ct); return Results.NoContent(); }).RequireAuthorization();
         auth.MapPost("/password", async (PasswordCommand r, HttpContext c, AccountService s, CancellationToken ct) => { await s.ChangePassword(User(c), r.CurrentPassword, r.NewPassword, ct); return Results.NoContent(); }).RequireAuthorization().RequireRateLimiting("auth");

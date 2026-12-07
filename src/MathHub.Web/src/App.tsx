@@ -3,6 +3,7 @@ import { pageDefinitions, updatePageMetadata } from "./lib/pageMetadata";
 import { SiteFooter } from "./components/SiteFooter";
 import { SiteHeader } from "./components/SiteHeader";
 import "./site-polish.css";
+import "./core-completion.css";
 import "./ux-navigation.css";
 import { GuestPractice } from "./features/assessment/GuestPractice";
 import {

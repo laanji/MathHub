@@ -47,6 +47,9 @@ public sealed class RefreshTokenRow
 }
 public sealed class QuestionRow
 {
+    public string Rank { get; set; } = "";
+    public string AnswerType { get; set; } = "SingleChoice";
+    public decimal NumericTolerance { get; set; }
     public string Explanation { get; set; } = "";
     public Guid Id { get; set; } = Guid.NewGuid();
     public string Context { get; set; } = "";
@@ -124,6 +127,7 @@ public sealed class CourseRow
 }
 public sealed class GroupRow
 {
+    public Guid? CohortDefinitionId { get; set; }
     public Guid? TeacherId { get; set; }
     public Guid Id { get; set; } = Guid.NewGuid();
     public Guid CourseId { get; set; }
@@ -164,4 +168,20 @@ public sealed class ReceiptRow
     public string Scope { get; set; } = "";
     public string PayloadHash { get; set; } = "";
     public string ResponseJson { get; set; } = "{}";
+}
+
+public sealed class CohortPolicyRow { public int Id { get; set; } = 1; public int Version { get; set; } = 1; }
+public sealed class AgeCohortRow
+{
+    public Guid Id { get; set; } = Guid.NewGuid(); public int Revision { get; set; }
+    public string Name { get; set; } = ""; public int MinAge { get; set; } public int MaxAge { get; set; }
+}
+public sealed class MailOutboxRow
+{
+    public Guid Id { get; set; } = Guid.NewGuid(); public Guid? UserId { get; set; }
+    public string Purpose { get; set; } = ""; public string Recipient { get; set; } = "";
+    public string Subject { get; set; } = ""; public string Body { get; set; } = "";
+    public DateTimeOffset CreatedAt { get; set; } public DateTimeOffset NextAttemptAt { get; set; }
+    public DateTimeOffset? ExpiresAt { get; set; } public DateTimeOffset? SentAt { get; set; }
+    public int Attempts { get; set; } public bool Cancelled { get; set; } public string? LastFailure { get; set; }
 }

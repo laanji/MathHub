@@ -30,6 +30,17 @@ public static class SeedData
                     db.Questions.Add(new QuestionRow { Context = Contexts[context].Id, Text = prompt, Topic = topic, CorrectAnswer = answer.ToString(System.Globalization.CultureInfo.InvariantCulture), OptionsJson = JsonSerializer.Serialize(options), Difficulty = bounds[context].Item1 + (i - 1) % (bounds[context].Item2 - bounds[context].Item1 + 1) });
                 }
         }
+        await MathHub.Infrastructure.Assessment.CurriculumSeed.EnsureAsync(db, ct);
+        if (!await db.CohortPolicies.AnyAsync(ct))
+        {
+            db.CohortPolicies.Add(new CohortPolicyRow());
+            foreach(var definition in MathHub.Modules.Groups.Domain.AgeCohortPolicy.Defaults)
+            {
+                var cohort=new AgeCohortRow {Revision=1,Name=definition.Name,MinAge=definition.MinAge,MaxAge=definition.MaxAge};
+                db.AgeCohorts.Add(cohort);
+                foreach(var group in await db.Groups.Where(g=>g.AgeCohort==definition.Name && g.CohortDefinitionId==null).ToListAsync(ct)) group.CohortDefinitionId=cohort.Id;
+            }
+        }
         if (!await db.Courses.AnyAsync(ct))
         {
             var slots = JsonSerializer.Serialize(new[] { "Вівторок і четвер · 18:00", "Понеділок і середа · 19:00", "Субота · 11:00" });

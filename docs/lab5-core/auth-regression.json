@@ -1,0 +1,47 @@
+{
+  "checkedAt": "2026-12-06T20:39:05.809255+00:00",
+  "count": 8,
+  "passed": 8,
+  "records": [
+    {
+      "test": "__main__.AuthRegression.test_01_valid_session_and_active_account_accepted",
+      "status": "passed",
+      "ms": 9.77
+    },
+    {
+      "test": "__main__.AuthRegression.test_02_revoked_session_denied",
+      "status": "passed",
+      "ms": 95.2
+    },
+    {
+      "test": "__main__.AuthRegression.test_03_expired_database_session_denied",
+      "status": "passed",
+      "ms": 102.23
+    },
+    {
+      "test": "__main__.AuthRegression.test_04_inactive_account_denied",
+      "status": "passed",
+      "ms": 194.65
+    },
+    {
+      "test": "__main__.AuthRegression.test_05_tampered_privileged_role_denied",
+      "status": "passed",
+      "ms": 23.37
+    },
+    {
+      "test": "__main__.AuthRegression.test_06_wrong_issuer_and_expired_jwt_denied",
+      "status": "passed",
+      "ms": 30.52
+    },
+    {
+      "test": "__main__.AuthRegression.test_07_refresh_rotation_and_reuse_revoke_session",
+      "status": "passed",
+      "ms": 255.77
+    },
+    {
+      "test": "__main__.AuthRegression.test_08_five_failed_passwords_lock_account",
+      "status": "passed",
+      "ms": 895.54
+    }
+  ]
+}

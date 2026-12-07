@@ -6,7 +6,7 @@ LOCK TABLE identity.users, identity.parent_links, identity.auth_sessions,
  identity.refresh_tokens, identity.account_tokens, assessment.tests,
  assessment.test_answers, groups.enrollments, billing.payments,
  billing.demo_checkouts, billing.ledger, learning.teachers, learning.attendance,
- learning.submissions, learning.uploads, notifications.notices,
+ learning.submissions, learning.uploads, notifications.notices, notifications.mail_outbox,
  gamification.activities, gamification.daily_answers, support.tickets,
  support.messages, platform.request_receipts, platform.audit IN EXCLUSIVE MODE;
 CREATE TEMP TABLE reset_users ON COMMIT DROP AS
@@ -30,6 +30,7 @@ DELETE FROM billing.ledger WHERE student_id IN (SELECT id FROM reset_users) OR a
 DELETE FROM learning.attendance WHERE student_id IN (SELECT id FROM reset_users);
 DELETE FROM learning.submissions WHERE student_id IN (SELECT id FROM reset_users) OR file_id IN (SELECT id FROM learning.uploads WHERE owner_id IN (SELECT id FROM reset_users));
 DELETE FROM learning.uploads WHERE owner_id IN (SELECT id FROM reset_users);
+DELETE FROM notifications.mail_outbox WHERE user_id IN (SELECT id FROM reset_users) OR lower(recipient) IN (SELECT lower(email) FROM reset_users);
 DELETE FROM notifications.notices WHERE user_id IN (SELECT id FROM reset_users);
 DELETE FROM gamification.activities WHERE student_id IN (SELECT id FROM reset_users);
 DELETE FROM gamification.daily_answers WHERE student_id IN (SELECT id FROM reset_users);

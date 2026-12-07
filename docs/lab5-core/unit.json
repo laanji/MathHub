@@ -1,0 +1,1041 @@
+{
+  "checkedAt": "2026-12-06T20:42:42.438279+00:00",
+  "count": 258,
+  "passed": 258,
+  "failed": 0,
+  "skipped": 0,
+  "records": [
+    {
+      "name": "MathHub.Tests.CoreCompletionTests.CohortBoundariesResolveExactlyOnce(age: 100, name: \"18+\")",
+      "outcome": "Passed"
+    },
+    {
+      "name": "MathHub.Tests.CoreCompletionTests.SelectorIncludesValidWindowBoundaries(theta: 0, difficulty: 0)",
+      "outcome": "Passed"
+    },
+    {
+      "name": "MathHub.Tests.AssessmentTests.EveryScoreHasExactlyOneContainingRank(value: 0)",
+      "outcome": "Passed"
+    },
+    {
+      "name": "MathHub.Tests.AssessmentTests.EveryScoreHasExactlyOneContainingRank(value: 30)",
+      "outcome": "Passed"
+    },
+    {
+      "name": "MathHub.Tests.AssessmentTests.HardCorrectAnswerRewardsMoreThanEasyOne",
+      "outcome": "Passed"
+    },
+    {
+      "name": "MathHub.Tests.AssessmentTests.EveryScoreHasExactlyOneContainingRank(value: 42)",
+      "outcome": "Passed"
+    },
+    {
+      "name": "MathHub.Tests.PlatformRulesTests.AgeRespectsBirthday(birth: \"2000-02-29\", expected: 26)",
+      "outcome": "Passed"
+    },
+    {
+      "name": "MathHub.Tests.PlatformRulesTests.ScheduleBounds(duration: 180, minutesFromNow: 0, valid: True)",
+      "outcome": "Passed"
+    },
+    {
+      "name": "MathHub.Tests.AssessmentTests.BadQuestionRejected(text: \"Q\", topic: \"T\", answer: \"2\", version: 1, difficulty: NaN)",
+      "outcome": "Passed"
+    },
+    {
+      "name": "MathHub.Tests.AssessmentTests.RepeatedAnswerIsIdempotentEvenWithStaleVersion",
+      "outcome": "Passed"
+    },
+    {
+      "name": "MathHub.Tests.AssessmentTests.EqualDifficultyUsesSpecifiedK(answer: 6, correct: True, expected: 52)",
+      "outcome": "Passed"
+    },
+    {
+      "name": "MathHub.Tests.PlatformRulesTests.ScheduleRejectsBeyondOneYear",
+      "outcome": "Passed"
+    },
+    {
+      "name": "MathHub.Tests.PlatformRulesTests.ImageSignaturesAreChecked",
+      "outcome": "Passed"
+    },
+    {
+      "name": "MathHub.Tests.PlatformRulesTests.DocxMacrosAndTraversalRejected(extra: \"word/vbaProject.bin\")",
+      "outcome": "Passed"
+    },
+    {
+      "name": "MathHub.Tests.PlatformRulesTests.KyivDayUsesWinterAndSummerOffset(utc: \"2026-01-01T21:59:59Z\", y: 2026, m: 1, day: 1)",
+      "outcome": "Passed"
+    },
+    {
+      "name": "MathHub.Tests.PlatformRulesTests.DocxMacrosAndTraversalRejected(extra: \"../escape.txt\")",
+      "outcome": "Passed"
+    },
+    {
+      "name": "MathHub.Tests.CoreCompletionTests.CohortBoundariesResolveExactlyOnce(age: 15, name: \"13–15\")",
+      "outcome": "Passed"
+    },
+    {
+      "name": "MathHub.Tests.CoreCompletionTests.CohortBoundariesResolveExactlyOnce(age: 8, name: \"5–8\")",
+      "outcome": "Passed"
+    },
+    {
+      "name": "MathHub.Tests.AssessmentTests.EveryScoreHasExactlyOneContainingRank(value: 85)",
+      "outcome": "Passed"
+    },
+    {
+      "name": "MathHub.Tests.GroupTests.SpreadIsGlobalRatherThanDistanceToAverage",
+      "outcome": "Passed"
+    },
+    {
+      "name": "MathHub.Tests.GroupTests.ExtendedDeltaRequiresFullSevenDaysAndConsent(days: 7, consent: True, accepts: True)",
+      "outcome": "Passed"
+    },
+    {
+      "name": "MathHub.Tests.CoreCompletionTests.CohortPoliciesRejectGapsOverlapsDuplicateNamesAndMissingAges",
+      "outcome": "Passed"
+    },
+    {
+      "name": "MathHub.Tests.PlatformRulesTests.ExternalLinkRequiresHttpsWithoutCredentials(value: \"https://example.org/room\", valid: True)",
+      "outcome": "Passed"
+    },
+    {
+      "name": "MathHub.Tests.AssessmentTests.SessionRejectsEmptyStudent",
+      "outcome": "Passed"
+    },
+    {
+      "name": "MathHub.Tests.AssessmentTests.EveryScoreHasExactlyOneContainingRank(value: 97)",
+      "outcome": "Passed"
+    },
+    {
+      "name": "MathHub.Tests.AssessmentTests.StableSessionFinishesAtFifteenAndRejectsNewAnswers",
+      "outcome": "Passed"
+    },
+    {
+      "name": "MathHub.Tests.AssessmentTests.InvalidEloInputsRejected(theta: 50, difficulty: -1, number: 1)",
+      "outcome": "Passed"
+    },
+    {
+      "name": "MathHub.Tests.AssessmentTests.UnstableSessionFinishesAtTwenty",
+      "outcome": "Passed"
+    },
+    {
+      "name": "MathHub.Tests.AssessmentTests.EveryScoreHasExactlyOneContainingRank(value: 54)",
+      "outcome": "Passed"
+    },
+    {
+      "name": "MathHub.Tests.AssessmentTests.ExhaustedBankBeforeFifteenHasNoResult",
+      "outcome": "Passed"
+    },
+    {
+      "name": "MathHub.Tests.CoreCompletionTests.CohortBoundariesResolveExactlyOnce(age: 18, name: \"18+\")",
+      "outcome": "Passed"
+    },
+    {
+      "name": "MathHub.Tests.CoreCompletionTests.AnswerTypeAndOptionsMustAgree",
+      "outcome": "Passed"
+    },
+    {
+      "name": "MathHub.Tests.AssessmentTests.EveryScoreHasExactlyOneContainingRank(value: 99)",
+      "outcome": "Passed"
+    },
+    {
+      "name": "MathHub.Tests.GroupTests.MatchingPrefersReadyGroupThenOldest",
+      "outcome": "Passed"
+    },
+    {
+      "name": "MathHub.Tests.GroupTests.RestorePreservesExpiredAndLeftHistoryWithoutOccupyingSeats",
+      "outcome": "Passed"
+    },
+    {
+      "name": "MathHub.Tests.AssessmentTests.InvalidEloInputsRejected(theta: -1, difficulty: 50, number: 1)",
+      "outcome": "Passed"
+    },
+    {
+      "name": "MathHub.Tests.PlatformRulesTests.ExternalLinkRequiresHttpsWithoutCredentials(value: \"javascript:alert(1)\", valid: False)",
+      "outcome": "Passed"
+    },
+    {
+      "name": "MathHub.Tests.AssessmentTests.EveryScoreHasExactlyOneContainingRank(value: 79)",
+      "outcome": "Passed"
+    },
+    {
+      "name": "MathHub.Tests.AssessmentTests.EveryScoreHasExactlyOneContainingRank(value: 62)",
+      "outcome": "Passed"
+    },
+    {
+      "name": "MathHub.Tests.AssessmentTests.EveryScoreHasExactlyOneContainingRank(value: 16)",
+      "outcome": "Passed"
+    },
+    {
+      "name": "MathHub.Tests.AssessmentTests.EstimateIsClampedAndRoundedAwayFromZero(estimate: 0,48999999999999999, expected: 0)",
+      "outcome": "Passed"
+    },
+    {
+      "name": "MathHub.Tests.CoreCompletionTests.SelectorNeverEscapesWindowEvenWhenNoQuestionIsAvailable",
+      "outcome": "Passed"
+    },
+    {
+      "name": "MathHub.Tests.AssessmentTests.InvalidEloInputsRejected(theta: 50, difficulty: 50, number: 0)",
+      "outcome": "Passed"
+    },
+    {
+      "name": "MathHub.Tests.AssessmentTests.EveryScoreHasExactlyOneContainingRank(value: 14)",
+      "outcome": "Passed"
+    },
+    {
+      "name": "MathHub.Tests.AssessmentTests.EveryScoreHasExactlyOneContainingRank(value: 57)",
+      "outcome": "Passed"
+    },
+    {
+      "name": "MathHub.Tests.AssessmentTests.SessionRejectsInvalidInitialEstimate(initial: 101)",
+      "outcome": "Passed"
+    },
+    {
+      "name": "MathHub.Tests.PlatformRulesTests.PasswordEightCharacterBoundary(value: \"1234567\", valid: False)",
+      "outcome": "Passed"
+    },
+    {
+      "name": "MathHub.Tests.PlatformRulesTests.KyivDayUsesWinterAndSummerOffset(utc: \"2026-07-01T21:00:00Z\", y: 2026, m: 7, day: 2)",
+      "outcome": "Passed"
+    },
+    {
+      "name": "MathHub.Tests.AssessmentTests.EveryScoreHasExactlyOneContainingRank(value: 43)",
+      "outcome": "Passed"
+    },
+    {
+      "name": "MathHub.Tests.AssessmentTests.EveryScoreHasExactlyOneContainingRank(value: 33)",
+      "outcome": "Passed"
+    },
+    {
+      "name": "MathHub.Tests.AssessmentTests.EveryScoreHasExactlyOneContainingRank(value: 74)",
+      "outcome": "Passed"
+    },
+    {
+      "name": "MathHub.Tests.AssessmentTests.EstimateIsClampedAndRoundedAwayFromZero(estimate: 0,5, expected: 1)",
+      "outcome": "Passed"
+    },
+    {
+      "name": "MathHub.Tests.CoreCompletionTests.QuestionRankUsesSameRoundingAndBoundariesAsStudentRating(difficulty: 54,5, expected: \"Advanced\")",
+      "outcome": "Passed"
+    },
+    {
+      "name": "MathHub.Tests.AssessmentTests.EveryScoreHasExactlyOneContainingRank(value: 19)",
+      "outcome": "Passed"
+    },
+    {
+      "name": "MathHub.Tests.GroupTests.InvalidReservationRejected",
+      "outcome": "Passed"
+    },
+    {
+      "name": "MathHub.Tests.AssessmentTests.EveryScoreHasExactlyOneContainingRank(value: 9)",
+      "outcome": "Passed"
+    },
+    {
+      "name": "MathHub.Tests.AssessmentTests.NonFiniteEstimateRejected(estimate: ∞)",
+      "outcome": "Passed"
+    },
+    {
+      "name": "MathHub.Tests.AssessmentTests.EveryScoreHasExactlyOneContainingRank(value: 15)",
+      "outcome": "Passed"
+    },
+    {
+      "name": "MathHub.Tests.GroupTests.CourseTrimsAndArchives",
+      "outcome": "Passed"
+    },
+    {
+      "name": "MathHub.Tests.AssessmentTests.PreviewCombinesEngineRoundingAndRank",
+      "outcome": "Passed"
+    },
+    {
+      "name": "MathHub.Tests.CoreCompletionTests.QuestionRankUsesSameRoundingAndBoundariesAsStudentRating(difficulty: 89,5, expected: \"Master\")",
+      "outcome": "Passed"
+    },
+    {
+      "name": "MathHub.Tests.GroupTests.ReservesCountTowardFiveSeatsButNotReadyState",
+      "outcome": "Passed"
+    },
+    {
+      "name": "MathHub.Tests.AssessmentTests.EveryScoreHasExactlyOneContainingRank(value: 56)",
+      "outcome": "Passed"
+    },
+    {
+      "name": "MathHub.Tests.PlatformRulesTests.ScheduleBounds(duration: 14, minutesFromNow: -1, valid: False)",
+      "outcome": "Passed"
+    },
+    {
+      "name": "MathHub.Tests.AssessmentTests.ReusedRequestWithDifferentPayloadRejected",
+      "outcome": "Passed"
+    },
+    {
+      "name": "MathHub.Tests.AssessmentTests.EveryScoreHasExactlyOneContainingRank(value: 100)",
+      "outcome": "Passed"
+    },
+    {
+      "name": "MathHub.Tests.PlatformRulesTests.EmptyUserNameRejected",
+      "outcome": "Passed"
+    },
+    {
+      "name": "MathHub.Tests.AssessmentTests.EveryScoreHasExactlyOneContainingRank(value: 93)",
+      "outcome": "Passed"
+    },
+    {
+      "name": "MathHub.Tests.PlatformRulesTests.DocxMalformedAfterValidRootIsRejected",
+      "outcome": "Passed"
+    },
+    {
+      "name": "MathHub.Tests.AssessmentTests.EqualDifficultyUsesSpecifiedK(answer: 20, correct: False, expected: 49)",
+      "outcome": "Passed"
+    },
+    {
+      "name": "MathHub.Tests.AssessmentTests.EveryScoreHasExactlyOneContainingRank(value: 98)",
+      "outcome": "Passed"
+    },
+    {
+      "name": "MathHub.Tests.PlatformRulesTests.MissedDayBreaksStreakAndEmptyHasNoLastDay",
+      "outcome": "Passed"
+    },
+    {
+      "name": "MathHub.Tests.AssessmentTests.EveryScoreHasExactlyOneContainingRank(value: 40)",
+      "outcome": "Passed"
+    },
+    {
+      "name": "MathHub.Tests.AssessmentTests.EveryScoreHasExactlyOneContainingRank(value: 51)",
+      "outcome": "Passed"
+    },
+    {
+      "name": "MathHub.Tests.AssessmentTests.EveryScoreHasExactlyOneContainingRank(value: 24)",
+      "outcome": "Passed"
+    },
+    {
+      "name": "MathHub.Tests.AssessmentTests.RankBoundaryMatchesSpecification(score: 34, code: \"E\")",
+      "outcome": "Passed"
+    },
+    {
+      "name": "MathHub.Tests.AssessmentTests.ScoreNeverLeavesScale(theta: 0, correct: False, expected: 0)",
+      "outcome": "Passed"
+    },
+    {
+      "name": "MathHub.Tests.GroupTests.ArchivePreventsAdmissionAndConfirmation",
+      "outcome": "Passed"
+    },
+    {
+      "name": "MathHub.Tests.AssessmentTests.EqualDifficultyUsesSpecifiedK(answer: 5, correct: False, expected: 46)",
+      "outcome": "Passed"
+    },
+    {
+      "name": "MathHub.Tests.AssessmentTests.SessionRejectsInvalidInitialEstimate(initial: -1)",
+      "outcome": "Passed"
+    },
+    {
+      "name": "MathHub.Tests.GroupTests.GroupRequiresCourseAndCohort",
+      "outcome": "Passed"
+    },
+    {
+      "name": "MathHub.Tests.CoreCompletionTests.NumericAnswersHaveInvariantDecimalSemantics(actual: \"1.000002\", expected: \"1\", tolerance: 9,9999999999999995E-07, correct: False)",
+      "outcome": "Passed"
+    },
+    {
+      "name": "MathHub.Tests.AssessmentTests.InvalidEloInputsRejected(theta: 50, difficulty: 101, number: 1)",
+      "outcome": "Passed"
+    },
+    {
+      "name": "MathHub.Tests.CoreCompletionTests.InvalidNumbersDoNotCrashOrBecomeValidAnswers(value: \"1000000000001\")",
+      "outcome": "Passed"
+    },
+    {
+      "name": "MathHub.Tests.AssessmentTests.NonFiniteEstimateRejected(estimate: NaN)",
+      "outcome": "Passed"
+    },
+    {
+      "name": "MathHub.Tests.PlatformRulesTests.UserEmailValidationAndNormalization(email: \"ok@example.test\", valid: True)",
+      "outcome": "Passed"
+    },
+    {
+      "name": "MathHub.Tests.GroupTests.GroupSpreadIncludesAllOccupiedMembers(score: 55, accepts: True)",
+      "outcome": "Passed"
+    },
+    {
+      "name": "MathHub.Tests.AssessmentTests.EstimateIsClampedAndRoundedAwayFromZero(estimate: 150, expected: 100)",
+      "outcome": "Passed"
+    },
+    {
+      "name": "MathHub.Tests.AssessmentTests.EveryScoreHasExactlyOneContainingRank(value: 65)",
+      "outcome": "Passed"
+    },
+    {
+      "name": "MathHub.Tests.AssessmentTests.EveryScoreHasExactlyOneContainingRank(value: 32)",
+      "outcome": "Passed"
+    },
+    {
+      "name": "MathHub.Tests.AssessmentTests.RankBoundaryMatchesSpecification(score: 0, code: \"S\")",
+      "outcome": "Passed"
+    },
+    {
+      "name": "MathHub.Tests.AssessmentTests.InvalidAnswerIdentifiersRejected",
+      "outcome": "Passed"
+    },
+    {
+      "name": "MathHub.Tests.CoreCompletionTests.ExternalSmtpCannotDisableTlsEvenWithLocalTestFlag",
+      "outcome": "Passed"
+    },
+    {
+      "name": "MathHub.Tests.AssessmentTests.DuplicateQuestionAndStaleVersionRejected",
+      "outcome": "Passed"
+    },
+    {
+      "name": "MathHub.Tests.AssessmentTests.EveryScoreHasExactlyOneContainingRank(value: 10)",
+      "outcome": "Passed"
+    },
+    {
+      "name": "MathHub.Tests.PlatformRulesTests.DocxRejectsDtdWrongRootAndCorruption",
+      "outcome": "Passed"
+    },
+    {
+      "name": "MathHub.Tests.AssessmentTests.EveryScoreHasExactlyOneContainingRank(value: 63)",
+      "outcome": "Passed"
+    },
+    {
+      "name": "MathHub.Tests.AssessmentTests.EveryScoreHasExactlyOneContainingRank(value: 36)",
+      "outcome": "Passed"
+    },
+    {
+      "name": "MathHub.Tests.CoreCompletionTests.QuestionRankUsesSameRoundingAndBoundariesAsStudentRating(difficulty: 34,5, expected: \"Intermediate\")",
+      "outcome": "Passed"
+    },
+    {
+      "name": "MathHub.Tests.AssessmentTests.EveryScoreHasExactlyOneContainingRank(value: 48)",
+      "outcome": "Passed"
+    },
+    {
+      "name": "MathHub.Tests.AssessmentTests.EveryScoreHasExactlyOneContainingRank(value: 6)",
+      "outcome": "Passed"
+    },
+    {
+      "name": "MathHub.Tests.AssessmentTests.EveryScoreHasExactlyOneContainingRank(value: 29)",
+      "outcome": "Passed"
+    },
+    {
+      "name": "MathHub.Tests.AssessmentTests.EveryScoreHasExactlyOneContainingRank(value: 86)",
+      "outcome": "Passed"
+    },
+    {
+      "name": "MathHub.Tests.AssessmentTests.EveryScoreHasExactlyOneContainingRank(value: 47)",
+      "outcome": "Passed"
+    },
+    {
+      "name": "MathHub.Tests.AssessmentTests.RankBoundaryMatchesSpecification(score: 74, code: \"A\")",
+      "outcome": "Passed"
+    },
+    {
+      "name": "MathHub.Tests.PlatformRulesTests.ExternalLinkRequiresHttpsWithoutCredentials(value: \"http://example.org\", valid: False)",
+      "outcome": "Passed"
+    },
+    {
+      "name": "MathHub.Tests.AssessmentTests.BadQuestionRejected(text: \"Q\", topic: \"T\", answer: \"2\", version: 0, difficulty: 50)",
+      "outcome": "Passed"
+    },
+    {
+      "name": "MathHub.Tests.AssessmentTests.EveryScoreHasExactlyOneContainingRank(value: 50)",
+      "outcome": "Passed"
+    },
+    {
+      "name": "MathHub.Tests.PlatformRulesTests.PasswordEightCharacterBoundary(value: \"12345678\", valid: True)",
+      "outcome": "Passed"
+    },
+    {
+      "name": "MathHub.Tests.PlatformRulesTests.PaymentAdapterAcceptsPositiveAndRejectsNonPositiveAmounts",
+      "outcome": "Passed"
+    },
+    {
+      "name": "MathHub.Tests.CoreCompletionTests.CohortBoundariesResolveExactlyOnce(age: 9, name: \"9–12\")",
+      "outcome": "Passed"
+    },
+    {
+      "name": "MathHub.Tests.PlatformRulesTests.ExternalLinkRequiresHttpsWithoutCredentials(value: \"https://user:password@example.org\", valid: False)",
+      "outcome": "Passed"
+    },
+    {
+      "name": "MathHub.Tests.PlatformRulesTests.KyivDayUsesWinterAndSummerOffset(utc: \"2026-01-01T22:00:00Z\", y: 2026, m: 1, day: 2)",
+      "outcome": "Passed"
+    },
+    {
+      "name": "MathHub.Tests.PlatformRulesTests.ValidDocxAccepted",
+      "outcome": "Passed"
+    },
+    {
+      "name": "MathHub.Tests.AssessmentTests.EveryScoreHasExactlyOneContainingRank(value: 81)",
+      "outcome": "Passed"
+    },
+    {
+      "name": "MathHub.Tests.AssessmentTests.EveryScoreHasExactlyOneContainingRank(value: 12)",
+      "outcome": "Passed"
+    },
+    {
+      "name": "MathHub.Tests.AssessmentTests.EveryScoreHasExactlyOneContainingRank(value: 20)",
+      "outcome": "Passed"
+    },
+    {
+      "name": "MathHub.Tests.AssessmentTests.EqualDifficultyUsesSpecifiedK(answer: 10, correct: False, expected: 48)",
+      "outcome": "Passed"
+    },
+    {
+      "name": "MathHub.Tests.AssessmentTests.EveryScoreHasExactlyOneContainingRank(value: 96)",
+      "outcome": "Passed"
+    },
+    {
+      "name": "MathHub.Tests.AssessmentTests.EveryScoreHasExactlyOneContainingRank(value: 7)",
+      "outcome": "Passed"
+    },
+    {
+      "name": "MathHub.Tests.AssessmentTests.EveryScoreHasExactlyOneContainingRank(value: 22)",
+      "outcome": "Passed"
+    },
+    {
+      "name": "MathHub.Tests.AssessmentTests.BadQuestionRejected(text: \"\", topic: \"Topic\", answer: \"2\", version: 1, difficulty: 50)",
+      "outcome": "Passed"
+    },
+    {
+      "name": "MathHub.Tests.AssessmentTests.RestorePreservesAnswerHistory",
+      "outcome": "Passed"
+    },
+    {
+      "name": "MathHub.Tests.AssessmentTests.EveryScoreHasExactlyOneContainingRank(value: 75)",
+      "outcome": "Passed"
+    },
+    {
+      "name": "MathHub.Tests.AssessmentTests.EveryScoreHasExactlyOneContainingRank(value: 91)",
+      "outcome": "Passed"
+    },
+    {
+      "name": "MathHub.Tests.AssessmentTests.EveryScoreHasExactlyOneContainingRank(value: 39)",
+      "outcome": "Passed"
+    },
+    {
+      "name": "MathHub.Tests.AssessmentTests.EveryScoreHasExactlyOneContainingRank(value: 49)",
+      "outcome": "Passed"
+    },
+    {
+      "name": "MathHub.Tests.AssessmentTests.InvalidEloInputsRejected(theta: 50, difficulty: ∞, number: 1)",
+      "outcome": "Passed"
+    },
+    {
+      "name": "MathHub.Tests.AssessmentTests.EveryScoreHasExactlyOneContainingRank(value: 72)",
+      "outcome": "Passed"
+    },
+    {
+      "name": "MathHub.Tests.AssessmentTests.EveryScoreHasExactlyOneContainingRank(value: 80)",
+      "outcome": "Passed"
+    },
+    {
+      "name": "MathHub.Tests.AssessmentTests.EveryScoreHasExactlyOneContainingRank(value: 61)",
+      "outcome": "Passed"
+    },
+    {
+      "name": "MathHub.Tests.AssessmentTests.EveryScoreHasExactlyOneContainingRank(value: 38)",
+      "outcome": "Passed"
+    },
+    {
+      "name": "MathHub.Tests.AssessmentTests.RankBoundaryMatchesSpecification(score: 14, code: \"S\")",
+      "outcome": "Passed"
+    },
+    {
+      "name": "MathHub.Tests.AssessmentTests.EveryScoreHasExactlyOneContainingRank(value: 90)",
+      "outcome": "Passed"
+    },
+    {
+      "name": "MathHub.Tests.PlatformRulesTests.DuplicateActivitiesDoNotInflateStreak",
+      "outcome": "Passed"
+    },
+    {
+      "name": "MathHub.Tests.PlatformRulesTests.ScheduleBounds(duration: 181, minutesFromNow: 0, valid: False)",
+      "outcome": "Passed"
+    },
+    {
+      "name": "MathHub.Tests.GroupTests.GroupSpreadIncludesAllOccupiedMembers(score: 44, accepts: False)",
+      "outcome": "Passed"
+    },
+    {
+      "name": "MathHub.Tests.AssessmentTests.EveryScoreHasExactlyOneContainingRank(value: 64)",
+      "outcome": "Passed"
+    },
+    {
+      "name": "MathHub.Tests.AssessmentTests.EveryScoreHasExactlyOneContainingRank(value: 13)",
+      "outcome": "Passed"
+    },
+    {
+      "name": "MathHub.Tests.AssessmentTests.EveryScoreHasExactlyOneContainingRank(value: 45)",
+      "outcome": "Passed"
+    },
+    {
+      "name": "MathHub.Tests.AssessmentTests.EveryScoreHasExactlyOneContainingRank(value: 68)",
+      "outcome": "Passed"
+    },
+    {
+      "name": "MathHub.Tests.GroupTests.GroupSpreadIncludesAllOccupiedMembers(score: 56, accepts: False)",
+      "outcome": "Passed"
+    },
+    {
+      "name": "MathHub.Tests.AssessmentTests.InvalidEloInputsRejected(theta: 101, difficulty: 50, number: 1)",
+      "outcome": "Passed"
+    },
+    {
+      "name": "MathHub.Tests.AssessmentTests.RankBoundaryMatchesSpecification(score: 89, code: \"P\")",
+      "outcome": "Passed"
+    },
+    {
+      "name": "MathHub.Tests.GroupTests.GroupSpreadIncludesAllOccupiedMembers(score: 101, accepts: False)",
+      "outcome": "Passed"
+    },
+    {
+      "name": "MathHub.Tests.PlatformRulesTests.ExternalLinkRequiresHttpsWithoutCredentials(value: \"\", valid: True)",
+      "outcome": "Passed"
+    },
+    {
+      "name": "MathHub.Tests.AssessmentTests.EstimateIsClampedAndRoundedAwayFromZero(estimate: 49,5, expected: 50)",
+      "outcome": "Passed"
+    },
+    {
+      "name": "MathHub.Tests.AssessmentTests.RankBoundaryMatchesSpecification(score: 100, code: \"M\")",
+      "outcome": "Passed"
+    },
+    {
+      "name": "MathHub.Tests.AssessmentTests.EveryScoreHasExactlyOneContainingRank(value: 35)",
+      "outcome": "Passed"
+    },
+    {
+      "name": "MathHub.Tests.AssessmentTests.EveryScoreHasExactlyOneContainingRank(value: 78)",
+      "outcome": "Passed"
+    },
+    {
+      "name": "MathHub.Tests.AssessmentTests.EveryScoreHasExactlyOneContainingRank(value: 53)",
+      "outcome": "Passed"
+    },
+    {
+      "name": "MathHub.Tests.PlatformRulesTests.UserEmailValidationAndNormalization(email: \"a@\", valid: False)",
+      "outcome": "Passed"
+    },
+    {
+      "name": "MathHub.Tests.CoreCompletionTests.CohortBoundariesResolveExactlyOnce(age: 5, name: \"5–8\")",
+      "outcome": "Passed"
+    },
+    {
+      "name": "MathHub.Tests.PlatformRulesTests.ScheduleBounds(duration: 15, minutesFromNow: -5, valid: True)",
+      "outcome": "Passed"
+    },
+    {
+      "name": "MathHub.Tests.AssessmentTests.EveryScoreHasExactlyOneContainingRank(value: 71)",
+      "outcome": "Passed"
+    },
+    {
+      "name": "MathHub.Tests.AssessmentTests.RankBoundaryMatchesSpecification(score: 90, code: \"M\")",
+      "outcome": "Passed"
+    },
+    {
+      "name": "MathHub.Tests.PlatformRulesTests.ScheduleBounds(duration: 60, minutesFromNow: -6, valid: False)",
+      "outcome": "Passed"
+    },
+    {
+      "name": "MathHub.Tests.GroupTests.DuplicateStudentCannotReserveTwoPlaces",
+      "outcome": "Passed"
+    },
+    {
+      "name": "MathHub.Tests.GroupTests.GroupSpreadIncludesAllOccupiedMembers(score: -1, accepts: False)",
+      "outcome": "Passed"
+    },
+    {
+      "name": "MathHub.Tests.AssessmentTests.EstimateIsClampedAndRoundedAwayFromZero(estimate: -10, expected: 0)",
+      "outcome": "Passed"
+    },
+    {
+      "name": "MathHub.Tests.AssessmentTests.EveryScoreHasExactlyOneContainingRank(value: 92)",
+      "outcome": "Passed"
+    },
+    {
+      "name": "MathHub.Tests.GroupTests.ThreeActiveOpensFiveActiveClosesAndLeaveReopens",
+      "outcome": "Passed"
+    },
+    {
+      "name": "MathHub.Tests.AssessmentTests.BadQuestionRejected(text: \"Question\", topic: \"Topic\", answer: \"\", version: 1, difficulty: 50)",
+      "outcome": "Passed"
+    },
+    {
+      "name": "MathHub.Tests.AssessmentTests.EveryScoreHasExactlyOneContainingRank(value: 37)",
+      "outcome": "Passed"
+    },
+    {
+      "name": "MathHub.Tests.AssessmentTests.EveryScoreHasExactlyOneContainingRank(value: 23)",
+      "outcome": "Passed"
+    },
+    {
+      "name": "MathHub.Tests.AssessmentTests.BadQuestionRejected(text: \"Q\", topic: \"T\", answer: \"2\", version: 1, difficulty: 101)",
+      "outcome": "Passed"
+    },
+    {
+      "name": "MathHub.Tests.AssessmentTests.EveryScoreHasExactlyOneContainingRank(value: 95)",
+      "outcome": "Passed"
+    },
+    {
+      "name": "MathHub.Tests.CoreCompletionTests.NumericAnswersHaveInvariantDecimalSemantics(actual: \"-3\", expected: \"-3.000\", tolerance: 0, correct: True)",
+      "outcome": "Passed"
+    },
+    {
+      "name": "MathHub.Tests.AssessmentTests.EstimateIsClampedAndRoundedAwayFromZero(estimate: 99,5, expected: 100)",
+      "outcome": "Passed"
+    },
+    {
+      "name": "MathHub.Tests.CoreCompletionTests.InvalidNumbersDoNotCrashOrBecomeValidAnswers(value: \"-79228162514264337593543950335\")",
+      "outcome": "Passed"
+    },
+    {
+      "name": "MathHub.Tests.CoreCompletionTests.SelectorIncludesValidWindowBoundaries(theta: 0, difficulty: 5)",
+      "outcome": "Passed"
+    },
+    {
+      "name": "MathHub.Tests.GroupTests.InvalidCourseRejected(title: \"Title\", price: 0)",
+      "outcome": "Passed"
+    },
+    {
+      "name": "MathHub.Tests.AssessmentTests.EveryScoreHasExactlyOneContainingRank(value: 77)",
+      "outcome": "Passed"
+    },
+    {
+      "name": "MathHub.Tests.AssessmentTests.BadQuestionRejected(text: \"Question\", topic: \"\", answer: \"2\", version: 1, difficulty: 50)",
+      "outcome": "Passed"
+    },
+    {
+      "name": "MathHub.Tests.AssessmentTests.EveryScoreHasExactlyOneContainingRank(value: 34)",
+      "outcome": "Passed"
+    },
+    {
+      "name": "MathHub.Tests.AssessmentTests.EveryScoreHasExactlyOneContainingRank(value: 8)",
+      "outcome": "Passed"
+    },
+    {
+      "name": "MathHub.Tests.CoreCompletionTests.InvalidNumbersDoNotCrashOrBecomeValidAnswers(value: \"NaN\")",
+      "outcome": "Passed"
+    },
+    {
+      "name": "MathHub.Tests.AssessmentTests.EveryScoreHasExactlyOneContainingRank(value: 70)",
+      "outcome": "Passed"
+    },
+    {
+      "name": "MathHub.Tests.CoreCompletionTests.NumericAnswersHaveInvariantDecimalSemantics(actual: \"1.000001\", expected: \"1\", tolerance: 9,9999999999999995E-07, correct: True)",
+      "outcome": "Passed"
+    },
+    {
+      "name": "MathHub.Tests.AssessmentTests.InvalidEloInputsRejected(theta: NaN, difficulty: 50, number: 1)",
+      "outcome": "Passed"
+    },
+    {
+      "name": "MathHub.Tests.CoreCompletionTests.NumericAnswersHaveInvariantDecimalSemantics(actual: \"2,5\", expected: \"2.50\", tolerance: 0, correct: True)",
+      "outcome": "Passed"
+    },
+    {
+      "name": "MathHub.Tests.AssessmentTests.EveryScoreHasExactlyOneContainingRank(value: 58)",
+      "outcome": "Passed"
+    },
+    {
+      "name": "MathHub.Tests.AssessmentTests.ScoreNeverLeavesScale(theta: 100, correct: True, expected: 100)",
+      "outcome": "Passed"
+    },
+    {
+      "name": "MathHub.Tests.CoreCompletionTests.InvalidNumbersDoNotCrashOrBecomeValidAnswers(value: \"1/2\")",
+      "outcome": "Passed"
+    },
+    {
+      "name": "MathHub.Tests.AssessmentTests.EveryScoreHasExactlyOneContainingRank(value: 1)",
+      "outcome": "Passed"
+    },
+    {
+      "name": "MathHub.Tests.AssessmentTests.EveryScoreHasExactlyOneContainingRank(value: 27)",
+      "outcome": "Passed"
+    },
+    {
+      "name": "MathHub.Tests.AssessmentTests.EveryScoreHasExactlyOneContainingRank(value: 87)",
+      "outcome": "Passed"
+    },
+    {
+      "name": "MathHub.Tests.GroupTests.InvalidCourseRejected(title: \"\", price: 100)",
+      "outcome": "Passed"
+    },
+    {
+      "name": "MathHub.Tests.AssessmentTests.RankBoundaryMatchesSpecification(score: 75, code: \"P\")",
+      "outcome": "Passed"
+    },
+    {
+      "name": "MathHub.Tests.AssessmentTests.RankBoundaryMatchesSpecification(score: 15, code: \"E\")",
+      "outcome": "Passed"
+    },
+    {
+      "name": "MathHub.Tests.AssessmentTests.QuestionTrimsAnswersAndCanBeArchived",
+      "outcome": "Passed"
+    },
+    {
+      "name": "MathHub.Tests.CoreCompletionTests.SelectorIncludesValidWindowBoundaries(theta: 100, difficulty: 95)",
+      "outcome": "Passed"
+    },
+    {
+      "name": "MathHub.Tests.AssessmentTests.EveryScoreHasExactlyOneContainingRank(value: 18)",
+      "outcome": "Passed"
+    },
+    {
+      "name": "MathHub.Tests.PlatformRulesTests.PdfRequiresMatchingSignature(name: \"FILE.PDF\", bytes: \"%PDF-1.4\", type: \"application/pdf\")",
+      "outcome": "Passed"
+    },
+    {
+      "name": "MathHub.Tests.AssessmentTests.EveryScoreHasExactlyOneContainingRank(value: 82)",
+      "outcome": "Passed"
+    },
+    {
+      "name": "MathHub.Tests.CoreCompletionTests.QuestionRankUsesSameRoundingAndBoundariesAsStudentRating(difficulty: 14,4, expected: \"Starter\")",
+      "outcome": "Passed"
+    },
+    {
+      "name": "MathHub.Tests.AssessmentTests.EveryScoreHasExactlyOneContainingRank(value: 55)",
+      "outcome": "Passed"
+    },
+    {
+      "name": "MathHub.Tests.CoreCompletionTests.SelectorIncludesValidWindowBoundaries(theta: 100, difficulty: 100)",
+      "outcome": "Passed"
+    },
+    {
+      "name": "MathHub.Tests.AssessmentTests.RankBoundaryMatchesSpecification(score: 35, code: \"I\")",
+      "outcome": "Passed"
+    },
+    {
+      "name": "MathHub.Tests.CoreCompletionTests.InvalidNumbersDoNotCrashOrBecomeValidAnswers(value: \"1e8\")",
+      "outcome": "Passed"
+    },
+    {
+      "name": "MathHub.Tests.AssessmentTests.EveryScoreHasExactlyOneContainingRank(value: 73)",
+      "outcome": "Passed"
+    },
+    {
+      "name": "MathHub.Tests.AssessmentTests.EveryScoreHasExactlyOneContainingRank(value: 84)",
+      "outcome": "Passed"
+    },
+    {
+      "name": "MathHub.Tests.GroupTests.MatchingFiltersCourseAndAgeAndPrefersSmallestSpread",
+      "outcome": "Passed"
+    },
+    {
+      "name": "MathHub.Tests.PlatformRulesTests.AgeRespectsBirthday(birth: \"2010-12-06\", expected: 15)",
+      "outcome": "Passed"
+    },
+    {
+      "name": "MathHub.Tests.GroupTests.ExtendedDeltaRequiresFullSevenDaysAndConsent(days: 7, consent: False, accepts: False)",
+      "outcome": "Passed"
+    },
+    {
+      "name": "MathHub.Tests.GroupTests.ExtendedDeltaRequiresFullSevenDaysAndConsent(days: 6,9989999999999997, consent: True, accepts: False)",
+      "outcome": "Passed"
+    },
+    {
+      "name": "MathHub.Tests.PlatformRulesTests.YesterdayKeepsStreakUntilEndOfToday",
+      "outcome": "Passed"
+    },
+    {
+      "name": "MathHub.Tests.AssessmentTests.EveryScoreHasExactlyOneContainingRank(value: 41)",
+      "outcome": "Passed"
+    },
+    {
+      "name": "MathHub.Tests.AssessmentTests.RankBoundaryMatchesSpecification(score: 54, code: \"I\")",
+      "outcome": "Passed"
+    },
+    {
+      "name": "MathHub.Tests.AssessmentTests.EveryScoreHasExactlyOneContainingRank(value: 31)",
+      "outcome": "Passed"
+    },
+    {
+      "name": "MathHub.Tests.AssessmentTests.EveryScoreHasExactlyOneContainingRank(value: 94)",
+      "outcome": "Passed"
+    },
+    {
+      "name": "MathHub.Tests.AssessmentTests.EqualDifficultyUsesSpecifiedK(answer: 1, correct: True, expected: 54)",
+      "outcome": "Passed"
+    },
+    {
+      "name": "MathHub.Tests.PlatformRulesTests.PasswordLimitCountsUtf8Bytes",
+      "outcome": "Passed"
+    },
+    {
+      "name": "MathHub.Tests.AssessmentTests.EveryScoreHasExactlyOneContainingRank(value: 66)",
+      "outcome": "Passed"
+    },
+    {
+      "name": "MathHub.Tests.CoreCompletionTests.QuestionRankUsesSameRoundingAndBoundariesAsStudentRating(difficulty: 14,5, expected: \"Elementary\")",
+      "outcome": "Passed"
+    },
+    {
+      "name": "MathHub.Tests.AssessmentTests.EveryScoreHasExactlyOneContainingRank(value: 11)",
+      "outcome": "Passed"
+    },
+    {
+      "name": "MathHub.Tests.CoreCompletionTests.SelectorIncludesValidWindowBoundaries(theta: 50, difficulty: 55)",
+      "outcome": "Passed"
+    },
+    {
+      "name": "MathHub.Tests.AssessmentTests.EstimateIsClampedAndRoundedAwayFromZero(estimate: 0, expected: 0)",
+      "outcome": "Passed"
+    },
+    {
+      "name": "MathHub.Tests.PlatformRulesTests.PdfRequiresMatchingSignature(name: \"file.pdf\", bytes: \"%PDF-1.7\", type: \"application/pdf\")",
+      "outcome": "Passed"
+    },
+    {
+      "name": "MathHub.Tests.AssessmentTests.EveryScoreHasExactlyOneContainingRank(value: 25)",
+      "outcome": "Passed"
+    },
+    {
+      "name": "MathHub.Tests.AssessmentTests.EveryScoreHasExactlyOneContainingRank(value: 4)",
+      "outcome": "Passed"
+    },
+    {
+      "name": "MathHub.Tests.CoreCompletionTests.InvalidNumbersDoNotCrashOrBecomeValidAnswers(value: \"1,2.3\")",
+      "outcome": "Passed"
+    },
+    {
+      "name": "MathHub.Tests.AssessmentTests.EveryScoreHasExactlyOneContainingRank(value: 2)",
+      "outcome": "Passed"
+    },
+    {
+      "name": "MathHub.Tests.AssessmentTests.EveryScoreHasExactlyOneContainingRank(value: 89)",
+      "outcome": "Passed"
+    },
+    {
+      "name": "MathHub.Tests.AssessmentTests.EveryScoreHasExactlyOneContainingRank(value: 46)",
+      "outcome": "Passed"
+    },
+    {
+      "name": "MathHub.Tests.AssessmentTests.EveryScoreHasExactlyOneContainingRank(value: 5)",
+      "outcome": "Passed"
+    },
+    {
+      "name": "MathHub.Tests.GroupTests.GroupSpreadIncludesAllOccupiedMembers(score: 45, accepts: True)",
+      "outcome": "Passed"
+    },
+    {
+      "name": "MathHub.Tests.AssessmentTests.EveryScoreHasExactlyOneContainingRank(value: 76)",
+      "outcome": "Passed"
+    },
+    {
+      "name": "MathHub.Tests.PlatformRulesTests.ProductionPaymentAndCancelledOperationRejected",
+      "outcome": "Passed"
+    },
+    {
+      "name": "MathHub.Tests.AssessmentTests.EveryScoreHasExactlyOneContainingRank(value: 44)",
+      "outcome": "Passed"
+    },
+    {
+      "name": "MathHub.Tests.AssessmentTests.RankBoundaryMatchesSpecification(score: 55, code: \"A\")",
+      "outcome": "Passed"
+    },
+    {
+      "name": "MathHub.Tests.AssessmentTests.SessionRejectsInvalidInitialEstimate(initial: NaN)",
+      "outcome": "Passed"
+    },
+    {
+      "name": "MathHub.Tests.AssessmentTests.EveryScoreHasExactlyOneContainingRank(value: 69)",
+      "outcome": "Passed"
+    },
+    {
+      "name": "MathHub.Tests.AssessmentTests.EveryScoreHasExactlyOneContainingRank(value: 52)",
+      "outcome": "Passed"
+    },
+    {
+      "name": "MathHub.Tests.PlatformRulesTests.KyivDayUsesWinterAndSummerOffset(utc: \"2026-07-01T20:59:59Z\", y: 2026, m: 7, day: 1)",
+      "outcome": "Passed"
+    },
+    {
+      "name": "MathHub.Tests.CoreCompletionTests.QuestionRankUsesSameRoundingAndBoundariesAsStudentRating(difficulty: 74,5, expected: \"Proficient\")",
+      "outcome": "Passed"
+    },
+    {
+      "name": "MathHub.Tests.AssessmentTests.EveryScoreHasExactlyOneContainingRank(value: 3)",
+      "outcome": "Passed"
+    },
+    {
+      "name": "MathHub.Tests.AssessmentTests.EqualDifficultyUsesSpecifiedK(answer: 11, correct: True, expected: 51)",
+      "outcome": "Passed"
+    },
+    {
+      "name": "MathHub.Tests.AssessmentTests.NonFiniteEstimateRejected(estimate: -∞)",
+      "outcome": "Passed"
+    },
+    {
+      "name": "MathHub.Tests.AssessmentTests.EveryScoreHasExactlyOneContainingRank(value: 88)",
+      "outcome": "Passed"
+    },
+    {
+      "name": "MathHub.Tests.PlatformRulesTests.PasswordEightCharacterBoundary(value: \"\", valid: False)",
+      "outcome": "Passed"
+    },
+    {
+      "name": "MathHub.Tests.AssessmentTests.EveryScoreHasExactlyOneContainingRank(value: 60)",
+      "outcome": "Passed"
+    },
+    {
+      "name": "MathHub.Tests.GroupTests.ConfirmIsIdempotentAndPriceIsSnapshot",
+      "outcome": "Passed"
+    },
+    {
+      "name": "MathHub.Tests.GroupTests.ReservationExpiresAtExactFifteenMinutes",
+      "outcome": "Passed"
+    },
+    {
+      "name": "MathHub.Tests.AssessmentTests.EveryScoreHasExactlyOneContainingRank(value: 59)",
+      "outcome": "Passed"
+    },
+    {
+      "name": "MathHub.Tests.CoreCompletionTests.SelectorIncludesValidWindowBoundaries(theta: 50, difficulty: 45)",
+      "outcome": "Passed"
+    },
+    {
+      "name": "MathHub.Tests.PlatformRulesTests.UserEmailValidationAndNormalization(email: \"x\", valid: False)",
+      "outcome": "Passed"
+    },
+    {
+      "name": "MathHub.Tests.PlatformRulesTests.TextValidationRejectsControlsAndPreservesPlainMarkup",
+      "outcome": "Passed"
+    },
+    {
+      "name": "MathHub.Tests.AssessmentTests.EveryScoreHasExactlyOneContainingRank(value: 67)",
+      "outcome": "Passed"
+    },
+    {
+      "name": "MathHub.Tests.AssessmentTests.EveryScoreHasExactlyOneContainingRank(value: 21)",
+      "outcome": "Passed"
+    },
+    {
+      "name": "MathHub.Tests.AssessmentTests.EveryScoreHasExactlyOneContainingRank(value: 83)",
+      "outcome": "Passed"
+    },
+    {
+      "name": "MathHub.Tests.GroupTests.InvalidCourseRejected(title: \"Title\", price: -1)",
+      "outcome": "Passed"
+    },
+    {
+      "name": "MathHub.Tests.AssessmentTests.EveryScoreHasExactlyOneContainingRank(value: 17)",
+      "outcome": "Passed"
+    },
+    {
+      "name": "MathHub.Tests.AssessmentTests.EveryScoreHasExactlyOneContainingRank(value: 26)",
+      "outcome": "Passed"
+    },
+    {
+      "name": "MathHub.Tests.CoreCompletionTests.CohortBoundariesResolveExactlyOnce(age: 16, name: \"16–17\")",
+      "outcome": "Passed"
+    },
+    {
+      "name": "MathHub.Tests.AssessmentTests.EveryScoreHasExactlyOneContainingRank(value: 28)",
+      "outcome": "Passed"
+    },
+    {
+      "name": "MathHub.Tests.PlatformRulesTests.AgeRespectsBirthday(birth: \"2010-12-05\", expected: 16)",
+      "outcome": "Passed"
+    },
+    {
+      "name": "MathHub.Tests.CoreCompletionTests.SelectorPrioritizesUncoveredKeyTopicAndNeverRepeatsAQuestion",
+      "outcome": "Passed"
+    }
+  ]
+}

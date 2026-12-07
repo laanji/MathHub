@@ -10,7 +10,7 @@ using MathHub.Modules.Assessment.Domain;
 using MathHub.Modules.Identity.Application;
 using MathHub.SharedKernel.Application;
 namespace MathHub.Infrastructure.Security;
-public sealed class IdentityService(MathHubDbContext db, JwtSettings settings, IClock clock, LocalMailStore mail, MathHub.Infrastructure.Integration.IntegrationService rules) : IIdentityService
+public sealed class IdentityService(MathHubDbContext db, JwtSettings settings, IClock clock, MathHub.Infrastructure.Integration.MailDelivery mail, MathHub.Infrastructure.Integration.IntegrationService rules) : IIdentityService
 {
     public static string Hash(string value) => Convert.ToHexString(SHA256.HashData(Encoding.UTF8.GetBytes(value)));
     private static RequestRejectedException Reject(ErrorKind kind, string code, string message) => new(kind, code, message);
@@ -30,6 +30,7 @@ public sealed class IdentityService(MathHubDbContext db, JwtSettings settings, I
         if (age < 16 && request.Role == "Student" && (!MailAddress.TryCreate(parentEmail, out _) || parentEmail == email))
             throw Reject(ErrorKind.Validation, "parent.email", "Для учня до 16 років потрібен окремий email батьків або опікуна.");
         if (await db.Accounts.AnyAsync(u => u.Email == email, ct)) throw Reject(ErrorKind.Conflict, "identity.email", "Цей email уже зареєстрований.");
+        await using var registration = await db.Database.BeginTransactionAsync(ct);
         var account = new AccountRow { Email = email, DisplayName = request.DisplayName.Trim(), PasswordHash = BCrypt.Net.BCrypt.HashPassword(request.Password, 11), BirthDate = request.BirthDate, Role = request.Role, EmailConfirmed = false, IsActive = age >= 16 || request.Role == "Parent" };
         db.Accounts.Add(account);
         string? code = null;
@@ -39,7 +40,10 @@ public sealed class IdentityService(MathHubDbContext db, JwtSettings settings, I
             db.ParentLinks.Add(new ParentLinkRow { ChildId = account.Id, ParentEmail = parentEmail, CodeHash = Hash(code), ExpiresAt = clock.UtcNow.AddHours(24) });
         }
         try { await db.SaveChangesAsync(ct); } catch (DbUpdateException ex) when (ex.InnerException is Npgsql.PostgresException { SqlState: "23505" }) { throw Reject(ErrorKind.Conflict, "identity.email", "Цей email уже зареєстрований."); }
-        if (code is not null) await mail.DeliverAsync(account.Id, parentEmail, code, ct);
+        if (code is not null) await mail.QueueAsync(Guid.NewGuid(),account.Id,"Parent",parentEmail,"MathHub: підтвердження батьків",
+            $"Зареєструйтеся як хтось із батьків з цією поштою та підтвердіть зв’язок з дитиною кодом {code}. Код діє 24 години.",
+            $"{account.Id}.json",new {recipient=parentEmail,subject="MathHub: підтвердження батьків",code,childId=account.Id},clock.UtcNow.AddHours(24),ct);
+        await registration.CommitAsync(ct);
         return new(account.Id, !account.IsActive, account.IsActive ? "Акаунт створено. Можна увійти." : "Акаунт створено. Батьки мають зареєструватися зі своїм email та підтвердити зв’язок кодом із листа.");
     }
     public async Task<SessionTokens> SignInAsync(SignIn request, CancellationToken ct)
@@ -54,7 +58,7 @@ public sealed class IdentityService(MathHubDbContext db, JwtSettings settings, I
             await db.SaveChangesAsync(ct); await tx.CommitAsync(ct);
             throw Reject(ErrorKind.Unauthorized, "identity.login", "Некоректний email або пароль, або вхід тимчасово заблоковано.");
         }
-        if (!user.EmailConfirmed) throw Reject(ErrorKind.Forbidden, "email.unconfirmed", "Спочатку підтвердіть email посиланням із листа (локально: .local/mail). ");
+        if (!user.EmailConfirmed) throw Reject(ErrorKind.Forbidden, "email.unconfirmed", "Спочатку підтвердіть email посиланням із листа.");
         if (!user.IsActive) throw Reject(ErrorKind.Forbidden, "parent.pending", "Потрібне підтвердження батьків або опікуна.");
         user.FailedLogins = 0; user.LockedUntil = null;
         var session = new AuthSessionRow { UserId = user.Id, ExpiresAt = clock.UtcNow.AddDays(14) }; db.AuthSessions.Add(session);
