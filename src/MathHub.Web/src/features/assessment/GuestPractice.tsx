@@ -13,7 +13,6 @@ export function GuestPractice() {
   return (
     <main className="portal narrow">
       <section className="panel">
-        <span className="eyebrow">5 ЗАВДАНЬ · БЕЗ РЕЄСТРАЦІЇ</span>
         <h1>Спробуйте математику у своєму темпі</h1>
         <Messages error={error || r.error} />
         {result !== null ? (

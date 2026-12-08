@@ -1,0 +1,101 @@
+{
+  "checkedAt": "2026-12-08T11:41:37.760151+00:00",
+  "scope": "Full functional SRS implementation, current Release build. Historical c29 measurements remain in docs/lab5-core.",
+  "catalog": {
+    "teachers": {
+      "p(90)": 4.3427,
+      "p(95)": 5.9726,
+      "p(99)": 16.9627,
+      "max": 156.687,
+      "count": 1001,
+      "min": 1.5129,
+      "med": 3.1993
+    },
+    "courses": {
+      "p(95)": 3.344025,
+      "p(99)": 4.157020999999997,
+      "max": 19.0339,
+      "count": 1000,
+      "min": 0.7774,
+      "med": 2.46535,
+      "p(90)": 3.07895
+    },
+    "schedule": {
+      "med": 6.6359,
+      "p(90)": 9.4855,
+      "p(95)": 14.5648,
+      "p(99)": 50.4348,
+      "max": 225.6718,
+      "count": 1001,
+      "min": 3.9057
+    }
+  },
+  "catalogDroppedIterations": 0,
+  "diagnostics": {
+    "lowFinal": {
+      "p(99)": 48.34272999999996,
+      "max": 54.2466,
+      "count": 20,
+      "min": 7.8369,
+      "med": 13.97185,
+      "p(90)": 22.454230000000003,
+      "p(95)": 24.727250000000023
+    },
+    "highFinal": {
+      "min": 15.9138,
+      "med": 327.31669999999997,
+      "p(90)": 392.2989,
+      "p(95)": 406.0837649999999,
+      "p(99)": 446.754819,
+      "max": 514.0318,
+      "count": 200
+    },
+    "sessions": 200,
+    "answers": 4000,
+    "finalP95GrowthRatio": 16.422520296434076
+  },
+  "exit": {
+    "p(95)": 115.65629,
+    "p(99)": 122.58938200000001,
+    "max": 124.9599,
+    "count": 30,
+    "min": 19.4334,
+    "med": 63.734700000000004,
+    "p(90)": 98.78312000000003
+  },
+  "daily": {
+    "p(99)": 95.99968,
+    "max": 96.147,
+    "count": 30,
+    "min": 53.9687,
+    "med": 76.09765,
+    "p(90)": 91.11227000000001,
+    "p(95)": 94.90554499999999
+  },
+  "browser": {
+    "fcp": {
+      "min": 688,
+      "med": 870,
+      "p(95)": 1372.7999999999997,
+      "max": 1488,
+      "count": 10
+    },
+    "ready": {
+      "max": 1061.1000000000931,
+      "count": 10,
+      "min": 808,
+      "med": 962.5,
+      "p(95)": 1056.5550000000512
+    },
+    "network": {
+      "downloadMbps": 10,
+      "uploadMbps": 10,
+      "latencyMs": 20
+    }
+  },
+  "limitations": [
+    "Same-machine local generator and API; no production uptime claim.",
+    "Literal no latency degradation is not established; baseline and load use the same build.",
+    "FCP is not TTI; full WCAG and two versions of four browsers remain unverified."
+  ]
+}

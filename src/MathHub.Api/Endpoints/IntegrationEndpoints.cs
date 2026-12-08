@@ -16,7 +16,7 @@ public sealed record AccessCommand(string Token, string? Password);
 public sealed record InviteCommand(string Email, string DisplayName, string Subject, Guid? ProfileId, string Role);
 public sealed record VerifyTeacherCommand(bool Verified, bool Active, string Qualification);
 public sealed record AssignTeacherCommand(Guid TeacherId);
-public sealed record CourseCommand(string Title, string Description, string Context, decimal PricePerLesson, string[] Slots, bool Active);
+public sealed record CourseCommand(string Title, string Description, string Context, decimal PricePerLesson, string[] Slots, bool Active, Guid? TeacherId=null, string Format="Group",string StudyMode="Online",int WeeklyLessons=2,string Purpose="Foundation",int MinAge=5,int MaxAge=100,decimal? ComparisonPrice=null,string Location="");
 public sealed record AttendanceCommand(Guid StudentId, bool Present);
 public sealed record TicketCommand(string Subject, string Text);
 public sealed record ReplyCommand(string Text, string? Status, string? Priority);
@@ -65,12 +65,12 @@ public static class IntegrationEndpoints
         learning.MapGet("/files/{id:guid}", async (Guid id, HttpContext c, MathHubDbContext db, IntegrationService rules, CancellationToken ct) =>
         {
             var uid = User(c); var f = await db.Uploads.SingleOrDefaultAsync(x => x.Id == id, ct) ?? throw Error("Файл не знайдено.", ErrorKind.NotFound);
-            if (f.OwnerId != uid)
+            if (f.OwnerId != uid && !(c.User.IsInRole("Administrator") && await db.TeacherDocuments.AnyAsync(d=>d.UploadId==id,ct)))
             {
                 var submission = await db.Submissions.FirstOrDefaultAsync(x => x.FileId == id, ct) ?? throw Error("Доступ заборонено.", ErrorKind.Forbidden);
                 var hw = await db.Homeworks.SingleAsync(x => x.Id == submission.HomeworkId, ct);
                 if (c.User.IsInRole("Teacher")) await rules.TeacherLesson(uid, hw.LessonId, ct);
-                else { await rules.Student(uid, submission.StudentId, false, ct); var lesson = await db.Lessons.SingleAsync(x => x.Id == hw.LessonId, ct); await rules.Access(submission.StudentId, lesson.GroupId, ct); }
+                else { await rules.Student(uid, submission.StudentId, false, ct); var lesson = await db.Lessons.SingleAsync(x => x.Id == hw.LessonId, ct); await rules.Access(submission.StudentId, lesson.GroupId, ct,lesson.StartsAt); }
             }
             c.Response.Headers.CacheControl = "no-store"; c.Response.Headers.XContentTypeOptions = "nosniff";
             return Results.File(f.Content, f.ContentType, f.Name);
@@ -121,6 +121,7 @@ public static class IntegrationEndpoints
         {
             var t = await db.Teachers.SingleOrDefaultAsync(x => x.Id == id, ct) ?? throw Error("Викладача не знайдено.");
             if (r.Verified && string.IsNullOrWhiteSpace(r.Qualification)) throw Error("Опишіть перевірену кваліфікацію або документ.");
+            if(r.Verified && !t.Verified && !await db.TeacherDocuments.AnyAsync(d=>d.TeacherId==t.Id && d.Status=="Accepted",ct))throw Error("Спочатку перевірте й підтвердьте документ кваліфікації в розділі Правила й перевірки.");
             t.Verified = r.Verified; t.Active = r.Active; t.Qualification = r.Qualification?.Trim() ?? "";
             if (t.Qualification.Length > 3000) throw Error("Опис кваліфікації до 3000 символів.");
             if (t.UserId is Guid uid) { var u = await db.Accounts.SingleAsync(x => x.Id == uid, ct); u.IsActive = r.Active; if (!r.Active) await db.AuthSessions.Where(x => x.UserId == uid).ExecuteUpdateAsync(s => s.SetProperty(x => x.Revoked, true), ct); }
@@ -152,9 +153,6 @@ public static class IntegrationEndpoints
     }
     static async Task<CourseRow> SaveCourse(Guid? id, CourseCommand r, Guid actor, MathHubDbContext db, IntegrationService rules, CancellationToken ct)
     {
-        if (!SeedData.Contexts.Any(x => x.Id == r.Context) || r.PricePerLesson is < 1 or > 100000 || r.Slots == null || r.Slots.Length is < 1 or > 10 || r.Slots.Any(x => string.IsNullOrWhiteSpace(x) || x.Length > 150) || r.Slots.Distinct().Count() != r.Slots.Length) throw Error("Перевірте контекст, ціну та 1–10 різних часових слотів.");
-        var co = id.HasValue ? await db.Courses.SingleOrDefaultAsync(x => x.Id == id, ct) ?? throw Error("Курс не знайдено.") : new CourseRow();
-        co.Title = Text(r.Title, 150, "Назва"); co.Description = Text(r.Description, 3000, "Опис"); co.Context = r.Context; co.PricePerLesson = r.PricePerLesson; co.SlotsJson = JsonSerializer.Serialize(r.Slots); co.Active = r.Active;
-        if (!id.HasValue) db.Courses.Add(co); rules.Audit(actor, "course.save", co.Id); await db.SaveChangesAsync(ct); return co;
+        return await new MathHub.Infrastructure.Groups.CourseCatalogService(db,rules).Save(actor,id,new(r.Title,r.Description,r.Context,r.PricePerLesson,r.Slots,r.Active,r.TeacherId,r.Format,r.StudyMode,r.WeeklyLessons,r.Purpose,r.MinAge,r.MaxAge,r.ComparisonPrice,r.Location),ct);
     }
 }

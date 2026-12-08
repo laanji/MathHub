@@ -5,6 +5,7 @@ export interface Account {
   role: "Student" | "Parent" | "Teacher" | "Support" | "Administrator";
   birthDate: string;
   mathScore: number | null;
+  lastTestAt: string | null;
   rank: string | null;
   subRank: string | null;
 }
@@ -15,6 +16,7 @@ export interface Context {
   topics: string[];
 }
 export interface Test {
+  kind: "Entry" | "LevelUp" | "Exit";
   id: string;
   context: string;
   status: string;
@@ -36,9 +38,20 @@ export interface Test {
     correct: number;
     total: number;
     completedAt: string;
+    baselineScore: number | null;
+    gain: number | null;
   } | null;
 }
 export interface Course {
+  teacherId: string | null;
+  format: "Group" | "Individual";
+  studyMode: "Online" | "Offline";
+  weeklyLessons: number;
+  purpose: string;
+  minAge: number;
+  maxAge: number;
+  comparisonPrice: number | null;
+  location: string;
   id: string;
   title: string;
   description: string;
@@ -47,6 +60,7 @@ export interface Course {
   slots: string[];
 }
 export interface Enrollment {
+  format: "Group" | "Individual";
   id: string;
   courseId: string;
   courseTitle: string;

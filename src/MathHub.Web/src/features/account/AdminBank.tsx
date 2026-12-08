@@ -64,7 +64,6 @@ export function AdminBank() {
   );
   return (
     <main className="portal dashboard">
-      <span className="eyebrow">БАНК ЗАВДАНЬ</span>
       <h1>Керування завданнями</h1>
       <p>
         Додавайте питання, числові відповіді та пояснення. Складність визначає

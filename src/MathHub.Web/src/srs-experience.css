@@ -1,0 +1,262 @@
+.site-shell,
+.landing-home,
+main.portal {
+  position: relative;
+}
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.65;
+  background: url("/images/math-pattern.svg") center top / 1200px 1200px repeat;
+  z-index: -1;
+}
+body {
+  isolation: isolate;
+}
+.hero-copy {
+  position: relative;
+}
+.daily-topline:empty {
+  display: none;
+}
+.monthly-price-comparison {
+  display: flex;
+  align-items: center;
+  gap: clamp(12px, 1.3vw, 24px);
+  flex-wrap: wrap;
+}
+.comparison-price {
+  color: #69717e;
+  font-size: clamp(20px, 1.5vw, 27px);
+  text-decoration-thickness: 2px;
+  text-decoration-color: #bd205e;
+  white-space: nowrap;
+}
+.monthly-price-total {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.monthly-price-total strong {
+  font-size: clamp(28px, 2.2vw, 42px);
+}
+.contact-links {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+  margin-top: 32px;
+}
+.home-contact .contact-links {
+  min-height: 0;
+}
+.contact-link {
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 24px;
+  border: 1px solid #e5dce2;
+  border-radius: 20px;
+  background: #fff;
+  color: #141416;
+  text-decoration: none;
+  transition:
+    border-color 0.2s,
+    transform 0.2s;
+}
+.contact-link:hover {
+  border-color: #bd205e;
+  transform: translateY(-2px);
+}
+.contact-link > span:nth-child(2) {
+  display: grid;
+  gap: 8px;
+  flex: 1;
+  min-width: 0;
+}
+.contact-link strong {
+  font-size: 20px;
+}
+.contact-link span span {
+  color: #4b5563;
+  font-size: 16px;
+  overflow-wrap: anywhere;
+}
+.contact-icon {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  flex-shrink: 0;
+  border-radius: 14px;
+  background: #fdf2f6;
+  color: #bd205e;
+  font-size: 27px;
+}
+.contact-link:nth-child(2) .contact-icon {
+  color: #4f46e5;
+  background: #eef2ff;
+}
+@media (max-width: 900px) {
+  .contact-links {
+    grid-template-columns: 1fr;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .contact-link {
+    transition: none;
+  }
+}
+
+.full-catalog-filters {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+}
+.full-catalog-filters > * {
+  min-width: 0;
+}
+.teacher-meta {
+  display: grid;
+  gap: 10px;
+  margin-block: 18px;
+}
+.teacher-meta > span {
+  color: #bd205e;
+  font-weight: 600;
+}
+.teacher-ranks {
+  color: #4b5563;
+  font-size: 15px;
+}
+.teacher-rank-filter {
+  display: grid;
+  gap: 8px;
+  max-width: 340px;
+  margin-bottom: 24px;
+}
+.teacher-reviews {
+  margin-top: 18px;
+  padding-top: 16px;
+  border-top: 1px solid #e5dce2;
+}
+.teacher-reviews article {
+  margin-block: 16px;
+}
+@media (max-width: 900px) {
+  .full-catalog-filters {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 500px) {
+  .full-catalog-filters {
+    grid-template-columns: 1fr;
+  }
+}
+
+.school-progress,
+.school-teaching,
+.school-management {
+  margin-block: 32px 48px;
+}
+.school-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-block: 24px;
+}
+.school-tabs button {
+  padding: 13px 19px;
+  border: 1px solid #e5dce2;
+  border-radius: 16px;
+  background: #fff;
+  color: #141416;
+  font-size: 16px;
+  cursor: pointer;
+}
+.school-tabs button.active {
+  background: #fdf2f6;
+  border-color: #bd205e;
+  color: #bd205e;
+  font-weight: 700;
+}
+.school-form-grid,
+.school-card-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+.school-card-grid .panel {
+  margin: 0;
+}
+.school-card-grid h4,
+.certificate-card h4 {
+  font-size: 21px;
+  margin-block: 0 14px;
+}
+.school-checkboxes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 22px;
+}
+.school-teaching details details,
+.school-management details details {
+  margin-block: 22px;
+  padding-block: 14px;
+  border-top: 1px solid #e5dce2;
+}
+.school-document {
+  border-top: 1px solid #e5dce2;
+  margin-top: 24px;
+  padding-top: 20px;
+}
+.subrank-card {
+  border-left: 4px solid #4f46e5;
+}
+.subrank-card progress {
+  width: 100%;
+  height: 14px;
+  accent-color: #4f46e5;
+}
+.streak-board {
+  padding-left: 24px;
+}
+.streak-board li {
+  padding: 12px 8px;
+  border-bottom: 1px solid #eee;
+}
+.streak-board li strong {
+  float: right;
+}
+.is-me {
+  background: #fdf2f6;
+  font-weight: 600;
+}
+.certificate-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+.individual-controls {
+  margin-block: 16px;
+  border-top: 1px solid #e5dce2;
+  padding-top: 16px;
+}
+.challenge-card {
+  background: #fdf2f6;
+  border-color: #ecc8d9;
+}
+.certificate-verification {
+  max-width: 900px;
+}
+@media (max-width: 750px) {
+  .school-form-grid,
+  .school-card-grid {
+    grid-template-columns: 1fr;
+  }
+}

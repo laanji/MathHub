@@ -91,8 +91,9 @@ export function DailyTask({
       aria-labelledby={"daily-title-" + mode}
     >
       <div className="daily-topline">
-        <span>1 завдання на день</span>
-        {data && <span className="daily-streak">Серія: {data.streak} дн.</span>}
+        {data && mode === "home" && (
+          <span className="daily-streak">Серія: {data.streak} дн.</span>
+        )}
       </div>
       <h2 id={"daily-title-" + mode}>Щоденний тест</h2>
       <p className="daily-intro">
@@ -199,9 +200,6 @@ export function DailyTask({
           </button>
         </div>
       )}
-      <p className="daily-footnote">
-        Тримайте темп навчання з щоденним завданням.
-      </p>
     </section>
   );
 }

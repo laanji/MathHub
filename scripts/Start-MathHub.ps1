@@ -1,4 +1,4 @@
-﻿param([switch]$NoBrowser)
+param([switch]$NoBrowser)
 $ErrorActionPreference='Stop'
 . (Join-Path $PSScriptRoot 'Resolve-DotNet.ps1')
 $projectRoot=Split-Path $PSScriptRoot -Parent
@@ -20,6 +20,12 @@ if(Test-Path $recordPath) {
         Write-Host 'MathHub is already running: https://localhost:5081'
         return
     }
+}
+# Do not stop unrelated applications or wait for a dead API after bind failure.
+$listeners=@(Get-NetTCPConnection -LocalPort 5081 -State Listen -ErrorAction SilentlyContinue)
+if($listeners.Count){
+    $ownerIds=($listeners | Select-Object -ExpandProperty OwningProcess -Unique) -join ', '
+    throw ("Port 5081 is already in use by process(es) $ownerIds. Stop that application or free the port before starting MathHub. No unrelated process was stopped.")
 }
 & $dotnet dev-certs https --check --trust *> $null
 if($LASTEXITCODE -ne 0) {

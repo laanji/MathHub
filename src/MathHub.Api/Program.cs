@@ -41,6 +41,12 @@ if(args.Length==2 && args[0]=="--mail-check")
 builder.Services.AddSingleton(mailSettings);
 builder.Services.AddScoped<MailDelivery>();builder.Services.AddScoped<ISmtpDelivery,SmtpDelivery>();
 builder.Services.AddScoped<CohortSettingsService>();
+builder.Services.AddScoped<SchoolSettingsService>();
+builder.Services.AddScoped<CommunityService>();
+builder.Services.AddScoped<ModuleService>();
+builder.Services.AddScoped<CourseCatalogService>();
+builder.Services.AddScoped<IndividualLessonService>();
+builder.Services.AddScoped<GroupTransferService>();
 var connection = builder.Configuration.GetConnectionString("MathHub") ?? throw new InvalidOperationException("Run scripts/Initialize-Local.ps1 first: PostgreSQL connection is missing.");
 // Bound each API instance so multiple local instances cannot exhaust PostgreSQL.
 var poolLimit = builder.Configuration.GetValue<int?>("Database:MaxPoolSize") ?? 32;
@@ -56,7 +62,7 @@ builder.Services.ConfigureHttpJsonOptions(o => o.SerializerOptions.UnmappedMembe
 builder.Services.AddProblemDetails(); builder.Services.AddExceptionHandler<BusinessRuleExceptionHandler>();
 builder.Services.AddSingleton<IClock, SystemClock>(); builder.Services.AddSingleton<IScoringEngine, EloScoringEngine>();
 builder.Services.AddSingleton(new LocalMailStore(Path.Combine(LocalStorage.Root(builder.Environment, builder.Configuration), "mail")));
-builder.Services.AddScoped<IIdentityService, IdentityService>(); builder.Services.AddScoped<IAssessmentService, AssessmentService>();
+builder.Services.AddScoped<IIdentityService, IdentityService>(); builder.Services.AddScoped<AssessmentService>(); builder.Services.AddScoped<IAssessmentService>(s=>s.GetRequiredService<AssessmentService>());
 builder.Services.AddScoped<EfGroupRepository>(); builder.Services.AddScoped<IGroupRepository>(s => s.GetRequiredService<EfGroupRepository>());
 builder.Services.AddScoped<IGroupMatchingStrategy, DeltaMatchingStrategy>(); builder.Services.AddScoped<IEnrollmentService, EnrollmentService>();
 builder.Services.AddSingleton<IPaymentGateway, MockPaymentGateway>(); builder.Services.AddScoped<ScorePreviewService>();
@@ -109,12 +115,12 @@ if (Directory.Exists(webPath))
     app.UseStaticFiles(new StaticFileOptions { FileProvider = files });
 }
 app.MapGet("/health", async (MathHubDbContext db, CancellationToken ct) => await db.Database.CanConnectAsync(ct) ? Results.Ok(new { status = "healthy", database = "PostgreSQL" }) : Results.StatusCode(503));
-app.MapCoreCompletion(); app.MapAssessmentPreview(); app.MapMvp(); app.MapCatalog(); app.MapIntegration(); app.MapSitePages(webPath);
+app.MapSchool(); app.MapCoreCompletion(); app.MapAssessmentPreview(); app.MapMvp(); app.MapCatalog(); app.MapIntegration(); app.MapSitePages(webPath);
 app.MapGet("/api/config", () => new { developmentMailbox = app.Environment.IsDevelopment() && mailSettings.Mode == "File", paymentsMode = "mock" });
 if (app.Environment.IsDevelopment() && mailSettings.Mode == "File") app.MapDevelopmentMailbox();
 await using (var scope = app.Services.CreateAsyncScope())
 {
-    var db = scope.ServiceProvider.GetRequiredService<MathHubDbContext>(); await db.Database.MigrateAsync(); await SeedData.InitializeAsync(db);
+    var db = scope.ServiceProvider.GetRequiredService<MathHubDbContext>(); await db.Database.MigrateAsync(); await SeedData.InitializeAsync(db); await SchoolSettingsService.Initialize(db);
     var adminEmail = builder.Configuration["Development:AdminEmail"]; var adminPassword = builder.Configuration["Development:AdminPassword"];
     if (app.Environment.IsDevelopment() && !string.IsNullOrWhiteSpace(adminEmail) && !string.IsNullOrWhiteSpace(adminPassword) && !await db.Accounts.AnyAsync(u => u.Email == adminEmail))
     { db.Accounts.Add(new AccountRow { Email = adminEmail, DisplayName = "Адміністратор MathHub", PasswordHash = BCrypt.Net.BCrypt.HashPassword(adminPassword, 11), Role = "Administrator", BirthDate = new DateOnly(2000, 1, 1), IsActive = true }); await db.SaveChangesAsync(); }

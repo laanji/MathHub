@@ -20,6 +20,17 @@ export function StudentDashboard({
   onAccount: (a: Account) => void;
 }) {
   const [elapsed, setElapsed] = useState(0);
+  const [policy, setPolicy] = useState({
+    retakeDays: 30,
+    reservationMinutes: 15,
+  });
+  useEffect(() => {
+    void api<{ retakeDays: number; reservationMinutes: number }>(
+      "/school/settings",
+    )
+      .then(setPolicy)
+      .catch(() => {});
+  }, []);
   const [test, setTest] = useState<Test | null>(null);
   const [contexts, setContexts] = useState<Context[]>([]);
   const [courses, setCourses] = useState<Course[]>([]);
@@ -141,7 +152,7 @@ export function StudentDashboard({
       delete requests.current[key];
       setEnrollments(await api<Enrollment[]>("/student/enrollments"));
       setNotice(
-        "Місце зарезервовано на 15 хвилин. Підтвердьте запис тестовою оплатою.",
+        `Місце зарезервовано на ${policy.reservationMinutes} хвилин. Підтвердьте запис тестовою оплатою.`,
       );
       document
         .getElementById("my-enrollments")
@@ -172,7 +183,6 @@ export function StudentDashboard({
     <main className="portal dashboard">
       <div className="dashboard-heading">
         <div>
-          <span className="eyebrow">ОСОБИСТИЙ КАБІНЕТ</span>
           <h1>
             {groupsOnly
               ? "Групи та мої записи"
@@ -221,15 +231,17 @@ export function StudentDashboard({
           {!groupsOnly && (
             <div className="dashboard-grid">
               <section className="panel score-panel">
-                <span className="eyebrow">МІЙ РЕЙТИНГ ЗНАНЬ</span>
                 <div className="score-number">
                   {account.mathScore ?? "—"}
                   <small>/100</small>
                 </div>
                 <a href="/progress">Переглянути теми та історію результатів</a>
                 {test?.result &&
-                  Date.now() - new Date(test.result.completedAt).getTime() >=
-                    30 * 86400000 && (
+                  Date.now() -
+                    new Date(
+                      account.lastTestAt ?? test.result.completedAt,
+                    ).getTime() >=
+                    policy.retakeDays * 86400000 && (
                     <button
                       className="button secondary"
                       onClick={() => setTest(null)}
@@ -251,11 +263,11 @@ export function StudentDashboard({
                   <span style={{ width: (account.mathScore ?? 0) + "%" }} />
                 </div>
                 <small>
-                  Повторна діагностика — через 30 днів після завершення.
+                  Повторна діагностика — через {policy.retakeDays} днів після
+                  завершення.
                 </small>
               </section>
               <section className="panel test-panel" id="diagnostic">
-                <span className="eyebrow">ДІАГНОСТИКА · 15–20 ЗАВДАНЬ</span>
                 {test?.status === "InProgress" && test.question ? (
                   <>
                     <div className="question-meta">
@@ -334,8 +346,10 @@ export function StudentDashboard({
                     </a>
                     {test?.result &&
                       Date.now() -
-                        new Date(test.result.completedAt).getTime() >=
-                        30 * 86400000 && (
+                        new Date(
+                          account.lastTestAt ?? test.result.completedAt,
+                        ).getTime() >=
+                        policy.retakeDays * 86400000 && (
                         <button
                           className="button secondary"
                           onClick={() => setTest(null)}
@@ -344,7 +358,12 @@ export function StudentDashboard({
                         </button>
                       )}
                     <span className="status success">
-                      Діагностику завершено ✓
+                      {test.kind === "Exit"
+                        ? "Підсумковий тест завершено"
+                        : test.kind === "LevelUp"
+                          ? "Додатковий тест завершено"
+                          : "Діагностику завершено"}{" "}
+                      ✓
                     </span>
                     <h2>
                       Ваш результат — {test.result.mathScore}{" "}
@@ -426,7 +445,6 @@ export function StudentDashboard({
           <section className="portal-section" id="my-enrollments">
             <div className="section-heading">
               <div>
-                <span className="eyebrow">НАВЧАННЯ У СВОЄМУ ТЕМПІ</span>
                 <h2>Мої записи</h2>
               </div>
               <button
@@ -452,7 +470,6 @@ export function StudentDashboard({
             />
           </section>
           <section className="portal-section" id="catalog">
-            <span className="eyebrow">НАСТУПНИЙ КРОК</span>
             <h2>Оберіть свій курс</h2>
             <p>
               Підберемо мінігрупу за віком, розкладом і близьким рейтингом
@@ -475,10 +492,13 @@ export function StudentDashboard({
                     className={"panel catalog-card catalog-" + i}
                     key={c.id}
                   >
-                    <span className="eyebrow">НАПРЯМ 0{i + 1}</span>
                     <h3>{c.title}</h3>
                     <p>{c.description}</p>
-                    <CoursePrice pricePerLesson={c.pricePerLesson} />
+                    <CoursePrice
+                      pricePerLesson={c.pricePerLesson}
+                      comparisonPrice={c.comparisonPrice ?? undefined}
+                      individual={c.format === "Individual"}
+                    />
                     <label>
                       Зручний розклад
                       <select

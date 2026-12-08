@@ -26,6 +26,16 @@ public sealed class NotificationWorker(IServiceScopeFactory scopes, ILogger<Noti
                         var threshold = lesson.StartsAt <= rules.Now.AddHours(1) ? "1h" : "24h";
                         await rules.Notify(uid, $"reminder:{lesson.Id}:{threshold}", "Наближається заняття", lesson.Title + ". Перевірте розклад у кабінеті.", stoppingToken);
                     }
+                var nextCharges=await db.Enrollments.Where(e=>e.Status=="Active" && db.Lessons.Any(l=>l.GroupId==e.GroupId && l.Status=="Scheduled")).Select(e=>new{e.StudentId,e.PriceSnapshot}).ToListAsync(stoppingToken);
+                foreach(var need in nextCharges.GroupBy(x=>x.StudentId).OrderBy(x=>x.Key))
+                {
+                    var user=await rules.LockUser(need.Key,stoppingToken);
+                    if(user.Balance<need.Max(x=>x.PriceSnapshot))
+                    {
+                        user.LowBalanceSince??=rules.Now;
+                        await rules.Notify(user.Id,$"balance-before:{user.LowBalanceSince.Value.Ticks}","Баланс не покриває наступне заняття","Поповніть баланс. Доступ зберігається протягом 7 діб пільгового періоду.",stoppingToken);
+                    }
+                }
                 await db.SaveChangesAsync(stoppingToken);
                 var pending = await db.Notices.Where(x => !x.EmailDelivered).Take(100).ToListAsync(stoppingToken);
                 foreach (var row in pending)

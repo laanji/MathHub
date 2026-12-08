@@ -15,7 +15,8 @@ public sealed class EfGroupRepository(MathHubDbContext db, IClock clock) : IGrou
     public async Task<CohortGroup> LoadAsync(GroupRow row, CancellationToken ct)
     {
         var items = await db.Enrollments.Where(e => e.GroupId == row.Id).ToListAsync(ct);
-        return CohortGroup.Restore(row.Id, row.CourseId, row.AgeCohort, row.CreatedAt, row.DeltaLimit, row.Archived, items.Select(e => Enrollment.Restore(e.Id, e.StudentId, e.ScoreAtEntry, e.PriceSnapshot, e.ReservedUntil, Enum.Parse<EnrollmentStatus>(e.Status))));
+        var course=await db.Courses.AsNoTracking().SingleAsync(c=>c.Id==row.CourseId,ct);
+        return CohortGroup.Restore(row.Id, row.CourseId, row.AgeCohort, row.CreatedAt, row.DeltaLimit, row.Archived, items.Select(e => Enrollment.Restore(e.Id, e.StudentId, e.ScoreAtEntry, e.PriceSnapshot, e.ReservedUntil, Enum.Parse<EnrollmentStatus>(e.Status))),course.Format=="Individual"?1:5,course.Format=="Individual"?1:3);
     }
     public Task<bool> HasActiveCourseEnrollmentAsync(Guid studentId, Guid courseId, CancellationToken ct) => db.Enrollments.AnyAsync(e => e.StudentId == studentId && e.CourseId == courseId && (e.Status == "Active" || e.Status == "Reserved" && e.ReservedUntil > clock.UtcNow), ct);
     public async Task SaveAsync(CohortGroup group, CancellationToken ct)

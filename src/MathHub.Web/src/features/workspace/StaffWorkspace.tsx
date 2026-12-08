@@ -1,5 +1,6 @@
+import { SchoolTeaching, SchoolManagement } from "./SchoolStaff";
+import { CourseEditor as CourseForm } from "./CourseEditor";
 import { CohortSettings } from "./CohortSettings";
-import { contextLabels } from "../../lib/labels";
 import { useState } from "react";
 import { api } from "../../lib/api";
 import {
@@ -40,11 +41,11 @@ export function TeachingPage() {
   }>("/teacher/overview");
   return (
     <>
+      <SchoolTeaching />
       <Messages {...r} />
       {r.data && (
         <>
           <section className="workspace-summary">
-            <span className="eyebrow">ПРОСТІР ВИКЛАДАЧА</span>
             <h2>Навчання, яке має продовження</h2>
             <p>
               {r.data.groups.length} груп · {r.data.lessons.length} занять ·{" "}
@@ -95,9 +96,12 @@ export function TeachingPage() {
               <p>
                 {date(l.startsAt)} · {l.durationMinutes} хв
               </p>
-              <a href={l.meetingUrl} target="_blank" rel="noreferrer">
-                Відкрити конференцію
-              </a>
+              {l.location && <p>Місце заняття: {l.location}</p>}
+              {l.meetingUrl && (
+                <a href={l.meetingUrl} target="_blank" rel="noreferrer">
+                  Відкрити конференцію
+                </a>
+              )}
               {l.status === "Scheduled" && (
                 <details>
                   <summary>Змінити дату або посилання</summary>
@@ -366,10 +370,11 @@ function LessonForm({
         value={lesson?.durationMinutes ?? 60}
       />
       <Field
-        label="Посилання на конференцію HTTPS"
+        label="Посилання на конференцію HTTPS (для онлайн)"
         name="url"
         type="url"
         value={lesson?.meetingUrl}
+        required={false}
       />
     </Form>
   );
@@ -392,7 +397,6 @@ type Course = {
   slotsJson: string;
   active: boolean;
 };
-const contexts = Object.entries(contextLabels);
 export function ManagementPage() {
   const r = useResource<{
     teachers: Teacher[];
@@ -414,7 +418,7 @@ export function ManagementPage() {
           ["groups", "Групи"],
           ["teachers", "Викладачі"],
           ["courses", "Курси"],
-          ["settings", "Вікові когорти"],
+          ["settings", "Правила й перевірки"],
         ].map(([id, label]) => (
           <button
             key={id}
@@ -427,7 +431,12 @@ export function ManagementPage() {
       </div>
       {r.data && (
         <>
-          {section === "settings" && <CohortSettings />}
+          {section === "settings" && (
+            <>
+              <CohortSettings />
+              <SchoolManagement />
+            </>
+          )}
           {section === "groups" && (
             <>
               <h2>Групи й призначення викладачів</h2>
@@ -656,81 +665,6 @@ export function ManagementPage() {
         </>
       )}
     </>
-  );
-}
-function CourseForm({
-  course,
-  busy,
-  save,
-}: {
-  course?: Course;
-  busy: boolean;
-  save: (r: unknown) => void;
-}) {
-  return (
-    <Form
-      busy={busy}
-      onSubmit={(f) =>
-        save({
-          title: f.get("title"),
-          description: f.get("description"),
-          context: f.get("context"),
-          pricePerLesson: Number(f.get("price")),
-          slots: String(f.get("slots"))
-            .split("\n")
-            .map((s) => s.trim())
-            .filter(Boolean),
-          active: f.get("active") === "on",
-        })
-      }
-    >
-      <Field label="Назва" name="title" value={course?.title} />
-      <label>
-        Опис
-        <textarea
-          name="description"
-          defaultValue={course?.description}
-          required
-          maxLength={3000}
-        />
-      </label>
-      <label>
-        Контекст
-        <select name="context" defaultValue={course?.context ?? "intermediate"}>
-          {contexts.map(([id, label]) => (
-            <option key={id} value={id}>
-              {label}
-            </option>
-          ))}
-        </select>
-      </label>
-      <Field
-        label="Ціна заняття, грн"
-        name="price"
-        type="number"
-        value={course?.pricePerLesson ?? 300}
-      />
-      <label>
-        Часові слоти (кожен з нового рядка)
-        <textarea
-          name="slots"
-          defaultValue={
-            course
-              ? JSON.parse(course.slotsJson).join("\n")
-              : "Вівторок і четвер · 18:00"
-          }
-          required
-        />
-      </label>
-      <label className="check-label">
-        <input
-          type="checkbox"
-          name="active"
-          defaultChecked={course?.active ?? true}
-        />
-        Курс доступний у каталозі
-      </label>
-    </Form>
   );
 }
 const auditActionLabels: Record<string, string> = {

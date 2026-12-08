@@ -87,7 +87,6 @@ export function ParentDashboard({ account }: { account: Account }) {
     <main className="portal dashboard">
       <div className="dashboard-heading">
         <div>
-          <span className="eyebrow">КАБІНЕТ БАТЬКІВ</span>
           <h1>Вітаємо, {givenName(account.displayName)}.</h1>
           <p>
             Підтверджуйте акаунти дітей і переглядайте їхні навчальні записи.

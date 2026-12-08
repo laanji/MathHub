@@ -1,0 +1,90 @@
+{
+  "checkedAt": "2026-12-08T11:37:52.451964+00:00",
+  "scope": "isolated synthetic Lab6 only",
+  "count": 13,
+  "passed": 13,
+  "records": [
+    {
+      "test": "__main__.FullSrs.test_01_role_boundaries_and_public_catalog_metadata",
+      "status": "passed",
+      "ms": 121.11
+    },
+    {
+      "test": "__main__.FullSrs.test_02_settings_concurrency_and_actual_reservation_duration",
+      "status": "passed",
+      "ms": 777.76
+    },
+    {
+      "test": "__main__.FullSrs.test_03_level_up_has_five_higher_rank_questions_and_no_replay",
+      "status": "passed",
+      "ms": 1920.92
+    },
+    {
+      "test": "__main__.FullSrs.test_04_module_exit_gain_and_unicode_pdf_certificate",
+      "status": "passed",
+      "ms": 1856.19
+    },
+    {
+      "test": "__main__.FullSrs.test_05_league_opt_in_pseudonyms_and_parental_consent",
+      "status": "passed",
+      "ms": 374.62
+    },
+    {
+      "test": "__main__.FullSrs.test_06_reviews_require_four_visits_and_hidden_ratings_are_excluded",
+      "status": "passed",
+      "ms": 762.76
+    },
+    {
+      "test": "__main__.FullSrs.test_07_automatic_regroup_is_replay_safe_and_keeps_only_past_old_lessons",
+      "status": "passed",
+      "ms": 492.13
+    },
+    {
+      "test": "__main__.FullSrs.test_08_individual_capacity_offline_lesson_late_fee_replay_and_waiver",
+      "status": "passed",
+      "ms": 719.01
+    },
+    {
+      "test": "__main__.FullSrs.test_09_course_owner_permissions_validation_and_price_snapshot",
+      "status": "passed",
+      "ms": 184.12
+    },
+    {
+      "test": "__main__.FullSrs.test_10_qualification_document_is_private_and_required_for_verification",
+      "status": "passed",
+      "ms": 723.53
+    },
+    {
+      "test": "__main__.FullSrs.test_11_admin_reserve_slot_manual_transfer_and_rank_assignment",
+      "status": "passed",
+      "ms": 444.65
+    },
+    {
+      "test": "__main__.FullSrs.test_12_balance_warning_precedes_first_lesson_and_access_recovers",
+      "status": "passed",
+      "ms": 29229.39
+    },
+    {
+      "test": "__main__.FullSrs.test_13_certificate_maximum_length_names_keep_full_unicode_text",
+      "status": "passed",
+      "ms": 401.62
+    }
+  ],
+  "assessmentRuns": [
+    {
+      "kind": "Entry",
+      "questions": 20,
+      "score": 47
+    },
+    {
+      "kind": "LevelUp",
+      "questions": 5,
+      "score": 69
+    },
+    {
+      "kind": "Exit",
+      "questions": 20,
+      "score": 90
+    }
+  ]
+}

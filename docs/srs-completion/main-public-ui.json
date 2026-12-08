@@ -1,0 +1,210 @@
+{
+  "root_group": {
+    "name": "",
+    "path": "",
+    "id": "d41d8cd98f00b204e9800998ecf8427e",
+    "groups": [],
+    "checks": [
+      {
+        "fails": 0,
+        "name": "main-home fits desktop",
+        "path": "::main-home fits desktop",
+        "id": "980bbe46b933820169751c71f70047c5",
+        "passes": 1
+      },
+      {
+        "id": "adee0722e2246050999d9ca3d8454d3d",
+        "passes": 1,
+        "fails": 0,
+        "name": "Three main group tariff comparisons",
+        "path": "::Three main group tariff comparisons"
+      },
+      {
+        "passes": 1,
+        "fails": 0,
+        "name": "main-courses fits desktop",
+        "path": "::main-courses fits desktop",
+        "id": "a3931ce32d2e5d5bba2bbde4cd8a20fe"
+      },
+      {
+        "id": "f606da9ae54ebf4e1d0efefd13f6d334",
+        "passes": 1,
+        "fails": 0,
+        "name": "main-teachers fits desktop",
+        "path": "::main-teachers fits desktop"
+      }
+    ]
+  },
+  "options": {
+    "summaryTrendStats": [
+      "avg",
+      "min",
+      "med",
+      "max",
+      "p(90)",
+      "p(95)"
+    ],
+    "summaryTimeUnit": "",
+    "noColor": true
+  },
+  "state": {
+    "isStdErrTTY": false,
+    "testRunDurationMs": 3899.7859,
+    "isStdOutTTY": false
+  },
+  "metrics": {
+    "browser_data_sent": {
+      "contains": "data",
+      "values": {
+        "count": 13257,
+        "rate": 3399.4173885289447
+      },
+      "type": "counter"
+    },
+    "browser_web_vital_lcp": {
+      "contains": "time",
+      "values": {
+        "p(95)": 1047.1999999999998,
+        "avg": 546.6666666666666,
+        "min": 160,
+        "med": 356,
+        "max": 1124,
+        "p(90)": 970.4000000000001
+      },
+      "type": "trend"
+    },
+    "browser_web_vital_fcp": {
+      "type": "trend",
+      "contains": "time",
+      "values": {
+        "p(90)": 931.2,
+        "p(95)": 1027.6,
+        "avg": 457.3333333333333,
+        "min": 88,
+        "med": 160,
+        "max": 1124
+      }
+    },
+    "browser_web_vital_cls": {
+      "contains": "default",
+      "values": {
+        "avg": 0.02480291452918033,
+        "min": 0,
+        "med": 0.0144066431492935,
+        "max": 0.06000210043824749,
+        "p(90)": 0.050883008980456695,
+        "p(95)": 0.05544255470935209
+      },
+      "type": "trend"
+    },
+    "iteration_duration": {
+      "type": "trend",
+      "contains": "time",
+      "values": {
+        "avg": 2880.0939,
+        "min": 2880.0939,
+        "med": 2880.0939,
+        "max": 2880.0939,
+        "p(90)": 2880.0939,
+        "p(95)": 2880.0939
+      }
+    },
+    "iterations": {
+      "type": "counter",
+      "contains": "default",
+      "values": {
+        "count": 1,
+        "rate": 0.25642433344866444
+      }
+    },
+    "vus": {
+      "contains": "default",
+      "values": {
+        "value": 1,
+        "min": 1,
+        "max": 1
+      },
+      "type": "gauge"
+    },
+    "browser_http_req_failed": {
+      "type": "rate",
+      "contains": "default",
+      "values": {
+        "rate": 0.024390243902439025,
+        "passes": 1,
+        "fails": 40
+      }
+    },
+    "data_received": {
+      "type": "counter",
+      "contains": "data",
+      "values": {
+        "count": 0,
+        "rate": 0
+      }
+    },
+    "browser_web_vital_ttfb": {
+      "type": "trend",
+      "contains": "time",
+      "values": {
+        "max": 77.20000000018626,
+        "p(90)": 63.080000000260775,
+        "p(95)": 70.14000000022351,
+        "avg": 29.833333333643775,
+        "min": 5.7000000001862645,
+        "med": 6.6000000005587935
+      }
+    },
+    "browser_data_received": {
+      "type": "counter",
+      "contains": "data",
+      "values": {
+        "count": 2807987,
+        "rate": 720036.194807515
+      }
+    },
+    "data_sent": {
+      "type": "counter",
+      "contains": "data",
+      "values": {
+        "count": 0,
+        "rate": 0
+      }
+    },
+    "browser_http_req_duration": {
+      "type": "trend",
+      "contains": "time",
+      "values": {
+        "avg": 51.38975597560978,
+        "min": 0.039,
+        "med": 6.781,
+        "max": 258.440001,
+        "p(90)": 164.590001,
+        "p(95)": 227.945
+      }
+    },
+    "checks": {
+      "type": "rate",
+      "contains": "default",
+      "values": {
+        "rate": 1,
+        "passes": 4,
+        "fails": 0
+      },
+      "thresholds": {
+        "rate==1": {
+          "ok": true
+        }
+      }
+    },
+    "vus_max": {
+      "type": "gauge",
+      "contains": "default",
+      "values": {
+        "min": 1,
+        "max": 1,
+        "value": 1
+      }
+    }
+  }
+}

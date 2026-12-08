@@ -36,9 +36,11 @@ public sealed class IntegrationService(MathHubDbContext db, IClock clock)
         var teacher = await Teacher(actor, ct);
         return await db.Lessons.SingleOrDefaultAsync(x => x.Id == id && x.TeacherId == teacher.Id, ct) ?? throw Error("Заняття вашої групи не знайдено.", ErrorKind.Forbidden);
     }
-    public async Task<EnrollmentRow> Access(Guid student, Guid group, CancellationToken ct)
+    public async Task<EnrollmentRow> Access(Guid student, Guid group, CancellationToken ct, DateTimeOffset? lessonAt = null)
     {
-        var e = await db.Enrollments.SingleOrDefaultAsync(x => x.StudentId == student && x.GroupId == group && x.Status == "Active", ct) ?? throw Error("Потрібен активний запис на курс.", ErrorKind.Forbidden);
+        var e = await db.Enrollments.Where(x=>x.StudentId==student && x.GroupId==group && (x.Status=="Active" || x.Status=="Left")).OrderByDescending(x=>x.CreatedAt).FirstOrDefaultAsync(ct) ?? throw Error("Потрібен запис на курс.",ErrorKind.Forbidden);
+        if(e.Status!="Active" && !await db.Enrollments.AnyAsync(x=>x.StudentId==student && x.CourseId==e.CourseId && x.Status=="Active",ct))throw Error("Потрібен активний доступ до курсу.",ErrorKind.Forbidden);
+        if(e.Status=="Left" && lessonAt.HasValue && (!e.LeftAt.HasValue || lessonAt.Value>e.LeftAt.Value))throw Error("Заняття відбулося після вашого переходу в іншу групу.",ErrorKind.Forbidden);
         var u = await db.Accounts.AsNoTracking().SingleAsync(x => x.Id == student, ct);
         if (u.LowBalanceSince <= Now.AddDays(-7) && u.Balance < e.PriceSnapshot) throw Error("Пільговий період завершено. Поповніть навчальний баланс.", ErrorKind.Forbidden);
         return e;

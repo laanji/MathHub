@@ -98,5 +98,10 @@
     "title": "Банк завдань з математики | MathHub",
     "description": "Керування діагностичними завданнями та варіантами відповідей.",
     "indexable": false
+  },
+  "/certificate": {
+    "title": "Перевірка сертифіката | MathHub",
+    "description": "Перевірте код і результат сертифіката MathHub.",
+    "indexable": false
   }
 }

@@ -1,3 +1,6 @@
+import { SchoolProgress } from "./SchoolProgress";
+import { IndividualControls } from "./IndividualControls";
+import { CancellationExceptions } from "./SchoolStaff";
 import { DailyTask } from "../assessment/DailyTask";
 import { systemText } from "../../lib/labels";
 import { useEffect, useState, type FormEvent, type ReactNode } from "react";
@@ -5,6 +8,9 @@ import { api, logout, download } from "../../lib/api";
 import type { Account, Child } from "../../lib/types";
 
 export type Lesson = {
+  format: "Group" | "Individual";
+  studyMode: "Online" | "Offline";
+  location: string;
   id: string;
   groupId: string;
   title: string;
@@ -53,6 +59,8 @@ export const state: Record<string, string> = {
   TopUp: "Поповнення",
   Lesson: "Оплата заняття",
   Refund: "Повернення",
+  LateCancellation: "Пізнє скасування",
+  CancellationRefund: "Повернення за винятком",
 };
 export function useResource<T>(path: string) {
   const [data, setData] = useState<T | null>(null);
@@ -345,7 +353,6 @@ export function LearningPage({
       {r.data && (
         <>
           <section className="workspace-summary">
-            <span className="eyebrow">ВАШ НАВЧАЛЬНИЙ ПРОСТІР</span>
             <h2>Розклад, практика й результат</h2>
             <p>
               Серія активності: <strong>{r.data.streak} дн.</strong> · Час
@@ -356,8 +363,8 @@ export function LearningPage({
           <h2>Заняття</h2>
           {!r.data.lessons.length && (
             <p className="empty-state">
-              Після формування групи викладач додасть сюди розклад. До старту
-              потрібно щонайменше 3 підтверджені учні.
+              Після підтвердження запису та формування групи викладач додасть
+              розклад. Індивідуальні заняття доступні без очікування мінігрупи.
             </p>
           )}
           <div className="lesson-grid">
@@ -365,6 +372,16 @@ export function LearningPage({
               <article className="panel" key={l.id}>
                 <span className="status">{state[l.status]}</span>
                 <h3>{l.title}</h3>
+                {l.location && <p>Місце заняття: {l.location}</p>}
+                {l.format === "Individual" &&
+                  l.status === "Scheduled" &&
+                  new Date(l.startsAt).getTime() > Date.now() && (
+                    <IndividualControls
+                      lesson={l}
+                      student={student}
+                      onChanged={r.load}
+                    />
+                  )}
                 <p>
                   {date(l.startsAt)} · {l.durationMinutes} хв
                 </p>
@@ -411,8 +428,8 @@ export function LearningPage({
           )}
           {r.data.homework.map((h) => (
             <article className="panel homework-card" key={h.id}>
-              <span className="eyebrow">ДО {date(h.dueAt)}</span>
               <h3>{h.title}</h3>
+              <p className="homework-deadline">Здати до {date(h.dueAt)}</p>
               <p className="preserve-lines">{h.description}</p>
               {h.materialUrl && (
                 <a href={h.materialUrl} target="_blank" rel="noreferrer">
@@ -499,7 +516,6 @@ export function WalletPage({
       {r.data && (
         <>
           <section className="workspace-summary">
-            <span className="eyebrow">НАВЧАЛЬНИЙ БАЛАНС</span>
             <h2>{r.data.balance.toLocaleString("uk-UA")} грн</h2>
             <p>
               Тестові кошти для навчального сценарію. Банківська картка не
@@ -602,6 +618,7 @@ export function ProgressPage({
   }>("/portal/students/" + student + "/progress");
   return (
     <>
+      <SchoolProgress key={student} student={student} readOnly={readOnly} />
       <Messages {...r} />
       {r.data && (
         <>
@@ -615,7 +632,7 @@ export function ProgressPage({
           {!readOnly && (
             <DailyTask mode="progress" onStreakChange={setDailyStreak} />
           )}
-          <h2>Теми останньої діагностики</h2>
+          <h2>Теми останнього тесту</h2>
           <p>
             Орієнтир за відповідями: від 70% правильних — засвоєно у межах цього
             тесту.
@@ -642,15 +659,6 @@ export function ProgressPage({
               </tbody>
             </table>
           </div>
-          <h2>Історія рейтингу знань</h2>
-          {r.data.history.map((t) => (
-            <p key={t.id}>
-              {date(t.completedAt)} — <b>{t.score}/100</b>
-            </p>
-          ))}
-          {!r.data.history.length && (
-            <p>Пройдіть діагностику, щоб побачити результат.</p>
-          )}
         </>
       )}
     </>
@@ -719,6 +727,7 @@ export function SupportPage({ account }: { account: Account }) {
   }>("/portal/tickets");
   return (
     <>
+      {staff && <CancellationExceptions />}
       <Messages {...r} />
       {!staff && (
         <details className="panel">

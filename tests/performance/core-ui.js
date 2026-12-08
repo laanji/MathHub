@@ -40,7 +40,7 @@ export default async function(){
    await layout(page,'Bank fits viewport '+viewport.width);
    if(i===0){await page.evaluate(()=>window.scrollTo(0,0));await page.screenshot({path:__ENV.SCREENS+'/bank.png',fullPage:false});}
    await page.goto(f.baseUrl+'/management',{waitUntil:'load'});
-   await page.getByRole('button',{name:'Вікові когорти',exact:true}).click();
+   await page.getByRole('button',{name:'Правила й перевірки',exact:true}).click();
    await page.locator('.cohort-row input').first().waitFor({state:'visible'});
    assert('Cohort forms visible '+viewport.width,await page.locator('.cohort-row').count()>0);
    if(i===0){await page.getByRole('button',{name:'Зберегти когорти',exact:true}).click();await page.locator('.cohort-settings [role="status"].notice').waitFor({state:'visible'});assert('Cohort save through UI',true);}

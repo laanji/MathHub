@@ -8,7 +8,7 @@ LOCK TABLE identity.users, identity.parent_links, identity.auth_sessions,
  billing.demo_checkouts, billing.ledger, learning.teachers, learning.attendance,
  learning.submissions, learning.uploads, notifications.notices, notifications.mail_outbox,
  gamification.activities, gamification.daily_answers, support.tickets,
- support.messages, platform.request_receipts, platform.audit IN EXCLUSIVE MODE;
+ support.messages, platform.request_receipts, platform.audit, assessment.certificates, learning.module_participants, learning.reviews, learning.teacher_documents, gamification.league_profiles IN EXCLUSIVE MODE;
 CREATE TEMP TABLE reset_users ON COMMIT DROP AS
  SELECT id, email FROM identity.users WHERE lower(email) <> lower(:'admin_email')
  AND (:'email_filter' = '' OR lower(email) = lower(:'email_filter'));
@@ -21,6 +21,12 @@ DELETE FROM identity.parent_links WHERE child_id IN (SELECT id FROM reset_users)
 DELETE FROM identity.account_tokens WHERE user_id IN (SELECT id FROM reset_users);
 DELETE FROM identity.refresh_tokens WHERE session_id IN (SELECT id FROM identity.auth_sessions WHERE user_id IN (SELECT id FROM reset_users));
 DELETE FROM identity.auth_sessions WHERE user_id IN (SELECT id FROM reset_users);
+DELETE FROM assessment.certificates WHERE student_id IN (SELECT id FROM reset_users);
+DELETE FROM learning.module_participants WHERE student_id IN (SELECT id FROM reset_users);
+DELETE FROM learning.reviews WHERE student_id IN (SELECT id FROM reset_users) OR author_id IN (SELECT id FROM reset_users);
+DELETE FROM gamification.league_profiles WHERE student_id IN (SELECT id FROM reset_users);
+UPDATE gamification.league_profiles SET opt_in=false, parent_consent=false WHERE changed_by IN (SELECT id FROM reset_users);
+DELETE FROM learning.teacher_documents WHERE upload_id IN (SELECT id FROM learning.uploads WHERE owner_id IN (SELECT id FROM reset_users));
 DELETE FROM assessment.test_answers WHERE test_id IN (SELECT id FROM reset_tests);
 DELETE FROM assessment.tests WHERE id IN (SELECT id FROM reset_tests);
 DELETE FROM billing.payments WHERE enrollment_id IN (SELECT id FROM reset_enrollments) OR student_id IN (SELECT id FROM reset_users);

@@ -2,6 +2,9 @@ namespace MathHub.Infrastructure.Persistence;
 
 public sealed class LessonRow
 {
+    public string Format { get; set; } = "Group";
+    public string StudyMode { get; set; } = "Online";
+    public string Location { get; set; } = "";
     public Guid Id { get; set; } = Guid.NewGuid();
     public Guid GroupId { get; set; }
     public Guid TeacherId { get; set; }

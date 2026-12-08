@@ -12,7 +12,7 @@ public static class CatalogEndpoints
     public static void MapCatalog(this WebApplication app)
     {
         app.MapGet("/api/teachers", async (MathHubDbContext db, CancellationToken ct) =>
-            await db.Teachers.AsNoTracking().Where(t => t.Active && t.Verified).OrderBy(t => t.DisplayName).Select(t => new { t.Id, t.DisplayName, t.Subject, t.Bio, t.PhotoPath, t.IsPlaceholder }).ToListAsync(ct));
+            await db.Teachers.AsNoTracking().Where(t => t.Active && t.Verified).OrderBy(t => t.DisplayName).Select(t => new { t.Id, t.DisplayName, t.Subject, t.Bio, t.PhotoPath, t.IsPlaceholder, t.Experience, t.IndividualPrice, ranks = System.Text.Json.JsonSerializer.Deserialize<string[]>(t.RankCodesJson,(System.Text.Json.JsonSerializerOptions?)null), rating = db.TeacherReviews.Where(r=>r.TeacherId==t.Id && !r.Hidden).Average(r=>(double?)r.Rating), reviewCount = db.TeacherReviews.Count(r=>r.TeacherId==t.Id && !r.Hidden) }).ToListAsync(ct));
         var billing = app.MapGroup("/api/billing").RequireAuthorization();
         billing.MapGet("/payments", async (HttpContext c, MathHubDbContext db, CancellationToken ct) => {
             c.Response.Headers.CacheControl = "no-store";

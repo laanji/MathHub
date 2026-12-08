@@ -9,8 +9,8 @@ public sealed class Enrollment
     public DateTimeOffset ReservedUntil { get; private set; }
     public EnrollmentStatus Status { get; private set; } = EnrollmentStatus.Reserved;
     private Enrollment() { }
-    internal Enrollment(Guid studentId, int score, decimal price, DateTimeOffset now)
-    { StudentId = studentId; ScoreAtEntry = score; PriceSnapshot = price; ReservedUntil = now.AddMinutes(15); }
+    internal Enrollment(Guid studentId, int score, decimal price, DateTimeOffset now, int reservationMinutes = 15)
+    { if(reservationMinutes is <1 or >120) throw new ArgumentOutOfRangeException(nameof(reservationMinutes)); StudentId = studentId; ScoreAtEntry = score; PriceSnapshot = price; ReservedUntil = now.AddMinutes(reservationMinutes); }
     public static Enrollment Restore(Guid id, Guid studentId, int score, decimal price, DateTimeOffset reservedUntil, EnrollmentStatus status)
         => new() { Id = id, StudentId = studentId, ScoreAtEntry = score, PriceSnapshot = price, ReservedUntil = reservedUntil, Status = status };
     public bool OccupiesSeat(DateTimeOffset now) => Status == EnrollmentStatus.Active || Status == EnrollmentStatus.Reserved && ReservedUntil > now;

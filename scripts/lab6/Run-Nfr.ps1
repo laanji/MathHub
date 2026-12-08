@@ -25,7 +25,7 @@ try {
  if($LASTEXITCODE -ne 0){throw 'Fixture preparation failed.'}
  $env:FIXTURES=Join-Path $local 'k6-fixtures.json'
  & $K6Path version | Set-Content -LiteralPath (Join-Path $local 'k6-version.txt') -Encoding UTF8
- foreach($profile in @('catalog','low','high','daily')){
+ foreach($profile in @('catalog','low','high','daily','exit')){
   $env:PROFILE=$profile;$env:RESULT=Join-Path $local ('k6-'+$profile+'.json')
   & $K6Path run --quiet --no-usage-report tests/performance/nfr-load.js 2>&1 | Tee-Object -FilePath (Join-Path $local ('k6-'+$profile+'.log'))
   if($LASTEXITCODE -ne 0){$failed+=$profile}

@@ -32,6 +32,17 @@ export function Landing({
           setCourses(
             items
               .filter((c) => !/демонстрац|тестов|перевірк/i.test(c.title))
+              .sort(
+                (a, b) =>
+                  Number(
+                    b.format === "Group" &&
+                      (b.comparisonPrice ?? 0) > b.pricePerLesson,
+                  ) -
+                    Number(
+                      a.format === "Group" &&
+                        (a.comparisonPrice ?? 0) > a.pricePerLesson,
+                    ) || a.pricePerLesson - b.pricePerLesson,
+              )
               .slice(0, 3),
           );
       })
@@ -47,9 +58,6 @@ export function Landing({
       <main className="landing-home">
         <section className="hero hero-refined">
           <div className="hero-copy">
-            <div className="hero-badge">
-              Для учнів будь-якого рівня, класу й віку
-            </div>
             <h1>
               Математика
               <br />у <span>своєму</span>
@@ -107,10 +115,16 @@ export function Landing({
                 <h3>{c.title}</h3>
                 <p className="offer-description">{c.description}</p>
                 <ul className="offer-facts">
-                  <li>Онлайн</li>
-                  <li>3–5 учнів</li>
+                  <li>{c.studyMode === "Offline" ? "Очно" : "Онлайн"}</li>
+                  <li>
+                    {c.format === "Individual" ? "Індивідуально" : "3–5 учнів"}
+                  </li>
                 </ul>
-                <CoursePrice pricePerLesson={c.pricePerLesson} />
+                <CoursePrice
+                  pricePerLesson={c.pricePerLesson}
+                  comparisonPrice={c.comparisonPrice ?? undefined}
+                  individual={c.format === "Individual"}
+                />
                 <a
                   className="button primary offer-cta"
                   href={"/courses?context=" + encodeURIComponent(c.context)}

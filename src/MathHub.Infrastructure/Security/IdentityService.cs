@@ -91,7 +91,7 @@ public sealed class IdentityService(MathHubDbContext db, JwtSettings settings, I
     public async Task<AccountView> GetAccountAsync(Guid userId, CancellationToken ct)
     {
         var u = await db.Accounts.AsNoTracking().SingleAsync(u => u.Id == userId, ct); var rank = u.MathScore is int score ? RankResolver.Resolve(new(score)) : null;
-        return new(u.Id, u.Email, u.DisplayName, u.Role, u.BirthDate, u.MathScore, rank?.Name, rank?.SubRank);
+        return new(u.Id, u.Email, u.DisplayName, u.Role, u.BirthDate, u.MathScore, rank?.Name, rank?.SubRank,u.LastTestAt);
     }
     public async Task<IReadOnlyList<ChildView>> GetChildrenAsync(Guid parentId, CancellationToken ct)
     {

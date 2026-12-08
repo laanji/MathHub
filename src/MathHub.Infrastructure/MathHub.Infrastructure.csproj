@@ -1,5 +1,7 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <ItemGroup>
+    <EmbeddedResource Include="Assessment/Resources/GolosText-Regular.ttf" />
+    <EmbeddedResource Include="Assessment/Resources/GolosText-Regular.json" />
     <FrameworkReference Include="Microsoft.AspNetCore.App" />
     <ProjectReference Include="../MathHub.SharedKernel/MathHub.SharedKernel.csproj" />
     <ProjectReference Include="../Modules/Identity/MathHub.Modules.Identity.csproj" />

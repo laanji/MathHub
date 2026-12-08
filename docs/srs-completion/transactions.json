@@ -1,0 +1,57 @@
+{
+  "checkedAt": "2026-12-08T11:29:53.000552+00:00",
+  "count": 10,
+  "passed": 10,
+  "records": [
+    {
+      "test": "__main__.Transactions.test_01_twelve_concurrent_reserves_never_overfill",
+      "status": "passed",
+      "ms": 416.36
+    },
+    {
+      "test": "__main__.Transactions.test_02_duplicate_student_reserve_is_atomic",
+      "status": "passed",
+      "ms": 37.28
+    },
+    {
+      "test": "__main__.Transactions.test_03_same_request_key_returns_same_reservation",
+      "status": "passed",
+      "ms": 27.76
+    },
+    {
+      "test": "__main__.Transactions.test_04_concurrent_wallet_replay_credits_once",
+      "status": "passed",
+      "ms": 215.81
+    },
+    {
+      "test": "__main__.Transactions.test_05_expired_reserve_cannot_be_paid",
+      "status": "passed",
+      "ms": 309.15
+    },
+    {
+      "test": "__main__.Transactions.test_06_waiting_consent_after_seven_days",
+      "status": "passed",
+      "ms": 216.63
+    },
+    {
+      "test": "__main__.Transactions.test_07_retake_allowed_after_thirty_days",
+      "status": "passed",
+      "ms": 113.62
+    },
+    {
+      "test": "__main__.Transactions.test_08_grace_period_blocks_materials_but_not_schedule",
+      "status": "passed",
+      "ms": 292.54
+    },
+    {
+      "test": "__main__.Transactions.test_09_teacher_grade_out_of_range_rejected",
+      "status": "passed",
+      "ms": 31.12
+    },
+    {
+      "test": "__main__.Transactions.test_10_database_constraints_reject_invalid_score",
+      "status": "passed",
+      "ms": 162.28
+    }
+  ]
+}

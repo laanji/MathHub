@@ -83,6 +83,13 @@ admin.call('/management/invitations','POST',{'email':teacher_email,'displayName'
 teacher=Client();teacher.call('/auth/access','POST',{'token':mail(teacher_email,'Invite'),'password':password},204);teacher.login(teacher_email)
 profile=next(t for t in admin.call('/management/overview')['teachers'] if t['userId']==teacher.id)
 teacher.call('/teacher/overview',status=403)
+import base64
+qualification_png=base64.b64decode('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVQIHWP4z8DwHwAFgAI/ScLbtAAAAABJRU5ErkJggg==')
+qualification_upload=teacher.call('/learning/files','POST',{'name':'synthetic-qualification.png','base64':base64.b64encode(qualification_png).decode()})
+teacher.call('/school/teacher/documents','POST',{'uploadId':qualification_upload['id'],'title':'Синтетичний документ для автоматичної перевірки'},204)
+qualification_document=next(d for d in admin.call('/school/management/overview')['documents'] if d['uploadId']==qualification_upload['id'])
+admin.call('/school/management/documents/'+qualification_document['id'],'PUT',{'accepted':True,'reason':'Автоматичний тест перевірки документа; не реальна кваліфікація.'},204)
+
 admin.call('/management/teachers/'+profile['id'],'PUT',{'verified':True,'active':True,'qualification':'Тестова перевірка функції; не реальна кваліфікація.'},204)
 admin.call('/management/groups/'+enrollments[0]['groupId']+'/teacher','PUT',{'teacherId':profile['id']},204)
 check('Teacher invitation, verification gate and group assignment')

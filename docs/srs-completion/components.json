@@ -1,0 +1,177 @@
+{
+  "checkedAt": "2026-12-08T11:29:46.922507+00:00",
+  "count": 34,
+  "passed": 34,
+  "records": [
+    {
+      "test": "__main__.Components.test_admin_archive_with_scheduled_lesson_rejected",
+      "status": "passed",
+      "ms": 20.2
+    },
+    {
+      "test": "__main__.Components.test_admin_course_validation",
+      "status": "passed",
+      "ms": 26.79
+    },
+    {
+      "test": "__main__.Components.test_anonymous_private_endpoints_denied",
+      "status": "passed",
+      "ms": 75.27
+    },
+    {
+      "test": "__main__.Components.test_api_account_not_cached",
+      "status": "passed",
+      "ms": 17.27
+    },
+    {
+      "test": "__main__.Components.test_child_cannot_pay_own_wallet",
+      "status": "passed",
+      "ms": 111.38
+    },
+    {
+      "test": "__main__.Components.test_cross_origin_mutation_denied",
+      "status": "passed",
+      "ms": 5.57
+    },
+    {
+      "test": "__main__.Components.test_daily_replay_does_not_rewrite_result",
+      "status": "passed",
+      "ms": 119.94
+    },
+    {
+      "test": "__main__.Components.test_declined_payment_does_not_change_balance",
+      "status": "passed",
+      "ms": 91.57
+    },
+    {
+      "test": "__main__.Components.test_docx_trailing_invalid_xml_rejected_at_api",
+      "status": "passed",
+      "ms": 7.74
+    },
+    {
+      "test": "__main__.Components.test_fake_extension_and_invalid_base64_rejected",
+      "status": "passed",
+      "ms": 44.08
+    },
+    {
+      "test": "__main__.Components.test_foreign_learning_and_wallet_denied",
+      "status": "passed",
+      "ms": 24.69
+    },
+    {
+      "test": "__main__.Components.test_foreign_test_not_found",
+      "status": "passed",
+      "ms": 36.72
+    },
+    {
+      "test": "__main__.Components.test_guest_practice_is_server_scored",
+      "status": "passed",
+      "ms": 37.79
+    },
+    {
+      "test": "__main__.Components.test_health_json_and_real_database",
+      "status": "passed",
+      "ms": 20.24
+    },
+    {
+      "test": "__main__.Components.test_malformed_json_is_safe",
+      "status": "passed",
+      "ms": 33.29
+    },
+    {
+      "test": "__main__.Components.test_markup_stored_as_data",
+      "status": "passed",
+      "ms": 31.89
+    },
+    {
+      "test": "__main__.Components.test_missing_request_id_rejected",
+      "status": "passed",
+      "ms": 29.47
+    },
+    {
+      "test": "__main__.Components.test_page_metadata_no_tokens_in_canonical",
+      "status": "passed",
+      "ms": 104.25
+    },
+    {
+      "test": "__main__.Components.test_parent_can_only_read_linked_child",
+      "status": "passed",
+      "ms": 16.59
+    },
+    {
+      "test": "__main__.Components.test_private_files_not_served",
+      "status": "passed",
+      "ms": 23.29
+    },
+    {
+      "test": "__main__.Components.test_private_upload_requires_owner",
+      "status": "passed",
+      "ms": 43.93
+    },
+    {
+      "test": "__main__.Components.test_public_catalog_hides_answer_keys",
+      "status": "passed",
+      "ms": 22.04
+    },
+    {
+      "test": "__main__.Components.test_retake_before_thirty_days_denied",
+      "status": "passed",
+      "ms": 28.31
+    },
+    {
+      "test": "__main__.Components.test_security_headers",
+      "status": "passed",
+      "ms": 5.93
+    },
+    {
+      "test": "__main__.Components.test_student_cannot_be_staff",
+      "status": "passed",
+      "ms": 37.69
+    },
+    {
+      "test": "__main__.Components.test_support_cannot_manage_groups",
+      "status": "passed",
+      "ms": 6.14
+    },
+    {
+      "test": "__main__.Components.test_support_sees_profile_and_not_password_hash",
+      "status": "passed",
+      "ms": 9.8
+    },
+    {
+      "test": "__main__.Components.test_teacher_cannot_manage_catalog",
+      "status": "passed",
+      "ms": 29.66
+    },
+    {
+      "test": "__main__.Components.test_ten_megabyte_limit",
+      "status": "passed",
+      "ms": 271.65
+    },
+    {
+      "test": "__main__.Components.test_unknown_context_rejected",
+      "status": "passed",
+      "ms": 7.4
+    },
+    {
+      "test": "__main__.Components.test_unknown_json_property_rejected",
+      "status": "passed",
+      "ms": 6.39
+    },
+    {
+      "test": "__main__.Components.test_unknown_page_is_404",
+      "status": "passed",
+      "ms": 6.07
+    },
+    {
+      "test": "__main__.Components.test_verified_teacher_has_own_overview",
+      "status": "passed",
+      "ms": 49.77
+    },
+    {
+      "test": "__main__.Components.test_wallet_rejects_bad_precision_limits_and_scenario",
+      "status": "passed",
+      "ms": 67.71
+    }
+  ]
+}

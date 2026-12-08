@@ -7,11 +7,11 @@ using MathHub.Modules.Billing.Application;
 using MathHub.Modules.Groups.Application;
 using MathHub.SharedKernel.Application;
 namespace MathHub.Infrastructure.Groups;
-public sealed class EnrollmentService(MathHubDbContext db, EfGroupRepository repository, IGroupMatchingStrategy matcher, IPaymentGateway gateway, IClock clock, IntegrationService rules, CohortSettingsService cohorts) : IEnrollmentService
+public sealed class EnrollmentService(MathHubDbContext db, EfGroupRepository repository, IGroupMatchingStrategy matcher, IPaymentGateway gateway, IClock clock, IntegrationService rules, CohortSettingsService cohorts, SchoolSettingsService settings) : IEnrollmentService
 {
     private static RequestRejectedException Fail(ErrorKind kind, string code, string message) => new(kind, code, message);
     public async Task<IReadOnlyList<CourseView>> GetCoursesAsync(CancellationToken ct)
-    { var rows = await db.Courses.AsNoTracking().Where(c => c.Active).OrderBy(c => c.PricePerLesson).ToListAsync(ct); return rows.Select(c => new CourseView(c.Id, c.Title, c.Description, c.Context, c.PricePerLesson, JsonSerializer.Deserialize<string[]>(c.SlotsJson)!)).ToList(); }
+    { var rows = await db.Courses.AsNoTracking().Where(c => c.Active).OrderBy(c => c.PricePerLesson).ToListAsync(ct); return rows.Select(c => new CourseView(c.Id, c.Title, c.Description, c.Context, c.PricePerLesson, JsonSerializer.Deserialize<string[]>(c.SlotsJson)!,c.TeacherId,c.Format,c.StudyMode,c.WeeklyLessons,c.Purpose,c.MinAge,c.MaxAge,c.ComparisonPrice,c.Location)).ToList(); }
     public async Task<IReadOnlyList<EnrollmentView>> GetMineAsync(Guid studentId, CancellationToken ct)
     {
         var items = await db.Enrollments.AsNoTracking().Where(e => e.StudentId == studentId).OrderByDescending(e => e.CreatedAt).ToListAsync(ct); var views = new List<EnrollmentView>();
@@ -36,6 +36,14 @@ public sealed class EnrollmentService(MathHubDbContext db, EfGroupRepository rep
         if (user.MathScore is not int score) throw Fail(ErrorKind.Conflict, "score.required", "Спочатку завершіть діагностику.");
         var course = await LockCourseAsync(command.CourseId, ct);
         if (!course.Active || !JsonSerializer.Deserialize<string[]>(course.SlotsJson)!.Contains(command.Slot)) throw Fail(ErrorKind.Validation, "course.slot", "Оберіть доступний розклад курсу.");
+        var age=IdentityService.Age(user.BirthDate,clock.UtcNow);
+        if(age<course.MinAge || age>course.MaxAge)throw Fail(ErrorKind.Validation,"course.age","Курс не відповідає віковому діапазону учня.");
+        if(course.TeacherId.HasValue)
+        {
+            var teacher=await db.Teachers.SingleAsync(t=>t.Id==course.TeacherId,ct);
+            var slots=JsonSerializer.Deserialize<string[]>(teacher.AvailabilityJson)!;
+            if(!teacher.Active || !teacher.Verified || slots.Length>0 && !slots.Contains(command.Slot))throw Fail(ErrorKind.Conflict,"teacher.slot","Викладач недоступний у цьому слоті.");
+        }
         // Same student lock is used by every enrollment mutation, including expiry and confirmation.
         await db.Enrollments.Where(e => e.StudentId == studentId && e.Status == "Reserved" && e.ReservedUntil <= clock.UtcNow).ExecuteUpdateAsync(e => e.SetProperty(x => x.Status, "Expired"), ct);
         if (await repository.HasActiveCourseEnrollmentAsync(studentId, course.Id, ct)) throw Fail(ErrorKind.Conflict, "course.duplicate", "У вас уже є активний запис або резерв на цей курс.");
@@ -45,12 +53,12 @@ public sealed class EnrollmentService(MathHubDbContext db, EfGroupRepository rep
         var selected = matcher.Select(domains, new(course.Id, cohort, score), clock.UtcNow);
         if (selected is null)
         {
-            var row = new GroupRow { CourseId = course.Id, CohortDefinitionId = definition.Id, AgeCohort = cohort, Slot = command.Slot, CreatedAt = clock.UtcNow }; db.Groups.Add(row); await db.SaveChangesAsync(ct);
+            var row = new GroupRow { CourseId = course.Id, CohortDefinitionId = definition.Id, AgeCohort = cohort, Slot = command.Slot, TeacherId = course.TeacherId, CreatedAt = clock.UtcNow }; db.Groups.Add(row); await db.SaveChangesAsync(ct);
             selected = await repository.GetForUpdateAsync(row.Id, ct);
         }
         else selected = await repository.GetForUpdateAsync(selected.Id, ct);
         selected!.ExpireReservations(clock.UtcNow);
-        var enrollment = selected.Reserve(studentId, score, course.PricePerLesson, clock.UtcNow);
+        var enrollment = selected.Reserve(studentId, score, course.PricePerLesson, clock.UtcNow, (await settings.Get(ct)).ReservationMinutes);
         await repository.SaveAsync(selected, ct);
         var stored = await db.Enrollments.SingleAsync(e => e.Id == enrollment.Id, ct); var view = await ViewAsync(stored, ct);
         Remember(studentId, "reserve", command.RequestId, payload, view); await db.SaveChangesAsync(ct); await tx.CommitAsync(ct); return view;
@@ -75,6 +83,8 @@ public sealed class EnrollmentService(MathHubDbContext db, EfGroupRepository rep
         await repository.SaveAsync(group, ct);
         db.Payments.Add(new PaymentRow { StudentId = studentId, EnrollmentId = enrollmentId, RequestId = requestId, Amount = current.PriceSnapshot, GatewayReference = charge.Reference, CreatedAt = clock.UtcNow, Status = valid ? "Succeeded" : "Refunded" });
         if (valid) {
+            foreach(var module in await db.LearningModules.Where(m=>m.GroupId==current.GroupId && m.Status=="Open").ToListAsync(ct))
+                if(!await db.ModuleParticipants.AnyAsync(p=>p.ModuleId==module.Id && p.StudentId==studentId,ct))db.ModuleParticipants.Add(new(){ModuleId=module.Id,StudentId=studentId,InitialScore=current.ScoreAtEntry});
             var u = await db.Accounts.SingleAsync(x=>x.Id==studentId,ct); u.Balance += current.PriceSnapshot;
             if(u.Balance>=current.PriceSnapshot) u.LowBalanceSince=null;
             db.Ledger.Add(new LedgerRow {StudentId=studentId,ActorId=studentId,RequestId=requestId,Kind="EnrollmentCredit",Amount=current.PriceSnapshot,Description="Передплата першого заняття",CreatedAt=clock.UtcNow});
@@ -97,7 +107,7 @@ public sealed class EnrollmentService(MathHubDbContext db, EfGroupRepository rep
         var course = await db.Courses.AsNoTracking().SingleAsync(c => c.Id == e.CourseId, ct); var g = await db.Groups.AsNoTracking().SingleAsync(g => g.Id == e.GroupId, ct);
         var active = await db.Enrollments.CountAsync(x => x.GroupId == g.Id && x.Status == "Active", ct);
         var occupied = await db.Enrollments.CountAsync(x => x.GroupId == g.Id && (x.Status == "Active" || x.Status == "Reserved" && x.ReservedUntil > clock.UtcNow), ct);
-        var state = g.Archived ? "Archived" : active >= 5 ? "ClosedFull" : active >= 3 ? "Open" : "Forming";
-        return new(e.Id, course.Id, course.Title, g.Id, g.Slot, e.Status == "Reserved" && e.ReservedUntil <= clock.UtcNow ? "Expired" : e.Status, state, active, occupied, e.ScoreAtEntry, e.PriceSnapshot, e.ReservedUntil, g.DeltaLimit);
+        var state = g.Archived ? "Archived" : active >= (course.Format=="Individual"?1:5) ? "ClosedFull" : active >= (course.Format=="Individual"?1:3) ? "Open" : "Forming";
+        return new(e.Id, course.Id, course.Title, g.Id, g.Slot, e.Status == "Reserved" && e.ReservedUntil <= clock.UtcNow ? "Expired" : e.Status, state, active, occupied, e.ScoreAtEntry, e.PriceSnapshot, e.ReservedUntil, g.DeltaLimit, course.Format);
     }
 }

@@ -20,6 +20,10 @@ if(mode === 'catalog') {
     thresholds[`nfr_duration{route:${route}}`] = ['p(95)<=500'];
   });
   thresholds.dropped_iterations=['count==0'];
+} else if(mode === 'exit') {
+  scenarios={exit:{executor:'per-vu-iterations',vus:30,iterations:1,maxDuration:'2m',exec:'diagnostic'}};
+  thresholds.diagnostic_final=['max<=1500'];
+  thresholds.diagnostics_completed=['count==30'];
 } else if(mode === 'daily') {
   scenarios={daily:{executor:'per-vu-iterations',vus:30,iterations:1,maxDuration:'1m',exec:'daily'}};
   thresholds.nfr_duration=['max<=1500'];
@@ -55,8 +59,8 @@ export function catalog() {
 }
 export function diagnostic() {
   errors.add(0);
-  const user=mode==='high'?fixtures.high[exec.vu.idInTest-1]:fixtures.low[exec.scenario.iterationInTest];
-  let test=json(http.post(base+'/api/student/tests',JSON.stringify({context:'starter'}),params(user,'start')),'start');
+  const user=mode==='exit'?fixtures.exit[exec.vu.idInTest-1]:mode==='high'?fixtures.high[exec.vu.idInTest-1]:fixtures.low[exec.scenario.iterationInTest];
+  let test=json(http.post(base+(mode==='exit'?'/api/school/modules/'+fixtures.exitModuleId+'/exit':'/api/student/tests'),JSON.stringify({context:'starter'}),params(user,'start')),'start');
   let count=0;
   while(test.status==='InProgress' && count<20) {
     const q=test.question;

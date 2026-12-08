@@ -1,9 +1,11 @@
+import { CertificateVerification } from "./features/workspace/SchoolProgress";
 import { currentRoute, installNavigation, navigate } from "./lib/router";
 import { pageDefinitions, updatePageMetadata } from "./lib/pageMetadata";
 import { SiteFooter } from "./components/SiteFooter";
 import { SiteHeader } from "./components/SiteHeader";
 import "./site-polish.css";
 import "./core-completion.css";
+import "./srs-experience.css";
 import "./ux-navigation.css";
 import { GuestPractice } from "./features/assessment/GuestPractice";
 import {
@@ -176,6 +178,8 @@ export function App() {
             На головну
           </a>
         </main>
+      ) : page === "/certificate" ? (
+        <CertificateVerification />
       ) : page === "/practice" ? (
         <GuestPractice />
       ) : page === "/access" ? (

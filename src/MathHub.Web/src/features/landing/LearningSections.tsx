@@ -1,3 +1,4 @@
+import { contactLinks } from "../../lib/contacts";
 import { useEffect, useState } from "react";
 import { api } from "../../lib/api";
 import { monthlyCoursePrice } from "../../components/CoursePrice";
@@ -79,10 +80,6 @@ function EquationWalkthrough() {
   const current = solution[step];
   return (
     <div className="equation-visual">
-      <div className="equation-visual-top">
-        <span>Розбір на прикладі</span>
-        <span>Алгебра</span>
-      </div>
       <div className="equation-grid" aria-live="polite" aria-atomic="true">
         <span className="equation-step-title">{current.title}</span>
         <strong>{current.formula}</strong>
@@ -146,13 +143,8 @@ export function LearningExperience() {
     >
       <div className="home-section-heading">
         <div>
-          <span className="home-kicker">Математика, яку розумієш</span>
           <h2 id="learning-format-title">Як проходять заняття</h2>
         </div>
-        <p>
-          Пояснення, практика й підтримка викладача — крок за кроком до
-          самостійного розв’язання.
-        </p>
       </div>
       <div className="home-learning-layout">
         <EquationWalkthrough />
@@ -245,7 +237,6 @@ export function EnrollmentJourney() {
     >
       <div className="home-section-heading">
         <div>
-          <span className="home-kicker">Від першого кроку до заняття</span>
           <h2 id="enrollment-title">Як почати навчання в MathHub</h2>
         </div>
       </div>
@@ -296,7 +287,6 @@ export function LandingTeachers() {
     >
       <div className="home-section-heading">
         <div>
-          <span className="home-kicker">Навчаємося разом</span>
           <h2 id="home-teachers-title">
             Викладачі, які допоможуть розібратися
           </h2>
@@ -464,7 +454,6 @@ export function PracticeInvitation() {
       aria-labelledby="practice-invitation-title"
     >
       <div>
-        <span className="home-kicker">Спробуйте без реєстрації</span>
         <h2 id="practice-invitation-title">Почніть з однієї задачі</h2>
         <p>
           П’ять коротких завдань допоможуть познайомитися з математикою у своєму
@@ -475,7 +464,6 @@ export function PracticeInvitation() {
           <a className="button primary" href="/practice">
             Спробувати 5 завдань
           </a>
-          <span>Безкоштовно · без створення акаунта</span>
         </div>
       </div>
       <GeometryArt />
@@ -565,10 +553,26 @@ export function ContactReservation() {
       aria-labelledby="home-contact-title"
     >
       <h2 id="home-contact-title">Як з нами зв’язатися?</h2>
-      <div
-        className="home-contact-reserved"
-        aria-label="Місце для контактної інформації"
-      />
+      <div className="contact-links">
+        {contactLinks.map(({ label, value, href, icon }) => (
+          <a
+            key={label}
+            className="contact-link"
+            href={href}
+            target={icon === "mail" ? undefined : "_blank"}
+            rel="noopener noreferrer"
+          >
+            <span className="contact-icon" aria-hidden="true">
+              {icon === "mail" ? "@" : icon === "telegram" ? "↗" : "◎"}
+            </span>
+            <span>
+              <strong>{label}</strong>
+              <span>{value}</span>
+            </span>
+            <span aria-hidden="true">↗</span>
+          </a>
+        ))}
+      </div>
     </section>
   );
 }

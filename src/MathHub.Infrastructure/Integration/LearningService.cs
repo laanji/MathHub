@@ -13,8 +13,10 @@ public sealed class LearningService(MathHubDbContext db, IntegrationService rule
     public async Task<object> StudentOverview(Guid actor, Guid student, CancellationToken ct)
     {
         var u = await rules.Student(actor, student, false, ct);
-        var groups = await db.Enrollments.Where(x => x.StudentId == student && x.Status == "Active").Select(x => x.GroupId).ToListAsync(ct);
+        var memberships=await db.Enrollments.AsNoTracking().Where(x=>x.StudentId==student && (x.Status=="Active" || x.Status=="Left")).ToListAsync(ct);
+        var groups=memberships.Select(e=>e.GroupId).Distinct().ToList();
         var lessons = await db.Lessons.AsNoTracking().Where(x => groups.Contains(x.GroupId)).OrderBy(x => x.StartsAt).ToListAsync(ct);
+        lessons=lessons.Where(l=>memberships.Any(e=>e.GroupId==l.GroupId && (e.Status=="Active" || e.LeftAt.HasValue && l.StartsAt<=e.LeftAt.Value))).ToList();
         var allowedGroups = new HashSet<Guid>();
         foreach (var group in groups) { try { await rules.Access(student, group, ct); allowedGroups.Add(group); } catch (RequestRejectedException) { } }
         var ids = lessons.Where(x => allowedGroups.Contains(x.GroupId)).Select(x => x.Id).ToList();
@@ -42,17 +44,19 @@ public sealed class LearningService(MathHubDbContext db, IntegrationService rule
     {
         var t = await rules.Teacher(actor, ct);
         var title = Text(r.Title, 150, "Назва заняття"); var url = Url(r.MeetingUrl);
-        if (url.Length == 0 || r.DurationMinutes is < 15 or > 180 || r.StartsAt < rules.Now.AddMinutes(-5) || r.StartsAt > rules.Now.AddYears(1)) throw Error("Вкажіть майбутню дату, тривалість 15–180 хв і посилання на конференцію.");
+        if (r.DurationMinutes is < 15 or > 180 || r.StartsAt < rules.Now.AddMinutes(-5) || r.StartsAt > rules.Now.AddYears(1)) throw Error("Вкажіть майбутню дату, тривалість 15–180 хв і посилання на конференцію.");
         await using var tx = await db.Database.BeginTransactionAsync(ct);
         await db.Database.ExecuteSqlInterpolatedAsync($"SELECT pg_advisory_xact_lock(610051)", ct);
         var g = await db.Groups.SingleOrDefaultAsync(x => x.Id == r.GroupId && x.TeacherId == t.Id && !x.Archived, ct) ?? throw Error("Групу не призначено вам або її архівовано.", ErrorKind.Forbidden);
-        if (await db.Enrollments.CountAsync(x => x.GroupId == g.Id && x.Status == "Active", ct) < 3) throw Error("Заняття мінігрупи доступні після підтвердження щонайменше 3 учнів.");
+        var course=await db.Courses.SingleAsync(c=>c.Id==g.CourseId,ct);
+        if (await db.Enrollments.CountAsync(x => x.GroupId == g.Id && x.Status == "Active", ct) < (course.Format=="Individual"?1:3)) throw Error("Заняття мінігрупи доступні після підтвердження щонайменше 3 учнів.");
+        if(course.StudyMode=="Online" && url.Length==0)throw Error("Для дистанційного заняття потрібне HTTPS-посилання.");
         MathHub.Modules.Learning.Domain.Lesson.ValidateSchedule(r.StartsAt,r.DurationMinutes,rules.Now);
         var end = r.StartsAt.AddMinutes(r.DurationMinutes);
         if (await db.Lessons.AnyAsync(x => x.Id != id && x.Status == "Scheduled" && (x.TeacherId == t.Id || x.GroupId == g.Id) && x.StartsAt < end && x.StartsAt.AddMinutes(x.DurationMinutes) > r.StartsAt, ct)) throw Error("Цей час перетинається з іншим заняттям викладача або групи.", ErrorKind.Conflict);
         var lesson = id.HasValue ? await rules.TeacherLesson(actor, id.Value, ct) : new LessonRow { GroupId = g.Id, TeacherId = t.Id };
         if (lesson.Status != "Scheduled" || lesson.GroupId != g.Id) throw Error("Змінювати можна лише заплановане заняття тієї самої групи.");
-        lesson.Title = title; lesson.StartsAt = r.StartsAt.ToUniversalTime(); lesson.DurationMinutes = r.DurationMinutes; lesson.MeetingUrl = url;
+        lesson.Title = title; lesson.StartsAt = r.StartsAt.ToUniversalTime(); lesson.DurationMinutes = r.DurationMinutes; lesson.MeetingUrl = url;lesson.Format=course.Format;lesson.StudyMode=course.StudyMode;lesson.Location=course.Location;
         if (!id.HasValue) db.Lessons.Add(lesson);
         foreach (var student in await db.Enrollments.Where(x => x.GroupId == g.Id && x.Status == "Active").Select(x => x.StudentId).ToListAsync(ct))
             await rules.Notify(student, $"schedule:{lesson.Id}:{rules.Now.Ticks}", id.HasValue ? "Розклад змінено" : "Нове заняття", title + " · " + lesson.StartsAt.ToString("u"), ct);
@@ -113,7 +117,7 @@ public sealed class LearningService(MathHubDbContext db, IntegrationService rule
     {
         await using var tx = await db.Database.BeginTransactionAsync(ct); await rules.LockUser(actor, ct);
         var hw = await db.Homeworks.SingleOrDefaultAsync(x => x.Id == id, ct) ?? throw Error("Завдання не знайдено.", ErrorKind.NotFound);
-        var lesson = await db.Lessons.SingleAsync(x => x.Id == hw.LessonId, ct); await rules.Access(actor, lesson.GroupId, ct);
+        var lesson = await db.Lessons.SingleAsync(x => x.Id == hw.LessonId, ct); await rules.Access(actor, lesson.GroupId, ct,lesson.StartsAt);
         if (r.FileId.HasValue && !await db.Uploads.AnyAsync(x => x.Id == r.FileId && x.OwnerId == actor, ct)) throw Error("Файл не належить вашому акаунту.", ErrorKind.Forbidden);
         var answer = new SubmissionRow { HomeworkId = id, StudentId = actor, Text = Text(r.Text, 10000, "Відповідь"), FileId = r.FileId, SubmittedAt = rules.Now, Status = rules.Now <= hw.DueAt ? "Submitted" : "Late" };
         db.Submissions.Add(answer); await rules.Activity(actor, "Homework", ct); await db.SaveChangesAsync(ct); await tx.CommitAsync(ct); return answer;

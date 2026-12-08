@@ -3,7 +3,7 @@ public sealed record RegisterAccount(string Email, string DisplayName, string Pa
 public sealed record RegistrationResult(Guid UserId, bool RequiresParent, string Message);
 public sealed record SignIn(string Email, string Password);
 public sealed record SessionTokens(string AccessToken, DateTimeOffset ExpiresAt, string RefreshToken);
-public sealed record AccountView(Guid Id, string Email, string DisplayName, string Role, DateOnly BirthDate, int? MathScore, string? Rank, string? SubRank);
+public sealed record AccountView(Guid Id, string Email, string DisplayName, string Role, DateOnly BirthDate, int? MathScore, string? Rank, string? SubRank, DateTimeOffset? LastTestAt = null);
 public sealed record ChildView(Guid Id, string DisplayName, bool Confirmed, int? MathScore);
 public interface IIdentityService
 {

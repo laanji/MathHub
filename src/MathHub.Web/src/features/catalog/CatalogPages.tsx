@@ -1,3 +1,4 @@
+import { PublicTeacherReviews } from "./TeacherReviews";
 import { contextLabel } from "../../lib/labels";
 import { useEffect, useRef, useState } from "react";
 import { api } from "../../lib/api";
@@ -12,6 +13,11 @@ type Teacher = {
   bio: string;
   photoPath: string;
   isPlaceholder: boolean;
+  experience: string;
+  individualPrice: number;
+  ranks: string[];
+  rating: number | null;
+  reviewCount: number;
 };
 type Payment = {
   id: string;
@@ -48,9 +54,35 @@ export function CoursesPage() {
     new URLSearchParams(location.search).get("context") ?? "",
   );
   const [maxPrice, setMaxPrice] = useState("");
+  const [age, setAge] = useState("");
+  const [cohort, setCohort] = useState("");
+  const [cohorts, setCohorts] = useState<
+    { id: string; name: string; minAge: number; maxAge: number }[]
+  >([]);
+  useEffect(() => {
+    void api<{ id: string; name: string; minAge: number; maxAge: number }[]>(
+      "/course-filters",
+    )
+      .then(setCohorts)
+      .catch(() => {});
+  }, []);
+  const [format, setFormat] = useState("");
+  const [mode, setMode] = useState("");
+  const [intensity, setIntensity] = useState("");
+  const [purpose, setPurpose] = useState("");
   const visibleCourses = items.filter(
     (c) =>
       (!context || c.context === context) &&
+      (!age || (c.minAge <= Number(age) && c.maxAge >= Number(age))) &&
+      (!cohort ||
+        cohorts.some(
+          (k) =>
+            k.id === cohort && c.minAge <= k.maxAge && c.maxAge >= k.minAge,
+        )) &&
+      (!format || c.format === format) &&
+      (!mode || c.studyMode === mode) &&
+      (!intensity || c.weeklyLessons === Number(intensity)) &&
+      (!purpose || c.purpose === purpose) &&
       (!maxPrice || monthlyCoursePrice(c.pricePerLesson) <= Number(maxPrice)) &&
       (c.title + " " + c.description)
         .toLowerCase()
@@ -59,17 +91,76 @@ export function CoursesPage() {
   return (
     <main className="portal courses-page">
       <h1>Курси математики</h1>
-      <p>
-        Оберіть напрям, зручний час і почніть навчання у мінігрупі. Оплата у
-        навчальній версії тестова, без списання реальних коштів.
-      </p>
+      <p>Знайдіть курс за віком, метою та зручним форматом навчання.</p>
       {error && (
         <p className="error" role="alert">
           {error} <button onClick={load}>Спробувати знову</button>
         </p>
       )}
       {loading && <p role="status">Завантажуємо курси…</p>}
-      <div className="catalog-filters">
+      <div className="catalog-filters full-catalog-filters">
+        <select
+          aria-label="Вікова когорта"
+          value={cohort}
+          onChange={(e) => setCohort(e.target.value)}
+        >
+          <option value="">Усі вікові когорти</option>
+          {cohorts.map((k) => (
+            <option value={k.id} key={k.id}>
+              {k.name} років
+            </option>
+          ))}
+        </select>
+        <input
+          type="number"
+          min={5}
+          max={100}
+          aria-label="Вік учня"
+          placeholder="Вік учня"
+          value={age}
+          onChange={(e) => setAge(e.target.value)}
+        />
+        <select
+          aria-label="Формат занять"
+          value={format}
+          onChange={(e) => setFormat(e.target.value)}
+        >
+          <option value="">Усі формати</option>
+          <option value="Group">Мінігрупа</option>
+          <option value="Individual">Індивідуально</option>
+        </select>
+        <select
+          aria-label="Спосіб навчання"
+          value={mode}
+          onChange={(e) => setMode(e.target.value)}
+        >
+          <option value="">Онлайн і очно</option>
+          <option value="Online">Онлайн</option>
+          <option value="Offline">Очно</option>
+        </select>
+        <select
+          aria-label="Інтенсивність"
+          value={intensity}
+          onChange={(e) => setIntensity(e.target.value)}
+        >
+          <option value="">Будь-яка інтенсивність</option>
+          {[1, 2, 3, 4, 5, 6, 7].map((n) => (
+            <option key={n} value={n}>
+              {n} занять на тиждень
+            </option>
+          ))}
+        </select>
+        <select
+          aria-label="Мета курсу"
+          value={purpose}
+          onChange={(e) => setPurpose(e.target.value)}
+        >
+          <option value="">Усі цілі</option>
+          <option value="Foundation">Базові навички</option>
+          <option value="Nmt">НМТ</option>
+          <option value="Olympiad">Олімпіади</option>
+          <option value="University">Університетська математика</option>
+        </select>
         <input
           aria-label="Пошук курсу"
           placeholder="Знайти курс…"
@@ -107,6 +198,12 @@ export function CoursesPage() {
               setSearch("");
               setContext("");
               setMaxPrice("");
+              setAge("");
+              setCohort("");
+              setFormat("");
+              setMode("");
+              setIntensity("");
+              setPurpose("");
             }}
           >
             Скинути фільтри
@@ -125,9 +222,16 @@ export function CoursesPage() {
             <h2>{c.title}</h2>
             <p className="offer-description">{c.description}</p>
             <ul className="offer-facts">
-              <li>Онлайн</li>
-              <li>3–5 учнів</li>
+              <li>{c.studyMode === "Offline" ? "Очно" : "Онлайн"}</li>
+              <li>
+                {c.format === "Individual" ? "Індивідуально" : "3–5 учнів"}
+              </li>
+              <li>{c.weeklyLessons} зан./тиждень</li>
+              <li>
+                {c.minAge}–{c.maxAge} років
+              </li>
             </ul>
+            {c.location && <p>{c.location}</p>}
             <div className="offer-schedule">
               <strong>Доступний час</strong>
               <ul>
@@ -136,7 +240,11 @@ export function CoursesPage() {
                 ))}
               </ul>
             </div>
-            <CoursePrice pricePerLesson={c.pricePerLesson} />
+            <CoursePrice
+              pricePerLesson={c.pricePerLesson}
+              comparisonPrice={c.comparisonPrice ?? undefined}
+              individual={c.format === "Individual"}
+            />
             <div className="offer-actions">
               <a
                 className="button primary offer-cta"
@@ -157,6 +265,15 @@ export function CoursesPage() {
 }
 export function TeachersPage() {
   const { items, error, loading, load } = useList<Teacher>("/teachers");
+  const [rank, setRank] = useState("");
+  const labels: Record<string, string> = {
+    S: "Початковий",
+    E: "Базовий",
+    I: "Середній",
+    A: "Просунутий",
+    P: "Професійний",
+    M: "Майстерний",
+  };
   return (
     <main className="portal teachers-page">
       <h1>Наші викладачі</h1>
@@ -167,23 +284,51 @@ export function TeachersPage() {
           {error} <button onClick={load}>Спробувати знову</button>
         </p>
       )}
+      <label className="teacher-rank-filter">
+        Рівень учня
+        <select value={rank} onChange={(e) => setRank(e.target.value)}>
+          <option value="">Усі рівні</option>
+          {Object.entries(labels).map(([code, label]) => (
+            <option value={code} key={code}>
+              {label}
+            </option>
+          ))}
+        </select>
+      </label>
       <div className="teacher-grid">
-        {items.map((t, i) => (
-          <article className="panel teacher-card" key={t.id}>
-            <img
-              className={"teacher-photo teacher-photo-" + i}
-              src={t.photoPath}
-              alt={t.displayName}
-              loading="lazy"
-            />
-            {t.isPlaceholder && (
-              <span className="status">Дані очікують уточнення</span>
-            )}
-            <h2>{t.displayName}</h2>
-            <strong>{t.subject}</strong>
-            <p>{t.bio}</p>
-          </article>
-        ))}
+        {items
+          .filter((t) => !rank || t.ranks.includes(rank))
+          .map((t, i) => (
+            <article className="panel teacher-card" key={t.id}>
+              <img
+                className={"teacher-photo teacher-photo-" + i}
+                src={t.photoPath}
+                alt={t.displayName}
+                loading="lazy"
+              />
+              {t.isPlaceholder && (
+                <span className="status">Дані очікують уточнення</span>
+              )}
+              <h2>{t.displayName}</h2>
+              <strong>{t.subject}</strong>
+              <p>{t.bio}</p>
+              {t.experience &&
+                t.experience !== "Досвід не зазначено" &&
+                !t.bio.includes(t.experience) && <p>{t.experience}</p>}
+              <div className="teacher-meta">
+                <span>
+                  {t.rating === null
+                    ? "Ще без оцінок"
+                    : `★ ${t.rating.toFixed(1)} · ${t.reviewCount} відгуків`}
+                </span>
+                <strong>{t.individualPrice} грн / індивідуальне заняття</strong>
+              </div>
+              <p className="teacher-ranks">
+                {t.ranks.map((code) => labels[code]).join(" · ")}
+              </p>
+              <PublicTeacherReviews teacherId={t.id} />
+            </article>
+          ))}
       </div>
     </main>
   );
@@ -284,7 +429,6 @@ export function PaymentsPage({ account }: { account: Account }) {
       new Date(new Date().setFullYear(new Date().getFullYear() - 16));
   return (
     <main className="portal">
-      <span className="eyebrow">ТЕСТОВИЙ ПЛАТІЖНИЙ ШЛЮЗ</span>
       <h1>Оплата та квитанції</h1>
       <p>
         Усі операції тут тестові. Банківські реквізити не потрібні, реальні

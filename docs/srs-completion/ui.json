@@ -1,0 +1,824 @@
+{
+  "root_group": {
+    "name": "",
+    "path": "",
+    "id": "d41d8cd98f00b204e9800998ecf8427e",
+    "groups": [],
+    "checks": [
+      {
+        "name": "No decorative lead-ins 1920",
+        "path": "::No decorative lead-ins 1920",
+        "id": "74c34fa2235516413302c79b837db8ee",
+        "passes": 1,
+        "fails": 0
+      },
+      {
+        "passes": 1,
+        "fails": 0,
+        "name": "Reference and current tariffs 1920",
+        "path": "::Reference and current tariffs 1920",
+        "id": "70ef561172e98d526686fb631b1044b5"
+      },
+      {
+        "path": "::Faint math pattern configured 1920",
+        "id": "fc51e68e3d51ccfe1222d03e1272a15c",
+        "passes": 1,
+        "fails": 0,
+        "name": "Faint math pattern configured 1920"
+      },
+      {
+        "passes": 1,
+        "fails": 0,
+        "name": "Home 1920 fits viewport",
+        "path": "::Home 1920 fits viewport",
+        "id": "6c2a27469357a19772dcbcadf9042d49"
+      },
+      {
+        "id": "aec08581ce731becc091b08df14f8857",
+        "passes": 1,
+        "fails": 0,
+        "name": "Three contact methods 1920",
+        "path": "::Three contact methods 1920"
+      },
+      {
+        "name": "Demonstration email 1920",
+        "path": "::Demonstration email 1920",
+        "id": "05baaf20b18b4f04604e8230055ec8e5",
+        "passes": 1,
+        "fails": 0
+      },
+      {
+        "path": "::Contacts 1920 fits viewport",
+        "id": "eb130fd56fe03d32f1a558d2a129f2dd",
+        "passes": 1,
+        "fails": 0,
+        "name": "Contacts 1920 fits viewport"
+      },
+      {
+        "fails": 0,
+        "name": "Individual offline filter 1920",
+        "path": "::Individual offline filter 1920",
+        "id": "d2b65c5140901134d0e6a8e216081f96",
+        "passes": 1
+      },
+      {
+        "id": "e6f11ff2cf4edeeb2205a07e4da45d6e",
+        "passes": 1,
+        "fails": 0,
+        "name": "Catalog 1920 fits viewport",
+        "path": "::Catalog 1920 fits viewport"
+      },
+      {
+        "fails": 0,
+        "name": "Certificate and module shown 1920",
+        "path": "::Certificate and module shown 1920",
+        "id": "6f859ea7aa9bc12db7e7283a132f86d6",
+        "passes": 1
+      },
+      {
+        "id": "3db9a91e6cea317c03b87859836f1038",
+        "passes": 1,
+        "fails": 0,
+        "name": "Progress 1920 fits viewport",
+        "path": "::Progress 1920 fits viewport"
+      },
+      {
+        "name": "Subrank range is bounded 1920",
+        "path": "::Subrank range is bounded 1920",
+        "id": "726e46d1507176d3fdfab7e67ef7fe59",
+        "passes": 1,
+        "fails": 0
+      },
+      {
+        "name": "League settings saved through UI 1920",
+        "path": "::League settings saved through UI 1920",
+        "id": "0bb748413f2daf70b5da742bcbd9c06d",
+        "passes": 1,
+        "fails": 0
+      },
+      {
+        "fails": 0,
+        "name": "League 1920 fits viewport",
+        "path": "::League 1920 fits viewport",
+        "id": "2dfa2cabdd697dd0782800dced3528c4",
+        "passes": 1
+      },
+      {
+        "name": "Certificate verification through UI 1920",
+        "path": "::Certificate verification through UI 1920",
+        "id": "953f1624abe51234ea075a2ab6aef9e7",
+        "passes": 1,
+        "fails": 0
+      },
+      {
+        "passes": 1,
+        "fails": 0,
+        "name": "Certificate 1920 fits viewport",
+        "path": "::Certificate 1920 fits viewport",
+        "id": "a5f619d74c73557382f4d1a3ebf0c704"
+      },
+      {
+        "path": "::Management 1920 fits viewport",
+        "id": "ca362676ca172065b9ea68c81e342ba1",
+        "passes": 1,
+        "fails": 0,
+        "name": "Management 1920 fits viewport"
+      },
+      {
+        "name": "Moderation and document controls available 1920",
+        "path": "::Moderation and document controls available 1920",
+        "id": "32122fb4ec588a457baf090856d7dc64",
+        "passes": 1,
+        "fails": 0
+      },
+      {
+        "name": "Teacher module control available 1920",
+        "path": "::Teacher module control available 1920",
+        "id": "846ce267db04d64b378725c0049970e5",
+        "passes": 1,
+        "fails": 0
+      },
+      {
+        "passes": 1,
+        "fails": 0,
+        "name": "Teacher 1920 fits viewport",
+        "path": "::Teacher 1920 fits viewport",
+        "id": "d35650e4d25205f4563ed05bb698b576"
+      },
+      {
+        "id": "034d06756050b7c507ebc566e1c5636b",
+        "passes": 1,
+        "fails": 0,
+        "name": "Parent consent control 1920",
+        "path": "::Parent consent control 1920"
+      },
+      {
+        "name": "Parent 1920 fits viewport",
+        "path": "::Parent 1920 fits viewport",
+        "id": "cb4e057a10354131166ffda99e5aff7b",
+        "passes": 1,
+        "fails": 0
+      },
+      {
+        "passes": 1,
+        "fails": 0,
+        "name": "Child cannot enable own league 1920",
+        "path": "::Child cannot enable own league 1920",
+        "id": "4b27023d8c8861110e294833efe654bd"
+      },
+      {
+        "name": "Child 1920 fits viewport",
+        "path": "::Child 1920 fits viewport",
+        "id": "58498681a8a93f989046f8a932b4cb8b",
+        "passes": 1,
+        "fails": 0
+      },
+      {
+        "name": "No decorative lead-ins 1366",
+        "path": "::No decorative lead-ins 1366",
+        "id": "bee79705878eb27e701f5c21370f97cd",
+        "passes": 1,
+        "fails": 0
+      },
+      {
+        "name": "Reference and current tariffs 1366",
+        "path": "::Reference and current tariffs 1366",
+        "id": "567a5a471d2168b696120b948ff59175",
+        "passes": 1,
+        "fails": 0
+      },
+      {
+        "name": "Faint math pattern configured 1366",
+        "path": "::Faint math pattern configured 1366",
+        "id": "557633dc87888a2f626319bf8aa9de8a",
+        "passes": 1,
+        "fails": 0
+      },
+      {
+        "id": "230fdf161fd0e6890d894fe0d90117b4",
+        "passes": 1,
+        "fails": 0,
+        "name": "Home 1366 fits viewport",
+        "path": "::Home 1366 fits viewport"
+      },
+      {
+        "name": "Three contact methods 1366",
+        "path": "::Three contact methods 1366",
+        "id": "b2831dd080b9be317b78a188f7a799b7",
+        "passes": 1,
+        "fails": 0
+      },
+      {
+        "name": "Demonstration email 1366",
+        "path": "::Demonstration email 1366",
+        "id": "fb1b2b59c54a877c12c054a1759d7193",
+        "passes": 1,
+        "fails": 0
+      },
+      {
+        "name": "Contacts 1366 fits viewport",
+        "path": "::Contacts 1366 fits viewport",
+        "id": "23815d415fc4fdebee5eb2f034e2b7ee",
+        "passes": 1,
+        "fails": 0
+      },
+      {
+        "name": "Individual offline filter 1366",
+        "path": "::Individual offline filter 1366",
+        "id": "b8ecc7f280c21340bb17f751d128c347",
+        "passes": 1,
+        "fails": 0
+      },
+      {
+        "name": "Catalog 1366 fits viewport",
+        "path": "::Catalog 1366 fits viewport",
+        "id": "54d1130049e92f0829b4fa8c0fd222c9",
+        "passes": 1,
+        "fails": 0
+      },
+      {
+        "fails": 0,
+        "name": "Certificate and module shown 1366",
+        "path": "::Certificate and module shown 1366",
+        "id": "5a97c3575025a0c86999510e1653e7ab",
+        "passes": 1
+      },
+      {
+        "path": "::Progress 1366 fits viewport",
+        "id": "bb53c4e3b86ae36248406c0c04859fc9",
+        "passes": 1,
+        "fails": 0,
+        "name": "Progress 1366 fits viewport"
+      },
+      {
+        "path": "::Subrank range is bounded 1366",
+        "id": "8ab3cdcea482eaababa0a2a6c8a6f1b3",
+        "passes": 1,
+        "fails": 0,
+        "name": "Subrank range is bounded 1366"
+      },
+      {
+        "name": "League settings saved through UI 1366",
+        "path": "::League settings saved through UI 1366",
+        "id": "7097d75f9dbb20ded8c7e42a3fee85aa",
+        "passes": 1,
+        "fails": 0
+      },
+      {
+        "fails": 0,
+        "name": "League 1366 fits viewport",
+        "path": "::League 1366 fits viewport",
+        "id": "1ccd57a58cf9f7bf3b0f4ac1317522a5",
+        "passes": 1
+      },
+      {
+        "name": "Certificate verification through UI 1366",
+        "path": "::Certificate verification through UI 1366",
+        "id": "8f9940cd2ffbe1a27a5df0372298a640",
+        "passes": 1,
+        "fails": 0
+      },
+      {
+        "name": "Certificate 1366 fits viewport",
+        "path": "::Certificate 1366 fits viewport",
+        "id": "b79fff031dfe908f77916a864d27e884",
+        "passes": 1,
+        "fails": 0
+      },
+      {
+        "name": "Management 1366 fits viewport",
+        "path": "::Management 1366 fits viewport",
+        "id": "11aef5582e927df01be0fdc79e1881bb",
+        "passes": 1,
+        "fails": 0
+      },
+      {
+        "id": "e798999197b007c441626e8f4e8753a5",
+        "passes": 1,
+        "fails": 0,
+        "name": "Moderation and document controls available 1366",
+        "path": "::Moderation and document controls available 1366"
+      },
+      {
+        "path": "::Teacher module control available 1366",
+        "id": "f684597f3787db9e867350c0219ac1d2",
+        "passes": 1,
+        "fails": 0,
+        "name": "Teacher module control available 1366"
+      },
+      {
+        "name": "Teacher 1366 fits viewport",
+        "path": "::Teacher 1366 fits viewport",
+        "id": "98b5ead4f64f006f0e873584dfb0156d",
+        "passes": 1,
+        "fails": 0
+      },
+      {
+        "path": "::Parent consent control 1366",
+        "id": "5541373cbb669425cca7fb1ddfa09284",
+        "passes": 1,
+        "fails": 0,
+        "name": "Parent consent control 1366"
+      },
+      {
+        "name": "Parent 1366 fits viewport",
+        "path": "::Parent 1366 fits viewport",
+        "id": "1a9b7dc0a2bd30d7e8d5570f59b01b26",
+        "passes": 1,
+        "fails": 0
+      },
+      {
+        "id": "75d9521155ecb8907f6f9b44ad27ccfb",
+        "passes": 1,
+        "fails": 0,
+        "name": "Child cannot enable own league 1366",
+        "path": "::Child cannot enable own league 1366"
+      },
+      {
+        "name": "Child 1366 fits viewport",
+        "path": "::Child 1366 fits viewport",
+        "id": "392e3123221e52c78c883184593e5d40",
+        "passes": 1,
+        "fails": 0
+      },
+      {
+        "id": "3a67523905ac14e82a76862ffa39edf6",
+        "passes": 1,
+        "fails": 0,
+        "name": "No decorative lead-ins 390",
+        "path": "::No decorative lead-ins 390"
+      },
+      {
+        "passes": 1,
+        "fails": 0,
+        "name": "Reference and current tariffs 390",
+        "path": "::Reference and current tariffs 390",
+        "id": "2b3e0fb53ba18e2fc453346ca3756245"
+      },
+      {
+        "name": "Faint math pattern configured 390",
+        "path": "::Faint math pattern configured 390",
+        "id": "6f9da2bf28dbceb246ee65f03bd241ab",
+        "passes": 1,
+        "fails": 0
+      },
+      {
+        "id": "6ef54cfaec94ef18fd3974cf58803a0c",
+        "passes": 1,
+        "fails": 0,
+        "name": "Home 390 fits viewport",
+        "path": "::Home 390 fits viewport"
+      },
+      {
+        "name": "Three contact methods 390",
+        "path": "::Three contact methods 390",
+        "id": "baae674039b4fe66d4a4958c1cc408f9",
+        "passes": 1,
+        "fails": 0
+      },
+      {
+        "passes": 1,
+        "fails": 0,
+        "name": "Demonstration email 390",
+        "path": "::Demonstration email 390",
+        "id": "02cec03dc7de749f8e51ed280c1e01ed"
+      },
+      {
+        "fails": 0,
+        "name": "Contacts 390 fits viewport",
+        "path": "::Contacts 390 fits viewport",
+        "id": "ab7c75245ad08f88d56d697f84e7c9c3",
+        "passes": 1
+      },
+      {
+        "fails": 0,
+        "name": "Individual offline filter 390",
+        "path": "::Individual offline filter 390",
+        "id": "e6474da0e371166bb2d2a1ffd8c10f23",
+        "passes": 1
+      },
+      {
+        "name": "Catalog 390 fits viewport",
+        "path": "::Catalog 390 fits viewport",
+        "id": "b66e32f484f9d0bc8372be9290bd5238",
+        "passes": 1,
+        "fails": 0
+      },
+      {
+        "passes": 1,
+        "fails": 0,
+        "name": "Certificate and module shown 390",
+        "path": "::Certificate and module shown 390",
+        "id": "3e4f35b106f0301268669304fedd28a1"
+      },
+      {
+        "fails": 0,
+        "name": "Progress 390 fits viewport",
+        "path": "::Progress 390 fits viewport",
+        "id": "50765cd5e530f5ba633125dd9922bb0b",
+        "passes": 1
+      },
+      {
+        "id": "b30b22128ae4291837080784e6210704",
+        "passes": 1,
+        "fails": 0,
+        "name": "Subrank range is bounded 390",
+        "path": "::Subrank range is bounded 390"
+      },
+      {
+        "id": "eebf664284cf5bb423212f078e0fee65",
+        "passes": 1,
+        "fails": 0,
+        "name": "League settings saved through UI 390",
+        "path": "::League settings saved through UI 390"
+      },
+      {
+        "path": "::League 390 fits viewport",
+        "id": "bcd8e95bc5d38024c9db6944bd7e1aff",
+        "passes": 1,
+        "fails": 0,
+        "name": "League 390 fits viewport"
+      },
+      {
+        "fails": 0,
+        "name": "Certificate verification through UI 390",
+        "path": "::Certificate verification through UI 390",
+        "id": "8146639e6c0316ea471e30741a7a639f",
+        "passes": 1
+      },
+      {
+        "passes": 1,
+        "fails": 0,
+        "name": "Certificate 390 fits viewport",
+        "path": "::Certificate 390 fits viewport",
+        "id": "72eb507539a3f96df8e5356a6d23f920"
+      },
+      {
+        "id": "a2ce84cd35d83c974d3693cfd9b982b9",
+        "passes": 1,
+        "fails": 0,
+        "name": "Management 390 fits viewport",
+        "path": "::Management 390 fits viewport"
+      },
+      {
+        "name": "Moderation and document controls available 390",
+        "path": "::Moderation and document controls available 390",
+        "id": "d4aefb850ecab6037efb556b0b58cbf2",
+        "passes": 1,
+        "fails": 0
+      },
+      {
+        "id": "17857cb2ce71666875e3f2d8e28869a5",
+        "passes": 1,
+        "fails": 0,
+        "name": "Teacher module control available 390",
+        "path": "::Teacher module control available 390"
+      },
+      {
+        "passes": 1,
+        "fails": 0,
+        "name": "Teacher 390 fits viewport",
+        "path": "::Teacher 390 fits viewport",
+        "id": "a9fdebb8e13a50af5d1190dff402000f"
+      },
+      {
+        "fails": 0,
+        "name": "Parent consent control 390",
+        "path": "::Parent consent control 390",
+        "id": "218d540333552c6346b52c54fb2777e0",
+        "passes": 1
+      },
+      {
+        "name": "Parent 390 fits viewport",
+        "path": "::Parent 390 fits viewport",
+        "id": "81af37be96dd03bead5f9d1ccb4a3de7",
+        "passes": 1,
+        "fails": 0
+      },
+      {
+        "name": "Child cannot enable own league 390",
+        "path": "::Child cannot enable own league 390",
+        "id": "559d5f619cf715d79039696f22acc188",
+        "passes": 1,
+        "fails": 0
+      },
+      {
+        "name": "Child 390 fits viewport",
+        "path": "::Child 390 fits viewport",
+        "id": "a2f6bcb4610d60e09b0588464e84a0e4",
+        "passes": 1,
+        "fails": 0
+      }
+    ]
+  },
+  "options": {
+    "noColor": true,
+    "summaryTrendStats": [
+      "avg",
+      "min",
+      "med",
+      "max",
+      "p(90)",
+      "p(95)"
+    ],
+    "summaryTimeUnit": ""
+  },
+  "state": {
+    "isStdErrTTY": false,
+    "testRunDurationMs": 133305.7904,
+    "isStdOutTTY": false
+  },
+  "metrics": {
+    "browser_web_vital_fcp": {
+      "type": "trend",
+      "contains": "time",
+      "values": {
+        "p(90)": 190.8,
+        "p(95)": 338.19999999999965,
+        "avg": 176.83333333333334,
+        "min": 84,
+        "med": 120,
+        "max": 1084
+      }
+    },
+    "browser_web_vital_inp": {
+      "type": "trend",
+      "contains": "time",
+      "values": {
+        "p(90)": 66.4,
+        "p(95)": 82.7999999999999,
+        "avg": 42.22222222222222,
+        "min": 32,
+        "med": 32,
+        "max": 144
+      }
+    },
+    "iteration_duration": {
+      "type": "trend",
+      "contains": "time",
+      "values": {
+        "avg": 131983.8264,
+        "min": 131983.8264,
+        "med": 131983.8264,
+        "max": 131983.8264,
+        "p(90)": 131983.8264,
+        "p(95)": 131983.8264
+      }
+    },
+    "data_received": {
+      "type": "counter",
+      "contains": "data",
+      "values": {
+        "rate": 93.76937012632573,
+        "count": 12500
+      }
+    },
+    "http_req_duration{expected_response:true}": {
+      "type": "trend",
+      "contains": "time",
+      "values": {
+        "min": 144.8028,
+        "med": 164.5829,
+        "max": 582.1064,
+        "p(90)": 362.88221999999996,
+        "p(95)": 432.7764499999998,
+        "avg": 237.70844666666665
+      }
+    },
+    "http_req_receiving": {
+      "values": {
+        "avg": 0.06674000000000001,
+        "min": 0,
+        "med": 0,
+        "max": 1.0011,
+        "p(90)": 0,
+        "p(95)": 0.300329999999999
+      },
+      "type": "trend",
+      "contains": "time"
+    },
+    "browser_web_vital_ttfb": {
+      "type": "trend",
+      "contains": "time",
+      "values": {
+        "min": 4.100000000093132,
+        "med": 7.199999999953434,
+        "max": 61.39999999990687,
+        "p(90)": 9.969999999925493,
+        "p(95)": 11.83000000005122,
+        "avg": 9.51666666668219
+      }
+    },
+    "http_req_waiting": {
+      "values": {
+        "avg": 237.44025333333332,
+        "min": 144.8028,
+        "med": 163.5818,
+        "max": 582.1064,
+        "p(90)": 362.88221999999996,
+        "p(95)": 432.7764499999998
+      },
+      "type": "trend",
+      "contains": "time"
+    },
+    "http_req_connecting": {
+      "values": {
+        "avg": 0.033780000000000004,
+        "min": 0,
+        "med": 0,
+        "max": 0.5067,
+        "p(90)": 0,
+        "p(95)": 0.15200999999999948
+      },
+      "type": "trend",
+      "contains": "time"
+    },
+    "viewports_completed": {
+      "type": "counter",
+      "contains": "default",
+      "values": {
+        "count": 3,
+        "rate": 0.022504648830318174
+      },
+      "thresholds": {
+        "count==3": {
+          "ok": true
+        }
+      }
+    },
+    "vus_max": {
+      "type": "gauge",
+      "contains": "default",
+      "values": {
+        "max": 1,
+        "value": 1,
+        "min": 1
+      }
+    },
+    "browser_http_req_failed": {
+      "type": "rate",
+      "contains": "default",
+      "values": {
+        "rate": 0.0027247956403269754,
+        "passes": 1,
+        "fails": 366
+      }
+    },
+    "checks": {
+      "thresholds": {
+        "rate==1": {
+          "ok": true
+        }
+      },
+      "type": "rate",
+      "contains": "default",
+      "values": {
+        "fails": 0,
+        "rate": 1,
+        "passes": 72
+      }
+    },
+    "browser_web_vital_lcp": {
+      "contains": "time",
+      "values": {
+        "avg": 282.5,
+        "min": 84,
+        "med": 252,
+        "max": 1084,
+        "p(90)": 465.5999999999999,
+        "p(95)": 655.3999999999996
+      },
+      "type": "trend"
+    },
+    "http_req_failed": {
+      "type": "rate",
+      "contains": "default",
+      "values": {
+        "rate": 0,
+        "passes": 0,
+        "fails": 15
+      }
+    },
+    "iterations": {
+      "contains": "default",
+      "values": {
+        "count": 1,
+        "rate": 0.007501549610106058
+      },
+      "type": "counter"
+    },
+    "vus": {
+      "type": "gauge",
+      "contains": "default",
+      "values": {
+        "value": 1,
+        "min": 1,
+        "max": 1
+      }
+    },
+    "browser_http_req_duration": {
+      "type": "trend",
+      "contains": "time",
+      "values": {
+        "avg": 34.401084435967334,
+        "min": 0.032,
+        "med": 21.700001,
+        "max": 371.533,
+        "p(90)": 72.85080060000006,
+        "p(95)": 125.3894993
+      }
+    },
+    "browser_web_vital_cls": {
+      "type": "trend",
+      "contains": "default",
+      "values": {
+        "p(90)": 0.3362589971113999,
+        "p(95)": 0.7474011287754438,
+        "avg": 0.21969694509056226,
+        "min": 0,
+        "med": 0.1434007445435292,
+        "max": 0.8339762048132625
+      }
+    },
+    "http_reqs": {
+      "contains": "default",
+      "values": {
+        "count": 15,
+        "rate": 0.11252324415159087
+      },
+      "type": "counter"
+    },
+    "data_sent": {
+      "contains": "data",
+      "values": {
+        "count": 5190,
+        "rate": 38.933042476450446
+      },
+      "type": "counter"
+    },
+    "browser_data_received": {
+      "type": "counter",
+      "contains": "data",
+      "values": {
+        "count": 38760380,
+        "rate": 290762.91347656265
+      }
+    },
+    "http_req_sending": {
+      "contains": "time",
+      "values": {
+        "p(95)": 1.00138,
+        "avg": 0.20145333333333332,
+        "min": 0,
+        "med": 0,
+        "max": 1.0025,
+        "p(90)": 0.8053399999999997
+      },
+      "type": "trend"
+    },
+    "browser_data_sent": {
+      "type": "counter",
+      "contains": "data",
+      "values": {
+        "count": 203015,
+        "rate": 1522.9270940956815
+      }
+    },
+    "http_req_duration": {
+      "type": "trend",
+      "contains": "time",
+      "values": {
+        "max": 582.1064,
+        "p(90)": 362.88221999999996,
+        "p(95)": 432.7764499999998,
+        "avg": 237.70844666666665,
+        "min": 144.8028,
+        "med": 164.5829
+      }
+    },
+    "http_req_blocked": {
+      "contains": "time",
+      "values": {
+        "avg": 3.723613333333333,
+        "min": 0,
+        "med": 0,
+        "max": 55.8542,
+        "p(90)": 0,
+        "p(95)": 16.75625999999994
+      },
+      "type": "trend"
+    },
+    "http_req_tls_handshaking": {
+      "type": "trend",
+      "contains": "time",
+      "values": {
+        "p(90)": 0,
+        "p(95)": 11.21291999999996,
+        "avg": 2.4917599999999998,
+        "min": 0,
+        "med": 0,
+        "max": 37.3764
+      }
+    }
+  }
+}

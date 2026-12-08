@@ -63,6 +63,11 @@ public sealed class QuestionRow
 }
 public sealed class TestRow
 {
+    public string Kind { get; set; } = "Entry";
+    public Guid? ModuleId { get; set; }
+    public Guid? ParentTestId { get; set; }
+    public int? BaselineScore { get; set; }
+    public string ChallengeRank { get; set; } = "";
     public DateTimeOffset QuestionStartedAt { get; set; } = DateTimeOffset.UtcNow;
     public Guid Id { get; set; } = Guid.NewGuid();
     public Guid StudentId { get; set; }
@@ -91,6 +96,10 @@ public sealed class AnswerRow
 }
 public sealed class TeacherRow
 {
+    public string RankCodesJson { get; set; } = "[\"S\",\"E\",\"I\",\"A\",\"P\",\"M\"]";
+    public string AvailabilityJson { get; set; } = "[]";
+    public decimal IndividualPrice { get; set; } = 400;
+    public string Experience { get; set; } = "Досвід не зазначено";
     public Guid? UserId { get; set; }
     public bool Verified { get; set; } = true;
     public bool Active { get; set; } = true;
@@ -117,6 +126,15 @@ public sealed class DemoCheckoutRow
 }
 public sealed class CourseRow
 {
+    public Guid? TeacherId { get; set; }
+    public string Format { get; set; } = "Group";
+    public string StudyMode { get; set; } = "Online";
+    public int WeeklyLessons { get; set; } = 2;
+    public string Purpose { get; set; } = "Foundation";
+    public int MinAge { get; set; } = 5;
+    public int MaxAge { get; set; } = 100;
+    public decimal? ComparisonPrice { get; set; }
+    public string Location { get; set; } = "";
     public Guid Id { get; set; } = Guid.NewGuid();
     public string Title { get; set; } = "";
     public string Description { get; set; } = "";
@@ -139,6 +157,7 @@ public sealed class GroupRow
 }
 public sealed class EnrollmentRow
 {
+    public DateTimeOffset? LeftAt { get; set; }
     public Guid Id { get; set; } = Guid.NewGuid();
     public Guid StudentId { get; set; }
     public Guid CourseId { get; set; }

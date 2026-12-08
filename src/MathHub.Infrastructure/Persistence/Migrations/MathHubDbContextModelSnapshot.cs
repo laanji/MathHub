@@ -360,6 +360,64 @@ namespace MathHub.Infrastructure.Persistence.Migrations
                     b.ToTable("auth_sessions", "identity");
                 });
 
+            modelBuilder.Entity("MathHub.Infrastructure.Persistence.CertificateRow", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uuid")
+                        .HasColumnName("id");
+
+                    b.Property<string>("Code")
+                        .IsRequired()
+                        .HasColumnType("text")
+                        .HasColumnName("code");
+
+                    b.Property<int>("FinalScore")
+                        .HasColumnType("integer")
+                        .HasColumnName("final_score");
+
+                    b.Property<int>("InitialScore")
+                        .HasColumnType("integer")
+                        .HasColumnName("initial_score");
+
+                    b.Property<DateTimeOffset>("IssuedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("issued_at");
+
+                    b.Property<string>("ModuleTitle")
+                        .IsRequired()
+                        .HasColumnType("text")
+                        .HasColumnName("module_title");
+
+                    b.Property<string>("Rank")
+                        .IsRequired()
+                        .HasColumnType("text")
+                        .HasColumnName("rank");
+
+                    b.Property<Guid>("StudentId")
+                        .HasColumnType("uuid")
+                        .HasColumnName("student_id");
+
+                    b.Property<string>("StudentName")
+                        .IsRequired()
+                        .HasColumnType("text")
+                        .HasColumnName("student_name");
+
+                    b.Property<Guid>("TestId")
+                        .HasColumnType("uuid")
+                        .HasColumnName("test_id");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("Code")
+                        .IsUnique();
+
+                    b.HasIndex("TestId")
+                        .IsUnique();
+
+                    b.ToTable("certificates", "assessment");
+                });
+
             modelBuilder.Entity("MathHub.Infrastructure.Persistence.CohortPolicyRow", b =>
                 {
                     b.Property<int>("Id")
@@ -386,6 +444,11 @@ namespace MathHub.Infrastructure.Persistence.Migrations
                         .HasColumnType("boolean")
                         .HasColumnName("active");
 
+                    b.Property<decimal?>("ComparisonPrice")
+                        .HasPrecision(12, 2)
+                        .HasColumnType("numeric(12,2)")
+                        .HasColumnName("comparison_price");
+
                     b.Property<string>("Context")
                         .IsRequired()
                         .HasColumnType("text")
@@ -396,22 +459,72 @@ namespace MathHub.Infrastructure.Persistence.Migrations
                         .HasColumnType("text")
                         .HasColumnName("description");
 
+                    b.Property<string>("Format")
+                        .IsRequired()
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("text")
+                        .HasDefaultValue("Group")
+                        .HasColumnName("format");
+
+                    b.Property<string>("Location")
+                        .IsRequired()
+                        .HasColumnType("text")
+                        .HasColumnName("location");
+
+                    b.Property<int>("MaxAge")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer")
+                        .HasDefaultValue(100)
+                        .HasColumnName("max_age");
+
+                    b.Property<int>("MinAge")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer")
+                        .HasDefaultValue(5)
+                        .HasColumnName("min_age");
+
                     b.Property<decimal>("PricePerLesson")
                         .HasPrecision(12, 2)
                         .HasColumnType("numeric(12,2)")
                         .HasColumnName("price_per_lesson");
+
+                    b.Property<string>("Purpose")
+                        .IsRequired()
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("text")
+                        .HasDefaultValue("Foundation")
+                        .HasColumnName("purpose");
 
                     b.Property<string>("SlotsJson")
                         .IsRequired()
                         .HasColumnType("jsonb")
                         .HasColumnName("slots_json");
 
+                    b.Property<string>("StudyMode")
+                        .IsRequired()
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("text")
+                        .HasDefaultValue("Online")
+                        .HasColumnName("study_mode");
+
+                    b.Property<Guid?>("TeacherId")
+                        .HasColumnType("uuid")
+                        .HasColumnName("teacher_id");
+
                     b.Property<string>("Title")
                         .IsRequired()
                         .HasColumnType("text")
                         .HasColumnName("title");
 
+                    b.Property<int>("WeeklyLessons")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer")
+                        .HasDefaultValue(2)
+                        .HasColumnName("weekly_lessons");
+
                     b.HasKey("Id");
+
+                    b.HasIndex("TeacherId");
 
                     b.ToTable("courses", "groups", t =>
                         {
@@ -525,6 +638,10 @@ namespace MathHub.Infrastructure.Persistence.Migrations
                     b.Property<Guid>("GroupId")
                         .HasColumnType("uuid")
                         .HasColumnName("group_id");
+
+                    b.Property<DateTimeOffset?>("LeftAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("left_at");
 
                     b.Property<decimal>("PriceSnapshot")
                         .HasPrecision(12, 2)
@@ -653,6 +770,74 @@ namespace MathHub.Infrastructure.Persistence.Migrations
                     b.ToTable("homeworks", "learning");
                 });
 
+            modelBuilder.Entity("MathHub.Infrastructure.Persistence.LeagueProfileRow", b =>
+                {
+                    b.Property<Guid>("StudentId")
+                        .HasColumnType("uuid")
+                        .HasColumnName("student_id");
+
+                    b.Property<string>("Alias")
+                        .IsRequired()
+                        .HasColumnType("text")
+                        .HasColumnName("alias");
+
+                    b.Property<Guid>("ChangedBy")
+                        .HasColumnType("uuid")
+                        .HasColumnName("changed_by");
+
+                    b.Property<bool>("OptIn")
+                        .HasColumnType("boolean")
+                        .HasColumnName("opt_in");
+
+                    b.Property<bool>("ParentConsent")
+                        .HasColumnType("boolean")
+                        .HasColumnName("parent_consent");
+
+                    b.HasKey("StudentId");
+
+                    b.ToTable("league_profiles", "gamification");
+                });
+
+            modelBuilder.Entity("MathHub.Infrastructure.Persistence.LearningModuleRow", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uuid")
+                        .HasColumnName("id");
+
+                    b.Property<DateTimeOffset?>("ClosedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("closed_at");
+
+                    b.Property<DateTimeOffset>("EndsAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("ends_at");
+
+                    b.Property<Guid>("GroupId")
+                        .HasColumnType("uuid")
+                        .HasColumnName("group_id");
+
+                    b.Property<DateTimeOffset>("StartsAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("starts_at");
+
+                    b.Property<string>("Status")
+                        .IsRequired()
+                        .HasColumnType("text")
+                        .HasColumnName("status");
+
+                    b.Property<string>("Title")
+                        .IsRequired()
+                        .HasColumnType("text")
+                        .HasColumnName("title");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("GroupId");
+
+                    b.ToTable("modules", "learning");
+                });
+
             modelBuilder.Entity("MathHub.Infrastructure.Persistence.LedgerRow", b =>
                 {
                     b.Property<Guid>("Id")
@@ -722,9 +907,21 @@ namespace MathHub.Infrastructure.Persistence.Migrations
                         .HasColumnType("integer")
                         .HasColumnName("duration_minutes");
 
+                    b.Property<string>("Format")
+                        .IsRequired()
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("text")
+                        .HasDefaultValue("Group")
+                        .HasColumnName("format");
+
                     b.Property<Guid>("GroupId")
                         .HasColumnType("uuid")
                         .HasColumnName("group_id");
+
+                    b.Property<string>("Location")
+                        .IsRequired()
+                        .HasColumnType("text")
+                        .HasColumnName("location");
 
                     b.Property<string>("MeetingUrl")
                         .IsRequired()
@@ -744,6 +941,13 @@ namespace MathHub.Infrastructure.Persistence.Migrations
                         .IsRequired()
                         .HasColumnType("text")
                         .HasColumnName("status");
+
+                    b.Property<string>("StudyMode")
+                        .IsRequired()
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("text")
+                        .HasDefaultValue("Online")
+                        .HasColumnName("study_mode");
 
                     b.Property<Guid>("TeacherId")
                         .HasColumnType("uuid")
@@ -830,6 +1034,35 @@ namespace MathHub.Infrastructure.Persistence.Migrations
                     b.HasIndex("SentAt", "Cancelled", "NextAttemptAt");
 
                     b.ToTable("mail_outbox", "notifications");
+                });
+
+            modelBuilder.Entity("MathHub.Infrastructure.Persistence.ModuleParticipantRow", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uuid")
+                        .HasColumnName("id");
+
+                    b.Property<int>("InitialScore")
+                        .HasColumnType("integer")
+                        .HasColumnName("initial_score");
+
+                    b.Property<Guid>("ModuleId")
+                        .HasColumnType("uuid")
+                        .HasColumnName("module_id");
+
+                    b.Property<Guid>("StudentId")
+                        .HasColumnType("uuid")
+                        .HasColumnName("student_id");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("StudentId");
+
+                    b.HasIndex("ModuleId", "StudentId")
+                        .IsUnique();
+
+                    b.ToTable("module_participants", "learning");
                 });
 
             modelBuilder.Entity("MathHub.Infrastructure.Persistence.NoticeRow", b =>
@@ -1133,6 +1366,32 @@ namespace MathHub.Infrastructure.Persistence.Migrations
                     b.ToTable("refresh_tokens", "identity");
                 });
 
+            modelBuilder.Entity("MathHub.Infrastructure.Persistence.SchoolSettingsRow", b =>
+                {
+                    b.Property<int>("Id")
+                        .HasColumnType("integer")
+                        .HasColumnName("id");
+
+                    b.Property<int>("ReservationMinutes")
+                        .HasColumnType("integer")
+                        .HasColumnName("reservation_minutes");
+
+                    b.Property<int>("RetakeDays")
+                        .HasColumnType("integer")
+                        .HasColumnName("retake_days");
+
+                    b.Property<int>("Version")
+                        .HasColumnType("integer")
+                        .HasColumnName("version");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("school_settings", "platform", t =>
+                        {
+                            t.HasCheckConstraint("ck_school_settings", "retake_days BETWEEN 1 AND 365 AND reservation_minutes BETWEEN 1 AND 120");
+                        });
+                });
+
             modelBuilder.Entity("MathHub.Infrastructure.Persistence.SubmissionRow", b =>
                 {
                     b.Property<Guid>("Id")
@@ -1223,6 +1482,112 @@ namespace MathHub.Infrastructure.Persistence.Migrations
                     b.ToTable("tickets", "support");
                 });
 
+            modelBuilder.Entity("MathHub.Infrastructure.Persistence.TeacherDocumentRow", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uuid")
+                        .HasColumnName("id");
+
+                    b.Property<DateTimeOffset>("CreatedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("created_at");
+
+                    b.Property<string>("Decision")
+                        .IsRequired()
+                        .HasColumnType("text")
+                        .HasColumnName("decision");
+
+                    b.Property<DateTimeOffset?>("ReviewedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("reviewed_at");
+
+                    b.Property<Guid?>("ReviewedBy")
+                        .HasColumnType("uuid")
+                        .HasColumnName("reviewed_by");
+
+                    b.Property<string>("Status")
+                        .IsRequired()
+                        .HasColumnType("text")
+                        .HasColumnName("status");
+
+                    b.Property<Guid>("TeacherId")
+                        .HasColumnType("uuid")
+                        .HasColumnName("teacher_id");
+
+                    b.Property<string>("Title")
+                        .IsRequired()
+                        .HasColumnType("text")
+                        .HasColumnName("title");
+
+                    b.Property<Guid>("UploadId")
+                        .HasColumnType("uuid")
+                        .HasColumnName("upload_id");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("UploadId");
+
+                    b.HasIndex("TeacherId", "UploadId")
+                        .IsUnique();
+
+                    b.ToTable("teacher_documents", "learning");
+                });
+
+            modelBuilder.Entity("MathHub.Infrastructure.Persistence.TeacherReviewRow", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uuid")
+                        .HasColumnName("id");
+
+                    b.Property<Guid>("AuthorId")
+                        .HasColumnType("uuid")
+                        .HasColumnName("author_id");
+
+                    b.Property<DateTimeOffset>("CreatedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("created_at");
+
+                    b.Property<bool>("Hidden")
+                        .HasColumnType("boolean")
+                        .HasColumnName("hidden");
+
+                    b.Property<string>("ModerationReason")
+                        .IsRequired()
+                        .HasColumnType("text")
+                        .HasColumnName("moderation_reason");
+
+                    b.Property<int>("Rating")
+                        .HasColumnType("integer")
+                        .HasColumnName("rating");
+
+                    b.Property<Guid>("StudentId")
+                        .HasColumnType("uuid")
+                        .HasColumnName("student_id");
+
+                    b.Property<Guid>("TeacherId")
+                        .HasColumnType("uuid")
+                        .HasColumnName("teacher_id");
+
+                    b.Property<string>("Text")
+                        .IsRequired()
+                        .HasColumnType("text")
+                        .HasColumnName("text");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("StudentId");
+
+                    b.HasIndex("TeacherId", "StudentId")
+                        .IsUnique();
+
+                    b.ToTable("reviews", "learning", t =>
+                        {
+                            t.HasCheckConstraint("ck_review_rating", "rating BETWEEN 1 AND 5");
+                        });
+                });
+
             modelBuilder.Entity("MathHub.Infrastructure.Persistence.TeacherRow", b =>
                 {
                     b.Property<Guid>("Id")
@@ -1234,6 +1599,13 @@ namespace MathHub.Infrastructure.Persistence.Migrations
                         .HasColumnType("boolean")
                         .HasColumnName("active");
 
+                    b.Property<string>("AvailabilityJson")
+                        .IsRequired()
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("text")
+                        .HasDefaultValue("[]")
+                        .HasColumnName("availability_json");
+
                     b.Property<string>("Bio")
                         .IsRequired()
                         .HasColumnType("text")
@@ -1244,6 +1616,20 @@ namespace MathHub.Infrastructure.Persistence.Migrations
                         .HasMaxLength(100)
                         .HasColumnType("character varying(100)")
                         .HasColumnName("display_name");
+
+                    b.Property<string>("Experience")
+                        .IsRequired()
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("text")
+                        .HasDefaultValue("Досвід не зазначено")
+                        .HasColumnName("experience");
+
+                    b.Property<decimal>("IndividualPrice")
+                        .ValueGeneratedOnAdd()
+                        .HasPrecision(12, 2)
+                        .HasColumnType("numeric(12,2)")
+                        .HasDefaultValue(400m)
+                        .HasColumnName("individual_price");
 
                     b.Property<bool>("IsPlaceholder")
                         .HasColumnType("boolean")
@@ -1258,6 +1644,13 @@ namespace MathHub.Infrastructure.Persistence.Migrations
                         .IsRequired()
                         .HasColumnType("text")
                         .HasColumnName("qualification");
+
+                    b.Property<string>("RankCodesJson")
+                        .IsRequired()
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("text")
+                        .HasDefaultValue("[\"S\",\"E\",\"I\",\"A\",\"P\",\"M\"]")
+                        .HasColumnName("rank_codes_json");
 
                     b.Property<string>("Subject")
                         .IsRequired()
@@ -1287,6 +1680,15 @@ namespace MathHub.Infrastructure.Persistence.Migrations
                         .HasColumnType("uuid")
                         .HasColumnName("id");
 
+                    b.Property<int?>("BaselineScore")
+                        .HasColumnType("integer")
+                        .HasColumnName("baseline_score");
+
+                    b.Property<string>("ChallengeRank")
+                        .IsRequired()
+                        .HasColumnType("text")
+                        .HasColumnName("challenge_rank");
+
                     b.Property<DateTimeOffset?>("CompletedAt")
                         .HasColumnType("timestamp with time zone")
                         .HasColumnName("completed_at");
@@ -1299,6 +1701,21 @@ namespace MathHub.Infrastructure.Persistence.Migrations
                     b.Property<Guid?>("CurrentQuestionId")
                         .HasColumnType("uuid")
                         .HasColumnName("current_question_id");
+
+                    b.Property<string>("Kind")
+                        .IsRequired()
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("text")
+                        .HasDefaultValue("Entry")
+                        .HasColumnName("kind");
+
+                    b.Property<Guid?>("ModuleId")
+                        .HasColumnType("uuid")
+                        .HasColumnName("module_id");
+
+                    b.Property<Guid?>("ParentTestId")
+                        .HasColumnType("uuid")
+                        .HasColumnName("parent_test_id");
 
                     b.Property<DateTimeOffset>("QuestionStartedAt")
                         .HasColumnType("timestamp with time zone")
@@ -1333,9 +1750,19 @@ namespace MathHub.Infrastructure.Persistence.Migrations
 
                     b.HasIndex("CurrentQuestionId");
 
+                    b.HasIndex("ModuleId");
+
+                    b.HasIndex("ParentTestId")
+                        .IsUnique()
+                        .HasFilter("parent_test_id IS NOT NULL");
+
                     b.HasIndex("StudentId")
                         .IsUnique()
                         .HasFilter("status = 'InProgress'");
+
+                    b.HasIndex("StudentId", "ModuleId")
+                        .IsUnique()
+                        .HasFilter("module_id IS NOT NULL AND kind='Exit'");
 
                     b.ToTable("tests", "assessment");
                 });
@@ -1467,6 +1894,23 @@ namespace MathHub.Infrastructure.Persistence.Migrations
                         .IsRequired();
                 });
 
+            modelBuilder.Entity("MathHub.Infrastructure.Persistence.CertificateRow", b =>
+                {
+                    b.HasOne("MathHub.Infrastructure.Persistence.TestRow", null)
+                        .WithMany()
+                        .HasForeignKey("TestId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+                });
+
+            modelBuilder.Entity("MathHub.Infrastructure.Persistence.CourseRow", b =>
+                {
+                    b.HasOne("MathHub.Infrastructure.Persistence.TeacherRow", null)
+                        .WithMany()
+                        .HasForeignKey("TeacherId")
+                        .OnDelete(DeleteBehavior.Restrict);
+                });
+
             modelBuilder.Entity("MathHub.Infrastructure.Persistence.DailyAnswerRow", b =>
                 {
                     b.HasOne("MathHub.Infrastructure.Persistence.AccountRow", null)
@@ -1540,6 +1984,24 @@ namespace MathHub.Infrastructure.Persistence.Migrations
                         .IsRequired();
                 });
 
+            modelBuilder.Entity("MathHub.Infrastructure.Persistence.LeagueProfileRow", b =>
+                {
+                    b.HasOne("MathHub.Infrastructure.Persistence.AccountRow", null)
+                        .WithMany()
+                        .HasForeignKey("StudentId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+                });
+
+            modelBuilder.Entity("MathHub.Infrastructure.Persistence.LearningModuleRow", b =>
+                {
+                    b.HasOne("MathHub.Infrastructure.Persistence.GroupRow", null)
+                        .WithMany()
+                        .HasForeignKey("GroupId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+                });
+
             modelBuilder.Entity("MathHub.Infrastructure.Persistence.LedgerRow", b =>
                 {
                     b.HasOne("MathHub.Infrastructure.Persistence.AccountRow", null)
@@ -1571,6 +2033,21 @@ namespace MathHub.Infrastructure.Persistence.Migrations
                     b.HasOne("MathHub.Infrastructure.Persistence.TeacherRow", null)
                         .WithMany()
                         .HasForeignKey("TeacherId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+                });
+
+            modelBuilder.Entity("MathHub.Infrastructure.Persistence.ModuleParticipantRow", b =>
+                {
+                    b.HasOne("MathHub.Infrastructure.Persistence.LearningModuleRow", null)
+                        .WithMany()
+                        .HasForeignKey("ModuleId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("MathHub.Infrastructure.Persistence.AccountRow", null)
+                        .WithMany()
+                        .HasForeignKey("StudentId")
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
                 });
@@ -1645,6 +2122,36 @@ namespace MathHub.Infrastructure.Persistence.Migrations
                         .IsRequired();
                 });
 
+            modelBuilder.Entity("MathHub.Infrastructure.Persistence.TeacherDocumentRow", b =>
+                {
+                    b.HasOne("MathHub.Infrastructure.Persistence.TeacherRow", null)
+                        .WithMany()
+                        .HasForeignKey("TeacherId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("MathHub.Infrastructure.Persistence.UploadRow", null)
+                        .WithMany()
+                        .HasForeignKey("UploadId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+                });
+
+            modelBuilder.Entity("MathHub.Infrastructure.Persistence.TeacherReviewRow", b =>
+                {
+                    b.HasOne("MathHub.Infrastructure.Persistence.AccountRow", null)
+                        .WithMany()
+                        .HasForeignKey("StudentId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("MathHub.Infrastructure.Persistence.TeacherRow", null)
+                        .WithMany()
+                        .HasForeignKey("TeacherId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+                });
+
             modelBuilder.Entity("MathHub.Infrastructure.Persistence.TeacherRow", b =>
                 {
                     b.HasOne("MathHub.Infrastructure.Persistence.AccountRow", null)
@@ -1658,6 +2165,11 @@ namespace MathHub.Infrastructure.Persistence.Migrations
                     b.HasOne("MathHub.Infrastructure.Persistence.QuestionRow", null)
                         .WithMany()
                         .HasForeignKey("CurrentQuestionId")
+                        .OnDelete(DeleteBehavior.Restrict);
+
+                    b.HasOne("MathHub.Infrastructure.Persistence.LearningModuleRow", null)
+                        .WithMany()
+                        .HasForeignKey("ModuleId")
                         .OnDelete(DeleteBehavior.Restrict);
 
                     b.HasOne("MathHub.Infrastructure.Persistence.AccountRow", null)
