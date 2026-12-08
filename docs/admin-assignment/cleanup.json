@@ -1,0 +1,12 @@
+{
+  "backupBytes": 261427,
+  "counts": {
+    "courses": 9,
+    "teachers": 9,
+    "groups": 9,
+    "lessons": 9,
+    "homeworks": 9
+  },
+  "completedAt": "2026-12-08T12:20:52.4715757+00:00",
+  "backupSha256": "EC85E4F265AAE9AD1123F089CFEF1DF51D754D699877A0FD2AF1D6FD892FC06C"
+}

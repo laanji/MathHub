@@ -1,0 +1,42 @@
+{
+  "checkedAt": "2026-12-08T12:23:41.433506+00:00",
+  "count": 7,
+  "passed": 7,
+  "records": [
+    {
+      "test": "__main__.AdminAssignment.test_01_confirmed_public_profile_assigns_without_creating_account",
+      "status": "passed",
+      "ms": 443.97
+    },
+    {
+      "test": "__main__.AdminAssignment.test_02_unverified_and_inactive_profiles_rejected",
+      "status": "passed",
+      "ms": 272.55
+    },
+    {
+      "test": "__main__.AdminAssignment.test_03_student_support_and_guest_cannot_assign",
+      "status": "passed",
+      "ms": 148.79
+    },
+    {
+      "test": "__main__.AdminAssignment.test_04_archived_and_scheduled_group_protected",
+      "status": "passed",
+      "ms": 347.31
+    },
+    {
+      "test": "__main__.AdminAssignment.test_05_linked_inactive_or_wrong_role_account_cannot_be_assigned",
+      "status": "passed",
+      "ms": 636.75
+    },
+    {
+      "test": "__main__.AdminAssignment.test_06_unlinked_profile_does_not_grant_teacher_access_to_student",
+      "status": "passed",
+      "ms": 124.15
+    },
+    {
+      "test": "__main__.AdminAssignment.test_07_cleanup_dry_run_guards_user_history_and_then_removes_only_fixture",
+      "status": "passed",
+      "ms": 2034.49
+    }
+  ]
+}

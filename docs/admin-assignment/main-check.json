@@ -1,0 +1,13 @@
+{
+  "mainHealth": "PostgreSQL",
+  "teacherCount": 2,
+  "eligibleTeachers": [
+    "Друченко Олексій Сергійович",
+    "Гриценко Марина Миколаївна"
+  ],
+  "courseCount": 3,
+  "groupCount": 10,
+  "legacyFixturesVisible": false,
+  "newApiCapacityField": true,
+  "scope": "read-only management data; authenticated with existing admin; no assignment or invitation on main"
+}

@@ -1,0 +1,8 @@
+{
+  "dryRunNoDeletion": true,
+  "userHistoryGuard": true,
+  "unrelatedDataPreserved": true,
+  "repeatSafe": true,
+  "sourceSha256": "deb7be9cde729d90e4352a3bf7f849a5c2f3c238a4fb5ec28fb40932958d2eae",
+  "scope": "isolated fixture narrowed to unique timestamp; no main DB writes"
+}

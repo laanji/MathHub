@@ -115,7 +115,7 @@ public static class IntegrationEndpoints
         portal.MapPost("/tickets/{id:guid}/reply", async (Guid id, ReplyCommand r, HttpContext c, PlatformService s, CancellationToken ct) => { await s.Reply(User(c), Staff(c), id, r.Text, r.Status, r.Priority, ct); return Results.NoContent(); });
         portal.MapGet("/support/users/{id:guid}", async (Guid id, MathHubDbContext db, CancellationToken ct) => new { profile = await db.Accounts.Where(x => x.Id == id).Select(x => new { x.Id, x.DisplayName, x.Email, x.Role, x.Balance, x.IsActive }).SingleOrDefaultAsync(ct), payments = await db.Ledger.Where(x => x.StudentId == id).OrderByDescending(x => x.CreatedAt).Take(50).ToListAsync(ct) }).RequireAuthorization(p => p.RequireRole("Support", "Administrator"));
         var admin = app.MapGroup("/api/management").RequireAuthorization(p => p.RequireRole("Administrator"));
-        admin.MapGet("/overview", async (MathHubDbContext db, CancellationToken ct) => new { courses = await db.Courses.AsNoTracking().ToListAsync(ct), teachers = await db.Teachers.AsNoTracking().ToListAsync(ct), groups = await (from g in db.Groups join co in db.Courses on g.CourseId equals co.Id select new { g.Id, g.CourseId, courseTitle = co.Title, g.TeacherId, g.Slot, g.Archived, g.AgeCohort, activeCount = db.Enrollments.Count(e => e.GroupId == g.Id && e.Status == "Active") }).ToListAsync(ct) });
+        admin.MapGet("/overview", async (MathHubDbContext db, CancellationToken ct) => new { courses = await db.Courses.AsNoTracking().ToListAsync(ct), teachers = await db.Teachers.AsNoTracking().ToListAsync(ct), groups = await (from g in db.Groups join co in db.Courses on g.CourseId equals co.Id select new { g.Id, g.CourseId, courseTitle = co.Title, capacity = co.Format == "Individual" ? 1 : 5, g.TeacherId, g.Slot, g.Archived, g.AgeCohort, activeCount = db.Enrollments.Count(e => e.GroupId == g.Id && e.Status == "Active") }).ToListAsync(ct) });
         admin.MapPost("/invitations", async (InviteCommand r, HttpContext c, AccountService s, CancellationToken ct) => { await s.Invite(User(c), r.Email, r.DisplayName, r.Subject, r.ProfileId, r.Role, ct); return Results.NoContent(); });
         admin.MapPut("/teachers/{id:guid}", async (Guid id, VerifyTeacherCommand r, HttpContext c, MathHubDbContext db, IntegrationService rules, CancellationToken ct) =>
         {
@@ -131,7 +131,7 @@ public static class IntegrationEndpoints
         {
             await using var tx = await db.Database.BeginTransactionAsync(ct);
             await db.Database.ExecuteSqlInterpolatedAsync($"SELECT pg_advisory_xact_lock(610051)", ct);
-            if (!await db.Teachers.AnyAsync(x => x.Id == r.TeacherId && x.UserId != null && x.Verified && x.Active, ct)) throw Error("Оберіть підтвердженого викладача з акаунтом.");
+            if (!await db.Teachers.AnyAsync(x => x.Id == r.TeacherId && x.Verified && x.Active && (x.UserId == null || db.Accounts.Any(u => u.Id == x.UserId && u.IsActive && u.Role == "Teacher")), ct)) throw Error("Оберіть активний підтверджений профіль викладача.");
             var g = await db.Groups.SingleOrDefaultAsync(x => x.Id == id, ct) ?? throw Error("Групу не знайдено.");
             if (g.Archived || await db.Lessons.AnyAsync(x => x.GroupId == id && x.Status == "Scheduled", ct)) throw Error("Спочатку завершіть або скасуйте заплановані заняття групи.");
             g.TeacherId = r.TeacherId; rules.Audit(User(c), "group.teacher", id); await db.SaveChangesAsync(ct); await tx.CommitAsync(ct); return Results.NoContent();

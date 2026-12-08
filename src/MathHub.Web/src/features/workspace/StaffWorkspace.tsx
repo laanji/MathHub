@@ -21,6 +21,7 @@ type Group = {
   slot: string;
   ageCohort: string;
   activeCount?: number;
+  capacity?: number;
   teacherId: string | null;
   archived: boolean;
 };
@@ -397,6 +398,71 @@ type Course = {
   slotsJson: string;
   active: boolean;
 };
+function TeacherAssignmentForm({
+  group,
+  teachers,
+  busy,
+  save,
+  invite,
+}: {
+  group: Group;
+  teachers: Teacher[];
+  busy: boolean;
+  save: (body: { teacherId: string }) => void;
+  invite: (teacherId: string) => void;
+}) {
+  const eligible = teachers.filter((t) => t.active && t.verified);
+  const [teacherId, setTeacherId] = useState(group.teacherId ?? "");
+  const selected = eligible.find((t) => t.id === teacherId);
+  if (!eligible.length)
+    return (
+      <p className="empty-state">
+        Немає активних підтверджених профілів. Додайте та перевірте викладача в
+        розділі «Викладачі».
+      </p>
+    );
+  return (
+    <Form
+      busy={busy}
+      label="Призначити викладача"
+      submitDisabled={!selected}
+      onSubmit={() => {
+        if (selected) save({ teacherId: selected.id });
+      }}
+    >
+      <label>
+        Викладач
+        <select
+          name="teacher"
+          required
+          value={selected?.id ?? ""}
+          onChange={(e) => setTeacherId(e.target.value)}
+        >
+          <option value="">Оберіть викладача</option>
+          {eligible.map((t) => (
+            <option value={t.id} key={t.id}>
+              {t.displayName}
+            </option>
+          ))}
+        </select>
+      </label>
+      {selected && !selected.userId && (
+        <p className="form-help">
+          Цей профіль можна призначити групі. Щоб викладач працював у своєму
+          кабінеті,{" "}
+          <button
+            className="text-button"
+            type="button"
+            onClick={() => invite(selected.id)}
+          >
+            надішліть запрошення
+          </button>
+          .
+        </p>
+      )}
+    </Form>
+  );
+}
 export function ManagementPage() {
   const r = useResource<{
     teachers: Teacher[];
@@ -405,6 +471,7 @@ export function ManagementPage() {
   }>("/management/overview");
   const [section, setSection] = useState("groups");
   const [search, setSearch] = useState("");
+  const [invitationProfile, setInvitationProfile] = useState("");
   return (
     <>
       <p className="management-description">
@@ -457,7 +524,8 @@ export function ManagementPage() {
                 .map((g) => (
                   <details className="panel management-group" key={g.id}>
                     <summary>
-                      {g.courseTitle} · {g.ageCohort} · {g.activeCount}/5 учнів
+                      {g.courseTitle} · {g.ageCohort} · {g.activeCount}/
+                      {g.capacity ?? 5} учнів
                     </summary>
                     <p>
                       {g.ageCohort} · {g.slot} · {g.activeCount} підтверджених
@@ -469,39 +537,27 @@ export function ManagementPage() {
                     </p>
                     {!g.archived && (
                       <>
-                        <Form
+                        <TeacherAssignmentForm
+                          key={g.id + ":" + (g.teacherId ?? "")}
+                          group={g}
+                          teachers={r.data!.teachers}
                           busy={r.busy}
-                          label="Призначити викладача"
-                          onSubmit={(f) =>
-                            void r.run(() =>
-                              api(
-                                "/management/groups/" + g.id + "/teacher",
-                                "PUT",
-                                { teacherId: f.get("teacher") },
-                              ),
+                          save={(body) =>
+                            void r.run(
+                              () =>
+                                api(
+                                  "/management/groups/" + g.id + "/teacher",
+                                  "PUT",
+                                  body,
+                                ),
+                              "Викладача призначено.",
                             )
                           }
-                        >
-                          <label>
-                            Викладач
-                            <select
-                              name="teacher"
-                              defaultValue={g.teacherId ?? ""}
-                              required
-                            >
-                              <option value="">Оберіть викладача</option>
-                              {r.data?.teachers
-                                .filter(
-                                  (t) => t.userId && t.active && t.verified,
-                                )
-                                .map((t) => (
-                                  <option value={t.id} key={t.id}>
-                                    {t.displayName}
-                                  </option>
-                                ))}
-                            </select>
-                          </label>
-                        </Form>
+                          invite={(id) => {
+                            setInvitationProfile(id);
+                            setSection("teachers");
+                          }}
+                        />
                         <details>
                           <summary>Завершити групу</summary>
                           <button
@@ -527,7 +583,7 @@ export function ManagementPage() {
           )}
           {section === "teachers" && (
             <>
-              <details className="panel">
+              <details className="panel" open={!!invitationProfile}>
                 <summary>Запросити викладача або консультанта</summary>
                 <p>
                   Створіть одноразове посилання для активації акаунта. Пароль
@@ -548,7 +604,15 @@ export function ManagementPage() {
                     )
                   }
                 >
-                  <Field label="Прізвище, ім’я та по батькові" name="name" />
+                  <Field
+                    key={invitationProfile}
+                    label="Прізвище, ім’я та по батькові"
+                    name="name"
+                    value={
+                      r.data?.teachers.find((t) => t.id === invitationProfile)
+                        ?.displayName ?? ""
+                    }
+                  />
                   <Field label="Email" name="email" type="email" />
                   <Field
                     label="Спеціалізація"
@@ -564,7 +628,11 @@ export function ManagementPage() {
                   </label>
                   <label>
                     Прив’язати до наявного профілю (лише викладач)
-                    <select name="profile">
+                    <select
+                      name="profile"
+                      value={invitationProfile}
+                      onChange={(e) => setInvitationProfile(e.target.value)}
+                    >
                       <option value="">Новий профіль</option>
                       {r.data?.teachers
                         .filter((t) => !t.userId)

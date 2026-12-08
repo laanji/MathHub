@@ -160,11 +160,13 @@ export function Form({
   onSubmit,
   busy,
   label = "Зберегти",
+  submitDisabled = false,
 }: {
   children: ReactNode;
   onSubmit: (f: FormData) => void;
   busy?: boolean;
   label?: string;
+  submitDisabled?: boolean;
 }) {
   return (
     <form
@@ -176,7 +178,11 @@ export function Form({
     >
       <fieldset disabled={busy}>
         {children}
-        <button className="button primary" type="submit">
+        <button
+          className="button primary"
+          type="submit"
+          disabled={submitDisabled}
+        >
           {busy ? "Зачекайте…" : label}
         </button>
       </fieldset>
